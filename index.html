@@ -9343,7 +9343,8 @@ function s27LnbFor(g) {
   var L = s27Lnb();
   for (var k in L) {
     var p = L[k];
-    if (s27Key(p.rival) === g.key && p.local === g.local && p.fecha && Math.abs(s27DayDiff(p.fecha, g.fecha)) <= 1) return p;
+    // rival + condición es único en la temporada (la fecha de la liga puede diferir si el partido se reprogramó)
+    if (s27Key(p.rival) === g.key && p.local === g.local) return p;
   }
   return null;
 }
