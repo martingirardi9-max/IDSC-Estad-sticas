@@ -14,6 +14,10 @@ Protecciones:
   - Si la API devuelve MENOS partidos jugados para IDSC que lo guardado, no pisa la tabla.
   - Los resultados se acumulan por id de partido (el endpoint de resultados solo trae los últimos).
   - Solo considera partidos desde SEASON_START (evita mezclar con 2025/26).
+  - Parciales por cuarto: los intenta leer del detalle de cada partido. Solo se guardan
+    si la suma de los cuartos coincide EXACTO con el resultado final.
+  - La posición en la tabla la calcula el dashboard (por % de victorias, como la LNB):
+    el campo "position" de 365scores no sigue ese criterio.
 
 Uso local de prueba:  python scraper_lnb.py --dry-run   (no escribe el archivo)
 """
@@ -150,6 +154,52 @@ def get_idsc_games():
     return results, (upcoming[0] if upcoming else None)
 
 
+def parse_quarters(game, local):
+    """Devuelve [[idsc, rival], ...] por período (Q1..Q4 y alargues) o None."""
+    stages = game.get('stages') or []
+    out = []
+    for st in stages:
+        name = f"{st.get('name', '')} {st.get('shortName', '')}".lower()
+        if not any(k in name for k in ('quarter', 'cuarto', 'q1', 'q2', 'q3', 'q4', '1q', '2q', '3q', '4q', 'ot', 'overtime', 'prórroga', 'suplementario')):
+            continue
+        if any(k in name for k in ('half', 'mitad', 'total', 'final')):
+            continue
+        h, a = st.get('homeCompetitorScore'), st.get('awayCompetitorScore')
+        try:
+            h, a = int(float(h)), int(float(a))
+        except (TypeError, ValueError):
+            continue
+        if h < 0 or a < 0:
+            continue
+        out.append([h, a] if local else [a, h])
+    return out if len(out) >= 4 else None
+
+
+def add_quarters(results, prev_results, max_calls=12):
+    """Completa 'cuartos' en los resultados que no los tengan (validando contra el final)."""
+    prev_q = {r['id']: r.get('cuartos') for r in prev_results or [] if r.get('cuartos')}
+    calls = 0
+    for r in results:
+        if r.get('cuartos'):
+            continue
+        if prev_q.get(r['id']):
+            r['cuartos'] = prev_q[r['id']]
+            continue
+        if calls >= max_calls:
+            break
+        calls += 1
+        try:
+            g = get_json(f'{BASE}/game/?{COMMON}&gameId={r["id"]}').get('game', {})
+            q = parse_quarters(g, r['local'])
+            if q and sum(x[0] for x in q) == r['idsc'] and sum(x[1] for x in q) == r['rival_pts']:
+                r['cuartos'] = q
+                print(f'  Cuartos vs {r["rival"]}: {q}')
+            else:
+                print(f'  Cuartos vs {r["rival"]}: no disponibles o no cierran con el final')
+        except Exception as e:
+            print(f'  ⚠️  Cuartos error ({r["rival"]}): {e}')
+
+
 # ── HTML ──────────────────────────────────────────────────────────────────────
 
 def read_block(content):
@@ -219,6 +269,7 @@ def main(dry_run=False):
     print(f'  {len(results)} resultados nuevos/actualizados')
     print(f'  Próximo: {nxt["rival"]} ({"L" if nxt["local"] else "V"}) {nxt["fecha"]}' if nxt else '  Próximo: no encontrado')
 
+    add_quarters(results, prev.get('results'))
     data = merge(prev, standings, results, nxt)
     me = next((r for r in data.get('standings') or [] if is_idsc(r['team'])), None)
     if me:

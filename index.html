@@ -472,6 +472,52 @@ footer em{color:var(--gold);font-style:normal;}
 body.season-2526 #archive-banner{display:block;}
 @media(max-width:1000px){.s27-kpis{grid-template-columns:repeat(3,1fr)}.s27-hub,.s27-leaders{grid-template-columns:repeat(2,1fr)}.s27-row2,.s27-moves{grid-template-columns:1fr}}
 @media(max-width:540px){.s27-wrap{padding:0 1rem 2rem}.s27-kpis{grid-template-columns:repeat(2,1fr)}.s27-hub,.s27-leaders{grid-template-columns:1fr}}
+/* v2: navegación, fixture, cuartos, predicción, comparativo */
+.s27-back{max-width:1180px;margin:0 auto;padding:1.1rem 2rem 0;}
+.s27-back button{background:transparent;border:1px solid var(--border2);border-radius:8px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.76rem;padding:.42rem 1rem;cursor:pointer;transition:all .15s;}
+.s27-back button:hover{color:var(--gold);border-color:rgba(245,166,35,.45);}
+.s27-back + .page-header{padding-top:1.4rem;}
+.s27-click{cursor:pointer;transition:border-color .15s;}.s27-click:hover{border-color:rgba(245,166,35,.35);}
+.s27-link{float:right;color:var(--muted);letter-spacing:1px;}
+.s27-hub3{grid-template-columns:repeat(3,1fr);}
+.s27-status{margin-top:.8rem;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.5px;}
+.s27-status.ok{color:#4AE382;}.s27-status.warn{color:var(--gold);}
+.s27-month{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:2px;color:var(--gold);margin:1.4rem 0 .6rem;}
+.s27-fx{display:grid;grid-template-columns:2.2rem 6.6rem 1.6rem 1fr 1fr 6rem;gap:.7rem;align-items:center;background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:.65rem .9rem;margin-bottom:.45rem;font-size:.8rem;}
+.s27-fx.next{border-color:rgba(245,166,35,.55);background:rgba(245,166,35,.06);}
+.s27-fx.pending{opacity:.78;}
+.s27-fx-n{font-family:'DM Mono',monospace;font-size:.66rem;color:var(--muted);}
+.s27-fx-date{font-family:'DM Mono',monospace;font-size:.7rem;}
+.s27-fx-rival{font-weight:600;}
+.s27-fx-sede{font-size:.7rem;color:var(--muted);}
+.s27-fx-score{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;text-align:right;letter-spacing:.5px;}
+.s27-fx-score.w{color:#4AE382;}.s27-fx-score.l{color:#F1948A;}.s27-fx-score.p{color:var(--muted);font-family:'DM Mono',monospace;font-size:.66rem;}
+.s27-tag-next{font-family:'DM Mono',monospace;font-size:.55rem;color:var(--gold);border:1px solid rgba(245,166,35,.5);border-radius:4px;padding:.05rem .35rem;margin-left:.4rem;}
+.s27-qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.6rem;}
+.s27-q{background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:1rem;}
+.s27-q span{display:block;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:1.5px;color:var(--muted);}
+.s27-q b{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.7rem;margin:.3rem 0 .1rem;}
+.s27-q small{font-size:.72rem;color:var(--muted);}
+.s27-q-bar{height:6px;border-radius:3px;background:rgba(238,242,247,.08);margin-top:.6rem;overflow:hidden;display:flex;}
+.s27-warn{background:rgba(245,166,35,.06);border:1px dashed rgba(245,166,35,.35);border-radius:12px;padding:.9rem 1.1rem;font-size:.8rem;color:var(--muted);line-height:1.65;margin-bottom:1.3rem;}
+.s27-warn b{color:var(--gold);}
+.s27-pred{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;}
+.s27-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:.6rem;margin:.6rem 0 1rem;}
+.s27-score .tm{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.5px;color:var(--muted);}
+.s27-score .pt{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;line-height:1;}
+.s27-score .vs{font-family:'DM Mono',monospace;color:var(--muted);font-size:.8rem;}
+.s27-prob{height:12px;border-radius:6px;overflow:hidden;display:flex;background:rgba(238,242,247,.08);}
+.s27-prob-l{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.66rem;margin-top:.4rem;}
+.s27-factors{list-style:none;padding:0;margin:0;}
+.s27-factors li{font-size:.8rem;line-height:1.55;padding:.4rem 0;border-bottom:1px solid var(--border);color:var(--white);}
+.s27-factors li:last-child{border-bottom:none;}
+.s27-factors li small{color:var(--muted);}
+.s27-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem;}
+.s27-chips button{background:transparent;border:1px solid var(--border2);border-radius:20px;color:var(--muted);font-size:.7rem;padding:.25rem .65rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.s27-chips button.on{color:var(--white);border-color:currentColor;}
+.s27-up{color:#4AE382!important;}.s27-down{color:#F1948A!important;}
+@media(max-width:1000px){.s27-hub3{grid-template-columns:repeat(2,1fr)}.s27-qgrid{grid-template-columns:repeat(2,1fr)}.s27-pred{grid-template-columns:1fr}.s27-fx{grid-template-columns:2rem 5.6rem 1.4rem 1fr 5rem}.s27-fx-sede{display:none}}
+@media(max-width:540px){.s27-back{padding:1rem 1rem 0}.s27-hub3{grid-template-columns:1fr}.s27-fx{grid-template-columns:4.8rem 1.3rem 1fr 4.4rem}.s27-fx-n{display:none}}
 </style>
 </head>
 <body>
@@ -517,9 +563,9 @@ body.season-2526 #archive-banner{display:block;}
   </div>
   <div class="nav-links" id="nav-2627" style="display:none">
     <button class="nav-link" onclick="showPage('h2627')">Inicio</button>
-    <button class="nav-link" onclick="showPage('plantel2627')">Plantel</button>
+    <button class="nav-link" onclick="showPage('fix2627')">Fixture</button>
+    <button class="nav-link" onclick="showPage('eq2627')">Mi Equipo</button>
     <button class="nav-link" onclick="showPage('tabla2627')">Tabla</button>
-    <button class="nav-link" onclick="showPage('scouting')" style="border-color:rgba(46,204,113,.3);color:#4AE382;">🔍 Scouting</button>
     <button class="nav-link" onclick="showSeasonSelector()" style="border-color:rgba(52,152,219,.3);color:#5B9BF0;font-size:.68rem;">⟵ Temporadas</button>
   </div>
   <div class="nav-links" id="nav-2526">
@@ -1574,37 +1620,90 @@ body.season-2526 #archive-banner{display:block;}
   <div class="page-header">
     <div class="eyebrow">IDSC Oliva · Liga Nacional 2026/27</div>
     <h2>TEMPORADA <em style="color:var(--gold);font-style:normal;">26/27</em></h2>
-    <p>Fase regular en curso. La tabla, los resultados y el próximo partido se actualizan solos dos veces por día.</p>
+    <p>Fase regular en curso. Tabla, resultados y próximo partido se actualizan solos dos veces por día.</p>
   </div>
   <div class="s27-wrap">
     <div class="s27-updated" id="s27-updated"></div>
     <div class="s27-kpis" id="s27-kpis"></div>
     <div class="s27-row2">
-      <div class="s27-panel">
-        <h4>PRÓXIMO PARTIDO</h4>
+      <div class="s27-panel s27-click" onclick="showPage('pred2627')">
+        <h4>PRÓXIMO PARTIDO <span class="s27-link">ver predicción →</span></h4>
         <div id="s27-next"></div>
       </div>
-      <div class="s27-panel">
-        <h4>ÚLTIMOS RESULTADOS</h4>
+      <div class="s27-panel s27-click" onclick="showPage('fix2627')">
+        <h4>ÚLTIMOS RESULTADOS <span class="s27-link">fixture completo →</span></h4>
         <div id="s27-results"></div>
       </div>
     </div>
     <div class="s27-hub">
-      <div class="s27-hub-card" onclick="showPage('plantel2627')">
-        <div class="ic">👥</div><div class="tt" style="color:var(--gold);">PLANTEL Y ESTADÍSTICAS</div>
-        <div class="ds">Plantel 26/27, altas y bajas, líderes y estadísticas acumuladas por jugador.</div>
+      <div class="s27-hub-card" onclick="showPage('eq2627')">
+        <div class="ic">🏀</div><div class="tt" style="color:var(--gold);">MI EQUIPO</div>
+        <div class="ds">Plantel, IP10, análisis por cuartos, predicción y comparativo vs 25/26.</div>
+      </div>
+      <div class="s27-hub-card" onclick="showPage('fix2627')">
+        <div class="ic">📅</div><div class="tt" style="color:#5B9BF0;">FIXTURE</div>
+        <div class="ds">Los 34 partidos de la fase regular, con resultados, sedes y horarios.</div>
       </div>
       <div class="s27-hub-card" onclick="showPage('tabla2627')">
         <div class="ic">📊</div><div class="tt" style="color:#5B9BF0;">TABLA DE POSICIONES</div>
-        <div class="ds">Tabla de la fase regular, actualizada automáticamente.</div>
+        <div class="ds">Ordenada como la LNB: por % de victorias.</div>
       </div>
       <div class="s27-hub-card" onclick="showPage('scouting')">
         <div class="ic">🔍</div><div class="tt" style="color:#4AE382;">SCOUTING LNB</div>
-        <div class="ds">Comparativo, scouting avanzado, Lineup Builder y asistente IA. Base de datos: LNB 25/26.</div>
+        <div class="ds">Comparativo, scouting avanzado, Lineup Builder y asistente IA. Base: LNB 25/26.</div>
       </div>
-      <div class="s27-hub-card" onclick="showSeasonSelector()">
-        <div class="ic">📁</div><div class="tt" style="color:var(--muted);">ARCHIVO 25/26</div>
-        <div class="ds">Temporada pasada completa en modo consulta: rivales, IP10, lineups, playoff vs Gimnasia.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 26/27 · FIXTURE -->
+<div class="page" id="page-fix2627">
+  <div class="s27-back"><button onclick="s27Back('h2627')">← Inicio 26/27</button></div>
+  <div class="page-header">
+    <div class="eyebrow">Liga Nacional 2026/27 · Fase regular</div>
+    <h2>FIXTURE <em style="color:var(--gold);font-style:normal;">26/27</em></h2>
+    <p>34 partidos · 17 de local en El Gigante de la Ruta 9. Los resultados nuevos entran solos.</p>
+  </div>
+  <div class="s27-wrap">
+    <div class="s27-kpis" id="s27-fix-kpis"></div>
+    <div id="s27-fixture-list"></div>
+  </div>
+</div>
+
+<!-- 26/27 · MI EQUIPO (hub) -->
+<div class="page" id="page-eq2627">
+  <div class="s27-back"><button onclick="s27Back('h2627')">← Inicio 26/27</button></div>
+  <div class="page-header">
+    <div class="eyebrow">IDSC Oliva · Liga Nacional 2026/27</div>
+    <h2>MI <em style="color:var(--gold);font-style:normal;">EQUIPO</em></h2>
+    <p>Rendimiento del plantel y del equipo en la temporada en curso.</p>
+  </div>
+  <div class="s27-wrap">
+    <div class="s27-hub s27-hub3">
+      <div class="s27-hub-card" onclick="showPage('plantel2627')">
+        <div class="ic">👥</div><div class="tt" style="color:var(--gold);">PLANTEL Y ESTADÍSTICAS</div>
+        <div class="ds">Altas y bajas, líderes y estadísticas acumuladas por jugador.</div>
+        <div class="s27-status" id="s27-st-plantel"></div>
+      </div>
+      <div class="s27-hub-card" onclick="showPage('ip2627')">
+        <div class="ic">⚡</div><div class="tt" style="color:#F39C12;">IP10 · ÍNDICE DE PRODUCTIVIDAD</div>
+        <div class="ds">Evolución partido a partido de cada jugador y promedio de temporada.</div>
+        <div class="s27-status" id="s27-st-ip"></div>
+      </div>
+      <div class="s27-hub-card" onclick="showPage('cuartos2627')">
+        <div class="ic">⏱️</div><div class="tt" style="color:#5B9BF0;">ANÁLISIS POR CUARTOS</div>
+        <div class="ds">Dónde gana y dónde pierde terreno IDSC: promedios y parciales por partido.</div>
+        <div class="s27-status" id="s27-st-cuartos"></div>
+      </div>
+      <div class="s27-hub-card" onclick="showPage('pred2627')">
+        <div class="ic">🎯</div><div class="tt" style="color:#4AE382;">PREDICCIÓN PRÓXIMO PARTIDO</div>
+        <div class="ds">Proyección de marcador y probabilidad, y los próximos 5 partidos.</div>
+        <div class="s27-status" id="s27-st-pred"></div>
+      </div>
+      <div class="s27-hub-card" onclick="showPage('comp2627')">
+        <div class="ic">🔁</div><div class="tt" style="color:#C39BD3;">26/27 vs 25/26</div>
+        <div class="ds">Indicadores del equipo y de cada jugador comparados con la temporada pasada.</div>
+        <div class="s27-status" id="s27-st-comp"></div>
       </div>
     </div>
   </div>
@@ -1612,6 +1711,7 @@ body.season-2526 #archive-banner{display:block;}
 
 <!-- 26/27 · PLANTEL -->
 <div class="page" id="page-plantel2627">
+  <div class="s27-back"><button onclick="s27Back('eq2627')">← Mi Equipo</button></div>
   <div class="page-header">
     <div class="eyebrow">IDSC Oliva · Liga Nacional 2026/27</div>
     <h2>PLANTEL <em style="color:var(--gold);font-style:normal;">26/27</em></h2>
@@ -1632,19 +1732,100 @@ body.season-2526 #archive-banner{display:block;}
     </div>
     <div class="s27-tablewrap"><table class="s27-table" id="s27-table"></table></div>
     <div class="s27-note">
-      Clic en cualquier encabezado para ordenar. Porcentajes calculados a partir de convertidos/intentados (no redondeados).
-      TS% = PTS / (2 × (TC intentados + 0,44 × TL intentados)).<br>
-      <b style="color:var(--gold);">IP10 pendiente:</b> la fórmula necesita pérdidas, faltas cometidas y faltas recibidas, que no vienen en estas tablas.
+      Clic en cualquier encabezado para ordenar. Porcentajes calculados a partir de convertidos/intentados.
+      TS% = PTS / (2 × (TC intentados + 0,44 × TL intentados)).
+      <span id="s27-ip-note"></span>
+    </div>
+  </div>
+</div>
+
+<!-- 26/27 · IP10 -->
+<div class="page" id="page-ip2627">
+  <div class="s27-back"><button onclick="s27Back('eq2627')">← Mi Equipo</button></div>
+  <div class="page-header">
+    <div class="eyebrow">IDSC Oliva · Liga Nacional 2026/27</div>
+    <h2>IP10 · <em style="color:var(--gold);font-style:normal;">PRODUCTIVIDAD</em></h2>
+    <p>IP10 = (PTS + AST×1,3 + RO×1,3 + RD×1,1 + REC×1,4 + TAP×1,3 − PERD×1,3 + FREC×0,7 − FCOM×0,6) cada 10 minutos jugados.</p>
+  </div>
+  <div class="s27-wrap">
+    <div id="s27-ip-empty"></div>
+    <div class="s27-panel" id="s27-ip-chartbox" style="display:none;margin-bottom:1.2rem;">
+      <h4>EVOLUCIÓN PARTIDO A PARTIDO</h4>
+      <div class="s27-chips" id="s27-ip-players"></div>
+      <div style="position:relative;height:340px;"><canvas id="s27-ip-chart"></canvas></div>
+    </div>
+    <div class="section-title"><h3>IP10 DE TEMPORADA</h3><div class="section-line"></div><div class="section-count" id="s27-ip-count"></div></div>
+    <div class="s27-tablewrap"><table class="s27-table" id="s27-ip-table" style="min-width:640px;"></table></div>
+    <div class="s27-note">IP10 de temporada = fórmula aplicada a la suma de todos sus partidos (no el promedio de los IP10). *IP10 25/26: promedio de los 18 partidos con IP10 cargado en el dashboard 25/26.</div>
+  </div>
+</div>
+
+<!-- 26/27 · CUARTOS -->
+<div class="page" id="page-cuartos2627">
+  <div class="s27-back"><button onclick="s27Back('eq2627')">← Mi Equipo</button></div>
+  <div class="page-header">
+    <div class="eyebrow">IDSC Oliva · Análisis temporal 26/27</div>
+    <h2>ANÁLISIS POR <em style="color:var(--gold);font-style:normal;">CUARTOS</em></h2>
+    <p>¿En qué cuarto domina IDSC? ¿Dónde pierde terreno? Parciales de cada partido de la temporada.</p>
+  </div>
+  <div class="s27-wrap">
+    <div id="s27-q-missing"></div>
+    <div class="s27-qgrid" id="s27-q-avg"></div>
+    <div class="section-title"><h3>PARTIDO A PARTIDO</h3><div class="section-line"></div></div>
+    <div class="s27-tablewrap"><table class="s27-table" id="s27-q-table" style="min-width:720px;"></table></div>
+  </div>
+</div>
+
+<!-- 26/27 · PREDICCIÓN -->
+<div class="page" id="page-pred2627">
+  <div class="s27-back"><button onclick="s27Back('eq2627')">← Mi Equipo</button></div>
+  <div class="page-header">
+    <div class="eyebrow">IDSC Oliva · Análisis predictivo 26/27</div>
+    <h2>PRÓXIMO <em style="color:var(--gold);font-style:normal;">PARTIDO</em></h2>
+    <p>Proyección automática con los datos de la tabla y la forma reciente. Se recalcula sola después de cada fecha.</p>
+  </div>
+  <div class="s27-wrap">
+    <div id="s27-pred-main"></div>
+    <div class="section-title" style="margin-top:1.6rem;"><h3>PRÓXIMOS 5 PARTIDOS</h3><div class="section-line"></div></div>
+    <div class="s27-tablewrap"><table class="s27-table" id="s27-pred-next" style="min-width:680px;"></table></div>
+    <div class="s27-note">
+      <b style="color:var(--gold);">Cómo se calcula:</b> ataque de IDSC = 70 % promedio de temporada + 30 % últimos 5 partidos; defensa igual.
+      Rival: promedios de temporada según la tabla. Puntos esperados de cada equipo = promedio entre su ataque y la defensa del otro,
+      ± 1,75 pts por localía (3,5 pts de diferencia, como en el modelo 25/26).
+      Probabilidad de victoria: distribución normal del margen con desvío de 11,5 pts (supuesto típico de liga).
+      Es un indicador estadístico, no una certeza: no considera bajas, lesiones ni el calendario.
+    </div>
+  </div>
+</div>
+
+<!-- 26/27 · COMPARATIVO -->
+<div class="page" id="page-comp2627">
+  <div class="s27-back"><button onclick="s27Back('eq2627')">← Mi Equipo</button></div>
+  <div class="page-header">
+    <div class="eyebrow">IDSC Oliva · 26/27 vs 25/26</div>
+    <h2>TEMPORADA ACTUAL vs <em style="color:var(--gold);font-style:normal;">PASADA</em></h2>
+    <p>Fase regular contra fase regular, siempre en promedio por partido.</p>
+  </div>
+  <div class="s27-wrap">
+    <div class="section-title"><h3>EQUIPO</h3><div class="section-line"></div><div class="section-count" id="s27-comp-count"></div></div>
+    <div class="s27-tablewrap"><table class="s27-table" id="s27-comp-team" style="min-width:620px;"></table></div>
+    <div class="section-title" style="margin-top:1.8rem;"><h3>JUGADORES</h3><div class="section-line"></div></div>
+    <div class="s27-tablewrap"><table class="s27-table" id="s27-comp-players"></table></div>
+    <div class="s27-note">
+      25/26: estadísticas oficiales LNB de fase regular (36 PJ). Los puntos a favor y en contra salen de la tabla final; el resto, de la suma del plantel
+      (cubre el 99,8 % de los puntos: falta Benavidez, que no figura en la base LNB). TL intentados 25/26 reconstruidos desde el promedio por partido (± 1 tiro por jugador).
+      Los jugadores nuevos muestran su temporada 25/26 en su club anterior. Grytsak llegó desde la Liga Argentina: sin datos LNB.
     </div>
   </div>
 </div>
 
 <!-- 26/27 · TABLA -->
 <div class="page" id="page-tabla2627">
+  <div class="s27-back"><button onclick="s27Back('h2627')">← Inicio 26/27</button></div>
   <div class="page-header">
     <div class="eyebrow">Liga Nacional 2026/27 · Fase regular</div>
     <h2>TABLA DE <em style="color:var(--gold);font-style:normal;">POSICIONES</em></h2>
-    <p>Se actualiza automáticamente desde 365scores dos veces por día.</p>
+    <p>Ordenada como la LNB: % de victorias. Datos de 365scores, actualizados dos veces por día.</p>
   </div>
   <div class="s27-wrap">
     <div class="section-title"><h3>TABLA DE POSICIONES</h3><div class="section-line"></div><div class="section-count" id="s27-tabla-upd"></div></div>
@@ -1652,14 +1833,14 @@ body.season-2526 #archive-banner{display:block;}
       <div class="standings-header">
         <span class="st-pos">POS</span><span class="st-team">EQUIPO</span>
         <span class="st-num">PJ</span><span class="st-num">PG</span><span class="st-num">PP</span>
-        <span class="st-num">PF</span><span class="st-num">PC</span><span class="st-num">DIF</span><span class="st-num">%V</span>
+        <span class="st-num">PF</span><span class="st-num">PC</span><span class="st-num">PTOS</span><span class="st-num">%V</span>
       </div>
       <div id="s27-standings"></div>
       <div class="standings-legend">
         <span class="leg-item"><span class="leg-dot" style="background:rgba(245,166,35,.4)"></span>1°–4°</span>
         <span class="leg-item"><span class="leg-dot" style="background:rgba(52,152,219,.35)"></span>5°–12°</span>
         <span class="leg-item"><span class="leg-dot" style="background:rgba(231,76,60,.2)"></span>13° en adelante</span>
-        <span class="leg-item">Zonas según el formato 25/26 (referencia)</span>
+        <span class="leg-item">Empates en % se ordenan por diferencia de puntos (la LNB usa enfrentamiento directo: puede variar en esos casos)</span>
       </div>
     </div>
   </div>
@@ -2877,6 +3058,7 @@ function showPage(id) {
     l.classList.toggle('active', (l.getAttribute('onclick') || '') === "showPage('" + id + "')");
   });
   pg.classList.add('active');
+  if (typeof s27PushHistory === 'function') s27PushHistory(id);
   if (typeof s27OnShow === 'function') s27OnShow(id);
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -8276,12 +8458,13 @@ function doLogout() {
   location.reload();
 }
 
-function showSeasonSelector() {
+function showSeasonSelector(fromPop) {
   document.getElementById('season-selector').classList.remove('hidden');
   document.querySelector('nav').style.display = 'none';
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   document.querySelector('footer').style.display = 'none';
   document.body.classList.remove('season-2526','season-2627');
+  if (!fromPop && typeof s27PushHistory === 'function') s27PushHistory('__selector');
 }
 
 function enterSeason(season) {
@@ -8300,13 +8483,24 @@ function enterSeason(season) {
 window.addEventListener('DOMContentLoaded', function() {
   if (sessionStorage.getItem(SESSION_KEY)) {
     document.getElementById('login-overlay').classList.add('hidden');
-    showSeasonSelector();
+    var h = (location.hash || '').slice(1);
+    if (h && h !== '__selector' && document.getElementById('page-' + h) && typeof s27SeasonOf === 'function') {
+      try { history.replaceState({ page: '__selector' }, '', '#__selector'); } catch (e) {}
+      enterSeason(s27SeasonOf(h) || '2627');
+      showPage(h);
+    } else {
+      showSeasonSelector();
+    }
   }
 });
 </script>
 
 <!-- ── TEMPORADA 26/27 · DATOS AUTOMÁTICOS (los escribe scraper_lnb.py, no editar a mano) ── -->
 <!-- S27-AUTO-START --><script id="s27-auto" type="application/json">{"updated": "10/12/2026 08:11", "standings": [{"pos": 1, "team": "QUIMSA", "pj": 12, "pg": 10, "pp": 2, "pf": 1017, "pc": 910}, {"pos": 2, "team": "INDEPENDIENTE (O)", "pj": 7, "pg": 4, "pp": 3, "pf": 677, "pc": 613}, {"pos": 3, "team": "PENAROL", "pj": 8, "pg": 7, "pp": 1, "pf": 657, "pc": 598}, {"pos": 4, "team": "GIMNASIA Y ESGRIMA (CR)", "pj": 13, "pg": 10, "pp": 3, "pf": 1009, "pc": 954}, {"pos": 5, "team": "ATENAS", "pj": 12, "pg": 7, "pp": 5, "pf": 985, "pc": 931}, {"pos": 6, "team": "BOCA JUNIORS", "pj": 9, "pg": 5, "pp": 4, "pf": 782, "pc": 749}, {"pos": 7, "team": "INSTITUTO", "pj": 10, "pg": 8, "pp": 2, "pf": 793, "pc": 762}, {"pos": 8, "team": "CICLISTA OLÍMPICO", "pj": 10, "pg": 5, "pp": 5, "pf": 862, "pc": 835}, {"pos": 9, "team": "OBERA TC", "pj": 9, "pg": 5, "pp": 4, "pf": 735, "pc": 743}, {"pos": 10, "team": "PLATENSE", "pj": 9, "pg": 4, "pp": 5, "pf": 690, "pc": 701}, {"pos": 11, "team": "RACING CLUB CHIVILCOY", "pj": 12, "pg": 5, "pp": 7, "pf": 964, "pc": 979}, {"pos": 12, "team": "ARGENTINO JUNÍN", "pj": 10, "pg": 5, "pp": 5, "pf": 788, "pc": 806}, {"pos": 13, "team": "REGATAS", "pj": 9, "pg": 2, "pp": 7, "pf": 661, "pc": 688}, {"pos": 14, "team": "LANUS", "pj": 13, "pg": 4, "pp": 9, "pf": 999, "pc": 1027}, {"pos": 15, "team": "LA UNIÓN DE FORMOSA", "pj": 8, "pg": 3, "pp": 5, "pf": 627, "pc": 657}, {"pos": 16, "team": "FERRO CARRIL OESTE", "pj": 11, "pg": 3, "pp": 8, "pf": 903, "pc": 960}, {"pos": 17, "team": "SAN MARTIN DE CORIENTES", "pj": 11, "pg": 3, "pp": 8, "pf": 886, "pc": 966}, {"pos": 18, "team": "SAN LORENZO", "pj": 11, "pg": 2, "pp": 9, "pf": 764, "pc": 920}], "results": [], "next": null}</script><!-- S27-AUTO-END -->
+<!-- ── TEMPORADA 26/27 · FIXTURE (carga manual: resultados, parciales y planillas por partido) ── -->
+<script id="s27-fixture" type="application/json">[{"n": 1, "fecha": "2026-10-08", "hora": "21:30", "local": true, "rival": "FERRO", "sede": "El Gigante de la Ruta 9", "idsc": 92, "rival_pts": 97, "cuartos": null, "box": null}, {"n": 2, "fecha": "2026-10-19", "hora": "21:00", "local": true, "rival": "LANÚS", "sede": "El Gigante de la Ruta 9", "idsc": 108, "rival_pts": 93, "cuartos": null, "box": null}, {"n": 3, "fecha": "2026-11-05", "hora": "21:30", "local": true, "rival": "GIMNASIA (CR)", "sede": "El Gigante de la Ruta 9", "idsc": 76, "rival_pts": 77, "cuartos": null, "box": null}, {"n": 4, "fecha": "2026-11-14", "hora": "21:30", "local": true, "rival": "SAN LORENZO", "sede": "El Gigante de la Ruta 9", "idsc": 122, "rival_pts": 89, "cuartos": null, "box": null}, {"n": 5, "fecha": "2026-11-19", "hora": "21:30", "local": false, "rival": "OBERÁ", "sede": "Dr. Luis Augusto Derna", "idsc": 89, "rival_pts": 96, "cuartos": null, "box": null}, {"n": 6, "fecha": "2026-11-21", "hora": "21:00", "local": false, "rival": "LA UNION FSA", "sede": "Cincuentenario", "idsc": 89, "rival_pts": 82, "cuartos": null, "box": null}, {"n": 7, "fecha": "2026-12-09", "hora": "21:30", "local": true, "rival": "ARGENTINO (J)", "sede": "El Gigante de la Ruta 9", "idsc": 101, "rival_pts": 79, "cuartos": null, "box": null}, {"n": 8, "fecha": "2026-12-12", "hora": "21:30", "local": true, "rival": "RACING (CH)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 9, "fecha": "2026-12-16", "hora": "21:30", "local": false, "rival": "SAN MARTÍN (C)", "sede": "Raúl Argento Ortiz", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 10, "fecha": "2026-12-18", "hora": "21:30", "local": false, "rival": "REGATAS (C)", "sede": "Raúl Argento Ortiz", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 11, "fecha": "2026-12-22", "hora": "21:30", "local": true, "rival": "PLATENSE", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 12, "fecha": "2026-12-27", "hora": "21:00", "local": true, "rival": "ATENAS (C)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 13, "fecha": "2026-12-29", "hora": "21:30", "local": false, "rival": "INSTITUTO", "sede": "Ángel Sandrin", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 14, "fecha": "2027-01-12", "hora": null, "local": true, "rival": "BOCA", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 15, "fecha": "2027-01-14", "hora": null, "local": true, "rival": "PEÑAROL (MDP)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 16, "fecha": "2027-01-25", "hora": null, "local": false, "rival": "OLIMPICO (LB)", "sede": "Vicente Rosales", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 17, "fecha": "2027-01-27", "hora": null, "local": false, "rival": "QUIMSA", "sede": "Ciudad", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 18, "fecha": "2027-02-03", "hora": null, "local": false, "rival": "GIMNASIA (CR)", "sede": "Socios Fundadores", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 19, "fecha": "2027-02-07", "hora": null, "local": true, "rival": "SAN MARTÍN (C)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 20, "fecha": "2027-02-14", "hora": null, "local": false, "rival": "ARGENTINO (J)", "sede": "El Fortín de las Morochas", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 21, "fecha": "2027-02-16", "hora": null, "local": false, "rival": "RACING (CH)", "sede": "Grilón Arena", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 22, "fecha": "2027-02-22", "hora": null, "local": true, "rival": "QUIMSA", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 23, "fecha": "2027-03-04", "hora": null, "local": false, "rival": "ATENAS (C)", "sede": "Estructuras Pretensa Atenas", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 24, "fecha": "2027-03-08", "hora": null, "local": true, "rival": "INSTITUTO", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 25, "fecha": "2027-03-10", "hora": null, "local": true, "rival": "LA UNION FSA", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 26, "fecha": "2027-03-16", "hora": null, "local": false, "rival": "LANÚS", "sede": "Antonio Rotili", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 27, "fecha": "2027-03-18", "hora": null, "local": false, "rival": "PEÑAROL (MDP)", "sede": "Islas Malvinas", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 28, "fecha": "2027-03-28", "hora": null, "local": true, "rival": "OBERÁ", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 29, "fecha": "2027-04-04", "hora": null, "local": true, "rival": "REGATAS (C)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 30, "fecha": "2027-04-11", "hora": null, "local": false, "rival": "PLATENSE", "sede": "Ciudad de Vicente López", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 31, "fecha": "2027-04-13", "hora": null, "local": false, "rival": "BOCA", "sede": "Luis Conde", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 32, "fecha": "2027-04-20", "hora": null, "local": false, "rival": "SAN LORENZO", "sede": "Roberto Pando", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 33, "fecha": "2027-04-22", "hora": null, "local": false, "rival": "FERRO", "sede": "Héctor Etchart", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 34, "fecha": "2027-04-25", "hora": null, "local": true, "rival": "OLIMPICO (LB)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}]</script>
+<!-- ── TEMPORADA 25/26 · BASE PARA COMPARATIVO ── -->
+<script id="s27-prev" type="application/json">{"temporada": "2025/26", "pj": 36, "pg": 20, "pp": 16, "pf": 3154, "pc": 3049, "pos": 9, "equipo": {"pts": 3147, "tl": [550, 729], "t2": [778, 1403], "t3": [347, 1074], "ro": 330, "rd": 1002, "ast": 566, "rec": 313, "tap": 68, "perd": 413, "fcom": 795, "min": 7266.2}, "jugadores": {"BARRIONUEVO, F.": {"pj": 34, "min": 467.8, "pts": 149, "tl": [10, 14], "t2": [32, 55], "t3": [25, 78], "ro": 16, "rd": 43, "ast": 58, "rec": 22, "tap": 0, "perd": 25, "fcom": 47, "otro_club": false}, "CAFFARO, A.": {"pj": 36, "min": 709.4, "pts": 416, "tl": [153, 198], "t2": [109, 182], "t3": [15, 52], "ro": 73, "rd": 133, "ast": 21, "rec": 23, "tap": 14, "perd": 34, "fcom": 95, "otro_club": false}, "FILIPPETTI, E.": {"pj": 36, "min": 699.3, "pts": 458, "tl": [103, 130], "t2": [173, 278], "t3": [3, 6], "ro": 50, "rd": 109, "ast": 24, "rec": 33, "tap": 11, "perd": 54, "fcom": 111, "otro_club": false}, "GRYTSAK, A.": null, "GUARESCHI, R.": null, "GUERRERO, J.": {"pj": 36, "min": 961.5, "pts": 362, "tl": [66, 76], "t2": [43, 86], "t3": [70, 197], "ro": 31, "rd": 84, "ast": 98, "rec": 45, "tap": 1, "perd": 45, "fcom": 93, "otro_club": true}, "HOREN, E.": null, "MAINOLDI, R.": null, "MARCUCCI, N.": {"pj": 36, "min": 688.2, "pts": 339, "tl": [49, 72], "t2": [61, 114], "t3": [56, 156], "ro": 27, "rd": 42, "ast": 44, "rec": 33, "tap": 11, "perd": 37, "fcom": 82, "otro_club": false}, "PAUTASSO, A.": {"pj": 36, "min": 614.3, "pts": 134, "tl": [8, 18], "t2": [27, 49], "t3": [24, 93], "ro": 32, "rd": 101, "ast": 44, "rec": 18, "tap": 2, "perd": 18, "fcom": 80, "otro_club": false}, "ROLFI, F.": {"pj": 36, "min": 903.3, "pts": 328, "tl": [35, 47], "t2": [94, 175], "t3": [35, 112], "ro": 17, "rd": 112, "ast": 167, "rec": 49, "tap": 3, "perd": 75, "fcom": 80, "otro_club": false}, "TABAREZ, P.": {"pj": 33, "min": 737.1, "pts": 267, "tl": [45, 56], "t2": [39, 80], "t3": [48, 135], "ro": 40, "rd": 96, "ast": 56, "rec": 28, "tap": 9, "perd": 46, "fcom": 74, "otro_club": false}, "VALLEJOS, R.": {"pj": 36, "min": 914.4, "pts": 436, "tl": [42, 58], "t2": [86, 154], "t3": [74, 209], "ro": 23, "rd": 120, "ast": 29, "rec": 13, "tap": 2, "perd": 37, "fcom": 63, "otro_club": false}}, "ip10_muestra": {"CAFFARO": 9.14, "FILIPPETTI": 8.96, "ROLFI": 7.02, "TABAREZ": 7.18, "BARRIONUEVO": 6.4, "VALLEJOS": 5.82, "MARCUCCI": 5.51, "PAUTASSO": 4.18, "FERNANDEZ": 4.51, "DUVANCED": 3.77, "HURTADO": 9.72, "CONRRADI": 7.72}}</script>
 <!-- ── TEMPORADA 26/27 · PLANTEL (carga manual) ── -->
 <script id="s27-plantel" type="application/json">{"fecha": "10/12/2026", "partidos_equipo": 7, "fuente": "Estadísticas LNB acumuladas (capturas del 10/12/2026)", "jugadores": [{"n": "BARRIONUEVO, F.", "pj": 7, "min": 158.2, "pts": 53, "tl": [4, 10], "t2": [11, 20], "t3": [9, 26], "ro": 2, "rd": 17, "ast": 16, "tap": 0, "tapr": 1, "rec": 9}, {"n": "CAFFARO, A.", "pj": 7, "min": 141.4, "pts": 79, "tl": [22, 34], "t2": [21, 32], "t3": [5, 10], "ro": 11, "rd": 23, "ast": 5, "tap": 5, "tapr": 0, "rec": 1}, {"n": "FILIPPETTI, E.", "pj": 7, "min": 130.6, "pts": 83, "tl": [21, 31], "t2": [31, 42], "t3": [0, 1], "ro": 10, "rd": 20, "ast": 7, "tap": 0, "tapr": 4, "rec": 3}, {"n": "GRYTSAK, A.", "pj": 7, "min": 111.5, "pts": 42, "tl": [6, 9], "t2": [12, 21], "t3": [4, 14], "ro": 17, "rd": 19, "ast": 2, "tap": 2, "tapr": 1, "rec": 4}, {"n": "GUARESCHI, R.", "pj": 1, "min": 0, "pts": 0, "tl": [0, 0], "t2": [0, 0], "t3": [0, 0], "ro": 0, "rd": 0, "ast": 0, "tap": 0, "tapr": 0, "rec": 0}, {"n": "GUERRERO, J.", "pj": 7, "min": 161.9, "pts": 83, "tl": [10, 13], "t2": [8, 16], "t3": [19, 39], "ro": 4, "rd": 25, "ast": 20, "tap": 0, "tapr": 1, "rec": 5}, {"n": "HOREN, E.", "pj": 2, "min": 6.3, "pts": 2, "tl": [0, 0], "t2": [1, 1], "t3": [0, 0], "ro": 0, "rd": 3, "ast": 2, "tap": 1, "tapr": 0, "rec": 0}, {"n": "MAINOLDI, R.", "pj": 3, "min": 5.6, "pts": 9, "tl": [2, 2], "t2": [2, 3], "t3": [1, 1], "ro": 0, "rd": 0, "ast": 0, "tap": 0, "tapr": 0, "rec": 0}, {"n": "MARCUCCI, N.", "pj": 7, "min": 162.2, "pts": 89, "tl": [16, 23], "t2": [17, 29], "t3": [13, 40], "ro": 9, "rd": 15, "ast": 8, "tap": 2, "tapr": 1, "rec": 7}, {"n": "PAUTASSO, A.", "pj": 6, "min": 113.9, "pts": 37, "tl": [5, 6], "t2": [10, 17], "t3": [4, 22], "ro": 5, "rd": 20, "ast": 15, "tap": 0, "tapr": 0, "rec": 5}, {"n": "ROLFI, F.", "pj": 5, "min": 115.6, "pts": 61, "tl": [12, 16], "t2": [11, 21], "t3": [9, 14], "ro": 1, "rd": 13, "ast": 26, "tap": 1, "tapr": 1, "rec": 2}, {"n": "TABAREZ, P.", "pj": 7, "min": 148.1, "pts": 41, "tl": [9, 13], "t2": [10, 16], "t3": [4, 27], "ro": 6, "rd": 14, "ast": 10, "tap": 3, "tapr": 1, "rec": 11}, {"n": "VALLEJOS, R.", "pj": 7, "min": 169.7, "pts": 98, "tl": [11, 16], "t2": [21, 34], "t3": [15, 39], "ro": 6, "rd": 28, "ast": 8, "tap": 1, "tapr": 1, "rec": 8}]}</script>
 <script>
@@ -8319,97 +8513,207 @@ window.IDSC_ROSTER_2627 = [
 window.IDSC_ALTAS_2627 = ['GRYTSAK, A.','GUERRERO, J.','GUARESCHI, R.','HOREN, E.','MAINOLDI, R.'];
 window.IDSC_BAJAS_2627 = ['CONRRADI, F.','FERNANDEZ, M.','DUVANCED, V.','HURTADO, C.'];
 
-var S27 = { mode: 'pp', sortKey: 'pts', sortDir: -1 };
+var S27 = { mode: 'pp', sortKey: 'pts', sortDir: -1, ipChart: null, ipOn: null };
+var S27_PAGES = ['h2627','fix2627','eq2627','plantel2627','ip2627','cuartos2627','pred2627','comp2627','tabla2627'];
+var S27_NEUTRAL = ['scouting','scout-compare','scout-advanced','scout-tabla','scout-lineup','scout-chat'];
+var S27_SD = 11.5, S27_HOME = 1.75;
 
+// ── utilidades ──
 function s27Read(id) {
   try { return JSON.parse(document.getElementById(id).textContent); }
   catch (e) { console.warn('[S27] no se pudo leer ' + id, e); return null; }
 }
 function s27Esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function s27IsIDSC(team) { return /independiente|oliva/i.test(team || ''); }
 function s27Pct(m, a) { return a > 0 ? m / a * 100 : null; }
-function s27Fmt(v, d) { return (v == null || isNaN(v)) ? '—' : v.toFixed(d == null ? 1 : d).replace('.', ','); }
-function s27Title(name) { return String(name || '').toLowerCase().replace(/(^|[\s(])\S/g, function(c){ return c.toUpperCase(); }); }
+function s27Fmt(v, d) { return (v == null || isNaN(v)) ? '—' : Number(v).toFixed(d == null ? 1 : d).replace('.', ','); }
+function s27Sign(v, d) { return (v == null || isNaN(v)) ? '—' : (v > 0 ? '+' : '') + s27Fmt(v, d); }
+function s27Norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+var S27_TEAMS = [
+  ['independiente', ['independiente','oliva'], 'INDEPENDIENTE (O)'],
+  ['quimsa', ['quimsa'], 'QUIMSA'], ['penarol', ['penarol'], 'PEÑAROL (MDP)'],
+  ['instituto', ['instituto'], 'INSTITUTO'], ['gimnasia', ['gimnasia'], 'GIMNASIA (CR)'],
+  ['atenas', ['atenas'], 'ATENAS (C)'], ['boca', ['boca'], 'BOCA'], ['obera', ['obera'], 'OBERÁ'],
+  ['olimpico', ['olimpico'], 'OLIMPICO (LB)'], ['argentino', ['argentino','junin'], 'ARGENTINO (J)'],
+  ['platense', ['platense'], 'PLATENSE'], ['racing', ['racing','chivilcoy'], 'RACING (CH)'],
+  ['launion', ['union fsa','union de formosa','la union'], 'LA UNION FSA'], ['lanus', ['lanus'], 'LANÚS'],
+  ['sanmartin', ['san martin'], 'SAN MARTÍN (C)'], ['ferro', ['ferro'], 'FERRO'],
+  ['regatas', ['regatas'], 'REGATAS (C)'], ['sanlorenzo', ['san lorenzo'], 'SAN LORENZO']
+];
+function s27Key(name) {
+  var n = s27Norm(name);
+  for (var i = 0; i < S27_TEAMS.length; i++) {
+    if (S27_TEAMS[i][1].some(function(k){ return n.indexOf(k) >= 0; })) return S27_TEAMS[i][0];
+  }
+  return n;
+}
+function s27Name(name) {
+  var k = s27Key(name);
+  for (var i = 0; i < S27_TEAMS.length; i++) if (S27_TEAMS[i][0] === k) return S27_TEAMS[i][2];
+  return String(name || '').toUpperCase();
+}
+function s27IsIDSC(name) { return s27Key(name) === 'independiente'; }
+function s27Today() { var d = new Date(Date.now() - 3 * 3600e3); return d.toISOString().slice(0, 10); }
+function s27DayDiff(a, b) { return Math.round((new Date(a + 'T12:00:00Z') - new Date(b + 'T12:00:00Z')) / 864e5); }
+function s27FechaTxt(iso) {
+  var d = new Date(iso + 'T12:00:00Z');
+  var dias = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  return dias[d.getUTCDay()] + ' ' + iso.slice(8, 10) + '/' + iso.slice(5, 7);
+}
+function s27Phi(z) { // CDF normal estándar
+  var t = 1 / (1 + 0.2316419 * Math.abs(z));
+  var d = 0.3989423 * Math.exp(-z * z / 2);
+  var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
 
-// ── Inicio 26/27 ──
+// ── datos combinados ──
+function s27Auto() { return s27Read('s27-auto') || {}; }
+function s27Standings() {
+  var st = (s27Auto().standings || []).map(function(r){ var o = {}; for (var k in r) o[k] = r[k]; return o; });
+  st.forEach(function(r){ r.pct = r.pj ? r.pg / r.pj : 0; r.diff = r.pf - r.pc; r.ptos = r.pj + r.pg; r.key = s27Key(r.team); });
+  st.sort(function(a, b){ return (b.pct - a.pct) || (b.diff - a.diff) || (b.pf - a.pf); });
+  st.forEach(function(r, i){ r.rank = i + 1; });
+  return st;
+}
+function s27Team(st, key) { return st.filter(function(r){ return r.key === key; })[0] || null; }
+// Fixture con resultados: los cargados a mano mandan; si falta, se toma el del scraper (mismo rival, ±1 día)
+function s27Fixture() {
+  var fx = (s27Read('s27-fixture') || []).map(function(g){ var o = {}; for (var k in g) o[k] = g[k]; return o; });
+  var auto = s27Auto(), res = auto.results || [];
+  fx.forEach(function(g){
+    g.key = s27Key(g.rival);
+    var a = res.filter(function(r){
+      return s27Key(r.rival) === g.key && r.date && Math.abs(s27DayDiff(r.date.slice(0, 10), g.fecha)) <= 1;
+    })[0];
+    if (g.idsc == null && a) { g.idsc = a.idsc; g.rival_pts = a.rival_pts; g.auto = true; }
+    if (!g.cuartos && a && a.cuartos) { g.cuartos = a.cuartos; g.cuartosAuto = true; }
+    if (!g.hora && auto.next && s27Key(auto.next.rival) === g.key && auto.next.date && s27DayDiff(auto.next.date.slice(0, 10), g.fecha) === 0) {
+      var m = /(\d{2}:\d{2})/.exec(auto.next.fecha || ''); if (m) g.hora = m[1];
+    }
+    g.played = g.idsc != null && g.rival_pts != null;
+    g.win = g.played && g.idsc > g.rival_pts;
+  });
+  var today = s27Today();
+  var nx = fx.filter(function(g){ return !g.played && g.fecha >= today; })[0];
+  if (nx) nx.isNext = true;
+  return fx;
+}
+function s27Played(fx) { return fx.filter(function(g){ return g.played; }); }
+
+// ── Predicción ──
+function s27Predict(game, st, fx) {
+  var me = s27Team(st, 'independiente'), rv = s27Team(st, game.key);
+  if (!me || !rv || !me.pj || !rv.pj) return null;
+  var pl = s27Played(fx), last = pl.slice(-5);
+  var sPF = me.pf / me.pj, sPC = me.pc / me.pj;
+  var lPF = last.length ? last.reduce(function(a, g){ return a + g.idsc; }, 0) / last.length : sPF;
+  var lPC = last.length ? last.reduce(function(a, g){ return a + g.rival_pts; }, 0) / last.length : sPC;
+  var offI = 0.7 * sPF + 0.3 * lPF, defI = 0.7 * sPC + 0.3 * lPC;
+  var offR = rv.pf / rv.pj, defR = rv.pc / rv.pj;
+  var h = game.local ? S27_HOME : -S27_HOME;
+  var eI = (offI + defR) / 2 + h, eR = (offR + defI) / 2 - h;
+  var p = s27Phi((eI - eR) / S27_SD);
+  return { eI: eI, eR: eR, p: p, me: me, rv: rv, offI: offI, defI: defI, offR: offR, defR: defR, last: last, sPF: sPF, sPC: sPC };
+}
+
+// ── Inicio ──
 function s27RenderHome() {
-  var auto = s27Read('s27-auto') || {};
-  var st = auto.standings || [];
-  var me = st.filter(function(r){ return s27IsIDSC(r.team); })[0];
+  var auto = s27Auto(), st = s27Standings(), fx = s27Fixture();
+  var me = s27Team(st, 'independiente');
   var k = document.getElementById('s27-kpis');
   if (k) {
     if (me) {
-      var diff = me.pf - me.pc, pct = me.pj ? me.pg / me.pj * 100 : 0;
       k.innerHTML =
-        '<div class="s27-kpi"><b class="gold">' + me.pos + '°</b><span>Posición</span></div>' +
+        '<div class="s27-kpi"><b class="gold">' + me.rank + '°</b><span>Posición</span></div>' +
         '<div class="s27-kpi"><b>' + me.pg + '–' + me.pp + '</b><span>Récord (' + me.pj + ' PJ)</span></div>' +
-        '<div class="s27-kpi"><b>' + s27Fmt(pct, 1) + '%</b><span>% victorias</span></div>' +
-        '<div class="s27-kpi"><b>' + s27Fmt(me.pj ? me.pf / me.pj : 0, 1) + '</b><span>Pts a favor / PJ</span></div>' +
-        '<div class="s27-kpi"><b>' + s27Fmt(me.pj ? me.pc / me.pj : 0, 1) + '</b><span>Pts en contra / PJ</span></div>' +
-        '<div class="s27-kpi"><b class="' + (diff >= 0 ? 'green' : 'red') + '">' + (diff >= 0 ? '+' : '') + diff + '</b><span>Diferencia</span></div>';
-    } else {
-      k.innerHTML = '<div class="s27-kpi" style="grid-column:1/-1"><span>Sin datos de tabla todavía</span></div>';
-    }
+        '<div class="s27-kpi"><b>' + s27Fmt(me.pct * 100, 1) + '%</b><span>% victorias</span></div>' +
+        '<div class="s27-kpi"><b>' + s27Fmt(me.pf / me.pj, 1) + '</b><span>Pts a favor / PJ</span></div>' +
+        '<div class="s27-kpi"><b>' + s27Fmt(me.pc / me.pj, 1) + '</b><span>Pts en contra / PJ</span></div>' +
+        '<div class="s27-kpi"><b class="' + (me.diff >= 0 ? 'green' : 'red') + '">' + (me.diff >= 0 ? '+' : '') + me.diff + '</b><span>Diferencia</span></div>';
+    } else k.innerHTML = '<div class="s27-kpi" style="grid-column:1/-1"><span>Sin datos de tabla todavía</span></div>';
   }
   var u = document.getElementById('s27-updated');
-  if (u) u.textContent = auto.updated ? 'ACTUALIZADO AL ' + auto.updated : '';
-
-  var n = document.getElementById('s27-next');
+  if (u) u.textContent = auto.updated ? 'DATOS AUTOMÁTICOS AL ' + auto.updated : '';
+  var n = document.getElementById('s27-next'), nx = fx.filter(function(g){ return g.isNext; })[0];
   if (n) {
-    var nx = auto.next;
-    if (nx && nx.rival) {
-      n.innerHTML = '<div class="s27-next-rival">' + s27Esc(nx.rival.toUpperCase()) + '</div>' +
-        '<div class="s27-next-meta">' + s27Esc(nx.fecha || '') + '</div>' +
-        '<span class="s27-cond ' + (nx.local ? 'loc">🏠 LOCAL · EL GIGANTE' : 'vis">✈️ VISITANTE') + '</span>';
-    } else {
-      n.innerHTML = '<div class="s27-empty">Sin próximo partido cargado. Se completa con la próxima corrida automática.</div>';
-    }
+    if (nx) {
+      var pr = s27Predict(nx, st, fx);
+      n.innerHTML = '<div class="s27-next-rival">' + s27Esc(nx.rival) + '</div>' +
+        '<div class="s27-next-meta">' + s27FechaTxt(nx.fecha) + (nx.hora ? ' · ' + nx.hora + ' hs' : ' · horario a confirmar') + ' · ' + s27Esc(nx.sede) + '</div>' +
+        '<span class="s27-cond ' + (nx.local ? 'loc">🏠 LOCAL' : 'vis">✈️ VISITANTE') + '</span>' +
+        (pr ? '<div class="s27-next-meta" style="margin-top:.8rem;">Proyección: <b style="color:var(--white)">IDSC ' + Math.round(pr.eI) + '–' + Math.round(pr.eR) + '</b> · ' + s27Fmt(pr.p * 100, 0) + '% de victoria</div>' : '');
+    } else n.innerHTML = '<div class="s27-empty">No hay próximo partido en el fixture.</div>';
   }
   var r = document.getElementById('s27-results');
   if (r) {
-    var res = (auto.results || []).slice().sort(function(a, b){ return (b.date || '').localeCompare(a.date || ''); });
-    if (!res.length) {
-      r.innerHTML = '<div class="s27-empty">Todavía no hay resultados cargados. Se completan con la próxima corrida automática.</div>';
-    } else {
-      var html = res.slice(0, 6).map(function(g){
-        var w = g.idsc > g.rival_pts;
-        return '<div class="s27-res"><div class="s27-wl ' + (w ? 'w">G' : 'l">P') + '</div>' +
-          '<div class="s27-res-date">' + s27Esc(g.fecha || '') + '</div>' +
-          '<div>' + (g.local ? 'vs ' : '@ ') + s27Esc(s27Title(g.rival)) + '</div>' +
+    var pl = s27Played(fx).slice().reverse();
+    if (!pl.length) r.innerHTML = '<div class="s27-empty">Todavía no hay resultados.</div>';
+    else {
+      r.innerHTML = pl.slice(0, 5).map(function(g){
+        return '<div class="s27-res"><div class="s27-wl ' + (g.win ? 'w">G' : 'l">P') + '</div>' +
+          '<div class="s27-res-date">' + s27FechaTxt(g.fecha) + '</div>' +
+          '<div>' + (g.local ? 'vs ' : '@ ') + s27Esc(g.rival) + '</div>' +
           '<div class="s27-res-score">' + g.idsc + '–' + g.rival_pts + '</div></div>';
-      }).join('');
-      var last5 = res.slice(0, 5).reverse().map(function(g){
-        var w = g.idsc > g.rival_pts;
-        return '<span class="s27-wl ' + (w ? 'w' : 'l') + '" style="width:1.6rem;display:inline-block;">' + (w ? 'G' : 'P') + '</span>';
-      }).join('');
-      r.innerHTML = html + '<div class="s27-streak"><span class="s27-res-date" style="margin-right:.4rem;align-self:center;">ÚLTIMOS 5 →</span>' + last5 + '</div>';
+      }).join('') + '<div class="s27-streak"><span class="s27-res-date" style="margin-right:.4rem;align-self:center;">ÚLTIMOS 5 →</span>' +
+        pl.slice(0, 5).reverse().map(function(g){ return '<span class="s27-wl ' + (g.win ? 'w' : 'l') + '" style="width:1.6rem;display:inline-block;">' + (g.win ? 'G' : 'P') + '</span>'; }).join('') + '</div>';
     }
   }
 }
 
-// ── Tabla 26/27 ──
+// ── Fixture ──
+function s27RenderFixture() {
+  var fx = s27Fixture(), pl = s27Played(fx);
+  var rec = function(arr){ var w = arr.filter(function(g){ return g.win; }).length; return w + '–' + (arr.length - w); };
+  var loc = pl.filter(function(g){ return g.local; }), vis = pl.filter(function(g){ return !g.local; });
+  var k = document.getElementById('s27-fix-kpis');
+  if (k) k.innerHTML =
+    '<div class="s27-kpi"><b>' + pl.length + '/' + fx.length + '</b><span>Jugados</span></div>' +
+    '<div class="s27-kpi"><b class="gold">' + rec(pl) + '</b><span>Récord</span></div>' +
+    '<div class="s27-kpi"><b>' + rec(loc) + '</b><span>Local</span></div>' +
+    '<div class="s27-kpi"><b>' + rec(vis) + '</b><span>Visitante</span></div>' +
+    '<div class="s27-kpi"><b>' + (fx.length - pl.length) + '</b><span>Restantes</span></div>' +
+    '<div class="s27-kpi"><b>' + fx.filter(function(g){ return !g.played && g.local; }).length + '</b><span>Restan de local</span></div>';
+  var el = document.getElementById('s27-fixture-list'); if (!el) return;
+  var meses = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+  var html = '', lastM = '';
+  fx.forEach(function(g){
+    var m = g.fecha.slice(0, 7);
+    if (m !== lastM) { html += '<div class="s27-month">' + meses[+g.fecha.slice(5, 7) - 1] + ' ' + g.fecha.slice(0, 4) + '</div>'; lastM = m; }
+    var sc = g.played ? '<div class="s27-fx-score ' + (g.win ? 'w' : 'l') + '">' + (g.win ? 'G ' : 'P ') + g.idsc + '–' + g.rival_pts + '</div>'
+                      : '<div class="s27-fx-score p">' + (g.hora ? g.hora + ' hs' : 'a confirmar') + '</div>';
+    html += '<div class="s27-fx ' + (g.isNext ? 'next' : (g.played ? '' : 'pending')) + '">' +
+      '<div class="s27-fx-n">F' + g.n + '</div><div class="s27-fx-date">' + s27FechaTxt(g.fecha) + '</div>' +
+      '<div>' + (g.local ? '🏠' : '✈️') + '</div>' +
+      '<div class="s27-fx-rival">' + (g.local ? 'vs ' : '@ ') + s27Esc(g.rival) + (g.isNext ? '<span class="s27-tag-next">PRÓXIMO</span>' : '') + '</div>' +
+      '<div class="s27-fx-sede">' + s27Esc(g.sede) + '</div>' + sc + '</div>';
+  });
+  el.innerHTML = html;
+}
+
+// ── Tabla ──
 function s27RenderTabla() {
-  var auto = s27Read('s27-auto') || {};
-  var el = document.getElementById('s27-standings');
+  var auto = s27Auto(), st = s27Standings();
   var up = document.getElementById('s27-tabla-upd');
   if (up) up.textContent = auto.updated ? 'Actualizada al ' + auto.updated : '';
-  if (!el) return;
-  var st = (auto.standings || []).slice().sort(function(a, b){ return a.pos - b.pos; });
+  var el = document.getElementById('s27-standings'); if (!el) return;
   el.innerHTML = st.map(function(s){
-    var idsc = s27IsIDSC(s.team);
-    var zone = s.pos <= 4 ? 'playoff-zone' : (s.pos <= 12 ? 'playoffs-pre' : 'out-zone');
-    var pct = s.pj ? (s.pg / s.pj * 100) : 0, diff = s.pf - s.pc;
+    var idsc = s.key === 'independiente';
+    var zone = s.rank <= 4 ? 'playoff-zone' : (s.rank <= 12 ? 'playoffs-pre' : 'out-zone');
     return '<div class="standings-row ' + (idsc ? 'standings-idsc ' : '') + zone + '">' +
-      '<span class="st-pos st-pos-num">' + s.pos + '</span>' +
-      '<span class="st-team">' + (idsc ? '⭐ ' : '') + s27Esc(String(s.team).toUpperCase()) + '</span>' +
+      '<span class="st-pos st-pos-num">' + s.rank + '</span>' +
+      '<span class="st-team">' + (idsc ? '⭐ ' : '') + s27Esc(s27Name(s.team)) + '</span>' +
       '<span class="st-num">' + s.pj + '</span><span class="st-num">' + s.pg + '</span><span class="st-num">' + s.pp + '</span>' +
       '<span class="st-num">' + s.pf + '</span><span class="st-num">' + s.pc + '</span>' +
-      '<span class="st-num">' + (diff >= 0 ? '+' : '') + diff + '</span>' +
-      '<span class="st-num">' + s27Fmt(pct, 1) + '%</span></div>';
+      '<span class="st-num">' + s.ptos + '</span>' +
+      '<span class="st-num">' + s27Fmt(s.pct * 100, 1) + '%</span></div>';
   }).join('') || '<div class="standings-row"><span></span><span class="st-team" style="color:var(--muted)">Sin datos todavía</span></div>';
 }
 
-// ── Plantel 26/27 ──
+// ── Plantel ──
+function s27IP10(p) { // p con pts, ast, ro, rd, rec, tap, perd, frec, fcom, min
+  if (!p || !p.min || p.perd == null || p.frec == null || p.fcom == null) return null;
+  return (p.pts + p.ast * 1.3 + p.ro * 1.3 + p.rd * 1.1 + p.rec * 1.4 + p.tap * 1.3 - p.perd * 1.3 + p.frec * 0.7 - p.fcom * 0.6) / p.min * 10;
+}
 function s27Rows() {
   var P = s27Read('s27-plantel') || { jugadores: [] };
   return (P.jugadores || []).map(function(p){
@@ -8417,32 +8721,27 @@ function s27Rows() {
     var ts = (fga + 0.44 * p.tl[1]) > 0 ? p.pts / (2 * (fga + 0.44 * p.tl[1])) * 100 : null;
     return {
       n: p.n, pj: p.pj, min: p.min, pts: p.pts, ro: p.ro, rd: p.rd, rt: p.ro + p.rd,
-      ast: p.ast, rec: p.rec, tap: p.tap, tapr: p.tapr,
+      ast: p.ast, rec: p.rec, tap: p.tap, tapr: p.tapr, perd: p.perd, frec: p.frec, fcom: p.fcom,
       tl: p.tl, t2: p.t2, t3: p.t3,
       tlp: s27Pct(p.tl[0], p.tl[1]), t2p: s27Pct(p.t2[0], p.t2[1]), t3p: s27Pct(p.t3[0], p.t3[1]),
-      tcp: s27Pct(fgm, fga), ts: ts, isNew: (window.IDSC_ALTAS_2627 || []).indexOf(p.n) >= 0
+      tcp: s27Pct(fgm, fga), ts: ts, ip: s27IP10(p), isNew: (window.IDSC_ALTAS_2627 || []).indexOf(p.n) >= 0
     };
   });
 }
 var S27_COLS = [
-  { k: 'n',   t: 'JUGADOR' },
-  { k: 'pj',  t: 'PJ',  f: function(r){ return r.pj; } },
-  { k: 'min', t: 'MIN', per: true },
-  { k: 'pts', t: 'PTS', per: true, hi: true },
+  { k: 'n',   t: 'JUGADOR' }, { k: 'pj', t: 'PJ' },
+  { k: 'min', t: 'MIN', per: true }, { k: 'pts', t: 'PTS', per: true, hi: true },
   { k: 'tl',  t: 'TL',  shot: 'tl' },  { k: 'tlp', t: 'TL%', pct: true },
   { k: 't2',  t: 'T2',  shot: 't2' },  { k: 't2p', t: 'T2%', pct: true },
   { k: 't3',  t: 'T3',  shot: 't3' },  { k: 't3p', t: 'T3%', pct: true },
   { k: 'tcp', t: 'TC%', pct: true },   { k: 'ts',  t: 'TS%', pct: true, hi: true },
   { k: 'ro',  t: 'RO',  per: true },   { k: 'rd',  t: 'RD',  per: true },
-  { k: 'rt',  t: 'RT',  per: true, hi: true },
-  { k: 'ast', t: 'AST', per: true, hi: true },
-  { k: 'rec', t: 'REC', per: true },   { k: 'tap', t: 'TAP', per: true }
+  { k: 'rt',  t: 'RT',  per: true, hi: true }, { k: 'ast', t: 'AST', per: true, hi: true },
+  { k: 'rec', t: 'REC', per: true },   { k: 'tap', t: 'TAP', per: true },
+  { k: 'ip',  t: 'IP10', pct: true, hi: true }
 ];
 function s27Cell(r, c, mode) {
-  if (c.shot) {
-    var s = r[c.shot];
-    return mode === 'pp' && r.pj ? s27Fmt(s[0] / r.pj, 1) + '/' + s27Fmt(s[1] / r.pj, 1) : s[0] + '/' + s[1];
-  }
+  if (c.shot) { var s = r[c.shot]; return mode === 'pp' && r.pj ? s27Fmt(s[0] / r.pj, 1) + '/' + s27Fmt(s[1] / r.pj, 1) : s[0] + '/' + s[1]; }
   if (c.pct) return r[c.k] == null ? '—' : s27Fmt(r[c.k], 1);
   if (c.per) return mode === 'pp' ? (r.pj ? s27Fmt(r[c.k] / r.pj, 1) : '0') : (c.k === 'min' ? s27Fmt(r[c.k], 1) : r[c.k]);
   return r[c.k];
@@ -8469,8 +8768,7 @@ function s27RenderTable() {
   var rows = s27Rows(), mode = S27.mode;
   rows.sort(function(a, b){
     var va = s27SortVal(a, S27.sortKey, mode), vb = s27SortVal(b, S27.sortKey, mode);
-    if (typeof va === 'string') return va.localeCompare(vb) * S27.sortDir;
-    return (va - vb) * S27.sortDir;
+    return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * S27.sortDir;
   });
   var head = '<tr>' + S27_COLS.map(function(c){
     return '<th class="' + (S27.sortKey === c.k ? 'sorted' : '') + '" onclick="s27Sort(\'' + c.k + '\')">' + c.t + (S27.sortKey === c.k ? (S27.sortDir < 0 ? ' ▾' : ' ▴') : '') + '</th>';
@@ -8481,17 +8779,16 @@ function s27RenderTable() {
       return '<td class="' + (c.hi ? 'hi' : '') + '">' + s27Cell(r, c, mode) + '</td>';
     }).join('') + '</tr>';
   }).join('');
-  // Totales de equipo
   var P = s27Read('s27-plantel') || {}, G = P.partidos_equipo || 0;
-  var sum = function(k){ return rows.reduce(function(a, r){ return a + r[k]; }, 0); };
+  var sum = function(k){ return rows.reduce(function(a, r){ return a + (r[k] || 0); }, 0); };
   var sumS = function(k){ return [rows.reduce(function(a, r){ return a + r[k][0]; }, 0), rows.reduce(function(a, r){ return a + r[k][1]; }, 0)]; };
   var T = { pj: G, min: sum('min'), pts: sum('pts'), ro: sum('ro'), rd: sum('rd'), rt: sum('rt'), ast: sum('ast'), rec: sum('rec'), tap: sum('tap'),
-            tl: sumS('tl'), t2: sumS('t2'), t3: sumS('t3') };
+            tl: sumS('tl'), t2: sumS('t2'), t3: sumS('t3'), ip: null };
   T.tlp = s27Pct(T.tl[0], T.tl[1]); T.t2p = s27Pct(T.t2[0], T.t2[1]); T.t3p = s27Pct(T.t3[0], T.t3[1]);
   T.tcp = s27Pct(T.t2[0] + T.t3[0], T.t2[1] + T.t3[1]);
   T.ts = T.pts / (2 * (T.t2[1] + T.t3[1] + 0.44 * T.tl[1])) * 100;
   var tot = '<tr class="tot">' + S27_COLS.map(function(c){
-    if (c.k === 'n') return '<td>EQUIPO' + (G ? ' · ' + G + ' PJ' : '') + '</td>';
+    if (c.k === 'n') return '<td>EQUIPO · ' + G + ' PJ</td>';
     if (c.k === 'pj') return '<td>' + G + '</td>';
     return '<td>' + s27Cell(T, c, mode) + '</td>';
   }).join('') + '</tr>';
@@ -8502,26 +8799,250 @@ function s27RenderPlantel() {
   var sub = document.getElementById('s27-plantel-sub');
   if (sub) sub.textContent = 'Estadísticas acumuladas de la fase regular · ' + (P.partidos_equipo || 0) + ' partidos · datos al ' + (P.fecha || '—') + '.';
   var chips = function(list, cls){ return list.map(function(n){ return '<span class="s27-chip ' + cls + '">' + s27Esc(n) + '</span>'; }).join(''); };
-  var roster = window.IDSC_ROSTER_2627 || [], altas = window.IDSC_ALTAS_2627 || [];
-  var el;
+  var roster = window.IDSC_ROSTER_2627 || [], altas = window.IDSC_ALTAS_2627 || [], el;
   if ((el = document.getElementById('s27-altas')))  el.innerHTML = chips(altas, 'in');
   if ((el = document.getElementById('s27-siguen'))) el.innerHTML = chips(roster.filter(function(n){ return altas.indexOf(n) < 0; }), '');
   if ((el = document.getElementById('s27-bajas')))  el.innerHTML = chips(window.IDSC_BAJAS_2627 || [], 'out');
   var rows = s27Rows().filter(function(r){ return r.pj > 0; });
   var lead = function(label, key, perGame, minFilter){
-    var c = rows.filter(minFilter || function(){ return true; });
-    c.sort(function(a, b){ return (perGame ? b[key] / b.pj - a[key] / a.pj : b[key] - a[key]); });
+    var c = rows.filter(minFilter || function(){ return true; }).filter(function(r){ return r[key] != null; });
+    c.sort(function(a, b){ return perGame ? b[key] / b.pj - a[key] / a.pj : b[key] - a[key]; });
     var top = c[0]; if (!top) return '';
-    var v = perGame ? s27Fmt(top[key] / top.pj, 1) : s27Fmt(top[key], 1);
-    return '<div class="s27-leader"><span>' + label + '</span><b>' + v + '</b><em>' + s27Esc(top.n) + '</em></div>';
+    return '<div class="s27-leader"><span>' + label + '</span><b>' + s27Fmt(perGame ? top[key] / top.pj : top[key], 1) + '</b><em>' + s27Esc(top.n) + '</em></div>';
   };
+  var hasIP = rows.some(function(r){ return r.ip != null; });
   if ((el = document.getElementById('s27-leaders'))) el.innerHTML =
     lead('PUNTOS / PJ', 'pts', true) + lead('REBOTES / PJ', 'rt', true) + lead('ASISTENCIAS / PJ', 'ast', true) +
-    lead('RECUPEROS / PJ', 'rec', true) + lead('TS% · mín. 50 min', 'ts', false, function(r){ return r.min >= 50; });
+    lead('RECUPEROS / PJ', 'rec', true) +
+    (hasIP ? lead('IP10 · mín. 50 min', 'ip', false, function(r){ return r.min >= 50; }) : lead('TS% · mín. 50 min', 'ts', false, function(r){ return r.min >= 50; }));
+  if ((el = document.getElementById('s27-ip-note'))) el.innerHTML = hasIP ? '' :
+    '<br><b style="color:var(--gold);">IP10 de temporada pendiente:</b> faltan pérdidas, faltas cometidas y faltas recibidas en la planilla acumulada.';
   s27RenderTable();
 }
 
-// ── Navegación por temporada ──
+// ── IP10 ──
+var S27_COLORS = ['#F5A623','#4AE382','#5B9BF0','#E74C3C','#C39BD3','#1ABC9C','#F39C12','#EC7063','#85C1E9','#F7DC6F','#AAB7B8','#58D68D','#DC7633'];
+function s27IPSeries(fx) {
+  var games = s27Played(fx).filter(function(g){ return g.box; });
+  var names = {};
+  games.forEach(function(g){ Object.keys(g.box).forEach(function(n){ names[n] = 1; }); });
+  var series = Object.keys(names).map(function(n){
+    var tot = { pts: 0, ast: 0, ro: 0, rd: 0, rec: 0, tap: 0, perd: 0, frec: 0, fcom: 0, min: 0 }, pj = 0;
+    var vals = games.map(function(g){
+      var b = g.box[n]; if (!b || !b.min) return null;
+      pj++; for (var k in tot) tot[k] += (b[k] || 0);
+      return s27IP10(b);
+    });
+    return { n: n, vals: vals, pj: pj, min: tot.min, ip: s27IP10(tot), best: Math.max.apply(null, vals.filter(function(v){ return v != null; }).concat([-99])) };
+  }).sort(function(a, b){ return (b.ip || -99) - (a.ip || -99); });
+  return { games: games, series: series };
+}
+function s27RenderIP() {
+  var fx = s27Fixture(), d = s27IPSeries(fx), pl = s27Played(fx);
+  var empty = document.getElementById('s27-ip-empty'), box = document.getElementById('s27-ip-chartbox');
+  var cnt = document.getElementById('s27-ip-count');
+  if (cnt) cnt.textContent = d.games.length + ' de ' + pl.length + ' partidos con planilla';
+  if (empty) empty.innerHTML = d.games.length >= pl.length ? '' :
+    '<div class="s27-warn"><b>Faltan planillas de ' + (pl.length - d.games.length) + ' partido' + (pl.length - d.games.length === 1 ? '' : 's') + '.</b> ' +
+    'El IP10 por partido necesita minutos, puntos, asistencias, rebotes (of/def), recuperos, tapones, pérdidas, faltas cometidas y faltas recibidas de cada jugador. ' +
+    'Sale del play-by-play o de la planilla del partido. El gráfico se va construyendo a medida que se cargan.<br>Pendientes: ' +
+    pl.filter(function(g){ return !g.box; }).map(function(g){ return 'F' + g.n + ' ' + s27Esc(g.rival); }).join(' · ') + '</div>';
+  var tb = document.getElementById('s27-ip-table');
+  if (tb) {
+    if (!d.series.length) tb.innerHTML = '<tbody><tr><td style="color:var(--muted);font-family:DM Sans,sans-serif;font-weight:400;">Sin planillas cargadas todavía.</td></tr></tbody>';
+    else tb.innerHTML = '<thead><tr><th>JUGADOR</th><th>PJ</th><th>MIN</th><th>IP10 TEMP.</th><th>MEJOR PARTIDO</th><th>ÚLTIMO</th><th>IP10 25/26*</th></tr></thead><tbody>' +
+      d.series.map(function(s){
+        var prev = (s27Read('s27-prev') || {}).ip10_muestra || {}, pk = s.n.split(',')[0];
+        var lastV = s.vals.filter(function(v){ return v != null; }).slice(-1)[0];
+        return '<tr><td>' + s27Esc(s.n) + '</td><td>' + s.pj + '</td><td>' + s27Fmt(s.min, 1) + '</td><td class="hi">' + s27Fmt(s.ip, 2) +
+          '</td><td>' + s27Fmt(s.best > -99 ? s.best : null, 2) + '</td><td>' + s27Fmt(lastV, 2) + '</td><td>' + s27Fmt(prev[pk], 2) + '</td></tr>';
+      }).join('') + '</tbody>';
+  }
+  if (!box) return;
+  if (!d.games.length || typeof Chart === 'undefined') { box.style.display = 'none'; return; }
+  box.style.display = '';
+  if (!S27.ipOn) S27.ipOn = d.series.slice(0, 5).map(function(s){ return s.n; });
+  var chips = document.getElementById('s27-ip-players');
+  chips.innerHTML = d.series.map(function(s, i){
+    var on = S27.ipOn.indexOf(s.n) >= 0;
+    return '<button class="' + (on ? 'on' : '') + '" style="' + (on ? 'color:' + S27_COLORS[i % 13] : '') + '" onclick="s27IPToggle(\'' + s.n.replace(/'/g, "\\'") + '\')">' + s27Esc(s.n) + '</button>';
+  }).join('');
+  var labels = d.games.map(function(g){ return 'F' + g.n + ' ' + g.rival.replace(/\s*\(.*\)\s*/, ''); });
+  var ds = d.series.map(function(s, i){
+    return { label: s.n, data: s.vals, borderColor: S27_COLORS[i % 13], backgroundColor: S27_COLORS[i % 13], spanGaps: true, tension: .25, pointRadius: 4, hidden: S27.ipOn.indexOf(s.n) < 0 };
+  });
+  if (S27.ipChart) S27.ipChart.destroy();
+  S27.ipChart = new Chart(document.getElementById('s27-ip-chart'), {
+    type: 'line', data: { labels: labels, datasets: ds },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+      scales: { x: { ticks: { color: '#7A8FA6' }, grid: { color: 'rgba(238,242,247,.05)' } },
+                y: { ticks: { color: '#7A8FA6' }, grid: { color: 'rgba(238,242,247,.05)' }, title: { display: true, text: 'IP10', color: '#7A8FA6' } } } }
+  });
+}
+function s27IPToggle(n) {
+  var i = S27.ipOn.indexOf(n); if (i >= 0) S27.ipOn.splice(i, 1); else S27.ipOn.push(n);
+  s27RenderIP();
+}
+
+// ── Cuartos ──
+function s27RenderCuartos() {
+  var fx = s27Fixture(), pl = s27Played(fx), withQ = pl.filter(function(g){ return g.cuartos && g.cuartos.length >= 4; });
+  var miss = document.getElementById('s27-q-missing');
+  if (miss) miss.innerHTML = withQ.length >= pl.length ? '' :
+    '<div class="s27-warn"><b>Faltan parciales de ' + (pl.length - withQ.length) + ' de ' + pl.length + ' partidos.</b> ' +
+    'El scraper intenta traerlos solo desde 365scores; si no aparecen después de la próxima corrida, salen de la planilla o del play-by-play.<br>Pendientes: ' +
+    pl.filter(function(g){ return !(g.cuartos && g.cuartos.length >= 4); }).map(function(g){ return 'F' + g.n + ' ' + s27Esc(g.rival); }).join(' · ') + '</div>';
+  var avg = document.getElementById('s27-q-avg');
+  if (avg) {
+    avg.innerHTML = [0, 1, 2, 3].map(function(q){
+      if (!withQ.length) return '<div class="s27-q"><span>' + (q + 1) + '° CUARTO</span><b style="color:var(--muted)">—</b><small>sin datos</small></div>';
+      var a = 0, b = 0, w = 0;
+      withQ.forEach(function(g){ a += g.cuartos[q][0]; b += g.cuartos[q][1]; if (g.cuartos[q][0] > g.cuartos[q][1]) w++; });
+      a /= withQ.length; b /= withQ.length; var dlt = a - b;
+      return '<div class="s27-q"><span>' + (q + 1) + '° CUARTO</span><b class="' + (dlt >= 0 ? 's27-up' : 's27-down') + '">' + s27Sign(dlt, 1) + '</b>' +
+        '<small>' + s27Fmt(a, 1) + ' vs ' + s27Fmt(b, 1) + ' · ganó ' + w + '/' + withQ.length + '</small>' +
+        '<div class="s27-q-bar"><div style="width:' + (a / (a + b) * 100) + '%;background:var(--gold)"></div><div style="flex:1;background:rgba(231,76,60,.5)"></div></div></div>';
+    }).join('');
+  }
+  var tb = document.getElementById('s27-q-table');
+  if (tb) {
+    tb.innerHTML = '<thead><tr><th>PARTIDO</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>OT</th><th>FINAL</th></tr></thead><tbody>' +
+      pl.map(function(g){
+        var q = g.cuartos || [];
+        var cell = function(i){ if (!q[i]) return '<td>—</td>'; var c = q[i][0] > q[i][1] ? 's27-up' : (q[i][0] < q[i][1] ? 's27-down' : ''); return '<td class="' + c + '">' + q[i][0] + '–' + q[i][1] + '</td>'; };
+        var ot = q.length > 4 ? q.slice(4).map(function(x){ return x[0] + '–' + x[1]; }).join(' / ') : (q.length ? '' : '—');
+        return '<tr><td>' + (g.local ? '🏠 vs ' : '✈️ @ ') + s27Esc(g.rival) + ' <span style="color:var(--muted);font-family:DM Mono,monospace;font-size:.66rem;">F' + g.n + '</span></td>' +
+          cell(0) + cell(1) + cell(2) + cell(3) + '<td>' + ot + '</td><td class="' + (g.win ? 's27-up' : 's27-down') + '">' + g.idsc + '–' + g.rival_pts + '</td></tr>';
+      }).join('') + '</tbody>';
+  }
+}
+
+// ── Predicción ──
+function s27RenderPred() {
+  var st = s27Standings(), fx = s27Fixture(), main = document.getElementById('s27-pred-main');
+  var nx = fx.filter(function(g){ return g.isNext; })[0];
+  if (main) {
+    var pr = nx ? s27Predict(nx, st, fx) : null;
+    if (!pr) main.innerHTML = '<div class="s27-warn">No hay datos suficientes para proyectar el próximo partido.</div>';
+    else {
+      var pI = pr.p * 100, me = pr.me, rv = pr.rv;
+      var pl = s27Played(fx), loc = pl.filter(function(g){ return g.local === nx.local; });
+      var locW = loc.filter(function(g){ return g.win; }).length;
+      var h2h = pl.filter(function(g){ return g.key === nx.key; });
+      var f = [];
+      f.push((nx.local ? '➕ IDSC juega de local' : '➖ IDSC juega de visitante') + ' <small>(' + (nx.local ? '+' : '−') + '3,5 pts de ajuste). Esta temporada ' + (nx.local ? 'de local' : 'de visitante') + ': ' + locW + '–' + (loc.length - locW) + '.</small>');
+      f.push('ℹ️ ' + s27Esc(nx.rival) + ': ' + rv.rank + '° con ' + rv.pg + '–' + rv.pp + ' <small>(' + s27Fmt(rv.pf / rv.pj, 1) + ' a favor / ' + s27Fmt(rv.pc / rv.pj, 1) + ' en contra por partido).</small>');
+      f.push((pr.offI >= pr.offR ? '➕' : '➖') + ' Ataque: IDSC ' + s27Fmt(pr.offI, 1) + ' vs ' + s27Fmt(pr.offR, 1) + ' del rival <small>(pts por partido, IDSC ponderado con forma reciente)</small>.');
+      f.push((pr.defI <= pr.defR ? '➕' : '➖') + ' Defensa: IDSC recibe ' + s27Fmt(pr.defI, 1) + ' vs ' + s27Fmt(pr.defR, 1) + ' del rival.');
+      var lw = pr.last.filter(function(g){ return g.win; }).length;
+      f.push((lw >= pr.last.length / 2 ? '➕' : '➖') + ' Forma IDSC: ' + lw + '–' + (pr.last.length - lw) + ' en los últimos ' + pr.last.length + ' <small>(' + s27Fmt(pr.last.reduce(function(a, g){ return a + g.idsc - g.rival_pts; }, 0) / (pr.last.length || 1), 1) + ' de diferencia promedio).</small>');
+      if (h2h.length) f.push('🔁 Ya se enfrentaron esta temporada: ' + h2h.map(function(g){ return (g.win ? 'G ' : 'P ') + g.idsc + '–' + g.rival_pts + (g.local ? ' (L)' : ' (V)'); }).join(', ') + '.');
+      main.innerHTML = '<div class="s27-pred"><div class="s27-panel">' +
+        '<h4>' + s27FechaTxt(nx.fecha) + (nx.hora ? ' · ' + nx.hora + ' hs' : '') + ' · ' + s27Esc(nx.sede).toUpperCase() + '</h4>' +
+        '<span class="s27-cond ' + (nx.local ? 'loc">🏠 LOCAL' : 'vis">✈️ VISITANTE') + '</span>' +
+        '<div class="s27-score"><div><div class="tm">IDSC OLIVA</div><div class="pt" style="color:var(--gold)">' + Math.round(pr.eI) + '</div></div>' +
+        '<div class="vs">proyección</div><div><div class="tm">' + s27Esc(nx.rival) + '</div><div class="pt">' + Math.round(pr.eR) + '</div></div></div>' +
+        '<div class="s27-prob"><div style="width:' + pI + '%;background:var(--gold)"></div><div style="flex:1;background:rgba(231,76,60,.55)"></div></div>' +
+        '<div class="s27-prob-l"><span style="color:var(--gold)">IDSC ' + s27Fmt(pI, 1) + '%</span><span style="color:#F1948A">' + s27Esc(nx.rival) + ' ' + s27Fmt(100 - pI, 1) + '%</span></div>' +
+        '</div><div class="s27-panel"><h4>FACTORES CLAVE</h4><ul class="s27-factors">' + f.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>';
+    }
+  }
+  var tb = document.getElementById('s27-pred-next');
+  if (tb) {
+    var up = fx.filter(function(g){ return !g.played && g.fecha >= s27Today(); }).slice(0, 5);
+    tb.innerHTML = '<thead><tr><th>FECHA</th><th>RIVAL</th><th>CONDICIÓN</th><th>RIVAL EN TABLA</th><th>PROYECCIÓN</th><th>% VICTORIA IDSC</th></tr></thead><tbody>' +
+      up.map(function(g){
+        var p = s27Predict(g, st, fx);
+        return '<tr><td>' + s27FechaTxt(g.fecha) + '</td><td>' + s27Esc(g.rival) + '</td><td>' + (g.local ? '🏠 Local' : '✈️ Visitante') + '</td>' +
+          '<td>' + (p ? p.rv.rank + '° (' + p.rv.pg + '–' + p.rv.pp + ')' : '—') + '</td>' +
+          '<td class="hi">' + (p ? Math.round(p.eI) + '–' + Math.round(p.eR) : '—') + '</td>' +
+          '<td class="' + (p && p.p >= .5 ? 's27-up' : 's27-down') + '">' + (p ? s27Fmt(p.p * 100, 0) + '%' : '—') + '</td></tr>';
+      }).join('') + '</tbody>';
+  }
+}
+
+// ── Comparativo 26/27 vs 25/26 ──
+function s27TeamAgg(players) {
+  var T = { pts: 0, tl: [0, 0], t2: [0, 0], t3: [0, 0], ro: 0, rd: 0, ast: 0, rec: 0, tap: 0, perd: 0, fcom: 0, hasPerd: true };
+  players.forEach(function(p){
+    ['pts','ro','rd','ast','rec','tap'].forEach(function(k){ T[k] += p[k] || 0; });
+    if (p.perd == null || p.fcom == null) T.hasPerd = false; else { T.perd += p.perd; T.fcom += p.fcom; }
+    ['tl','t2','t3'].forEach(function(k){ T[k][0] += p[k][0]; T[k][1] += p[k][1]; });
+  });
+  return T;
+}
+function s27RenderComp() {
+  var prev = s27Read('s27-prev'), P = s27Read('s27-plantel') || {}, st = s27Standings();
+  if (!prev) return;
+  var me = s27Team(st, 'independiente'), fx = s27Fixture(), pl = s27Played(fx);
+  var G = pl.length || P.partidos_equipo || 1, G0 = prev.pj;
+  var A = s27TeamAgg(P.jugadores || []), B = prev.equipo;
+  var ts = function(T){ return T.pts / (2 * (T.t2[1] + T.t3[1] + 0.44 * T.tl[1])) * 100; };
+  var rec = function(arr){ var w = arr.filter(function(g){ return g.win; }).length; return arr.length ? w / arr.length * 100 : null; };
+  var pf = pl.reduce(function(a, g){ return a + g.idsc; }, 0), pc = pl.reduce(function(a, g){ return a + g.rival_pts; }, 0);
+  var rows = [
+    ['% victorias', rec(pl), prev.pg / G0 * 100, 1, 1, '%'],
+    ['Posición', me ? me.rank : null, prev.pos, 0, -1, '°'],
+    ['Puntos a favor', pf / G, prev.pf / G0, 1, 1],
+    ['Puntos en contra', pc / G, prev.pc / G0, 1, -1],
+    ['Diferencia', (pf - pc) / G, (prev.pf - prev.pc) / G0, 1, 1],
+    ['TL %', s27Pct(A.tl[0], A.tl[1]), s27Pct(B.tl[0], B.tl[1]), 1, 1, '%'],
+    ['T2 %', s27Pct(A.t2[0], A.t2[1]), s27Pct(B.t2[0], B.t2[1]), 1, 1, '%'],
+    ['T3 %', s27Pct(A.t3[0], A.t3[1]), s27Pct(B.t3[0], B.t3[1]), 1, 1, '%'],
+    ['Triples intentados', A.t3[1] / G, B.t3[1] / G0, 1, 0],
+    ['TS %', ts(A), ts(B), 1, 1, '%'],
+    ['Rebotes ofensivos', A.ro / G, B.ro / G0, 1, 1],
+    ['Rebotes defensivos', A.rd / G, B.rd / G0, 1, 1],
+    ['Rebotes totales', (A.ro + A.rd) / G, (B.ro + B.rd) / G0, 1, 1],
+    ['Asistencias', A.ast / G, B.ast / G0, 1, 1],
+    ['Recuperos', A.rec / G, B.rec / G0, 1, 1],
+    ['Tapones', A.tap / G, B.tap / G0, 1, 1],
+    ['Pérdidas', A.hasPerd ? A.perd / G : null, B.perd / G0, 1, -1],
+    ['Faltas cometidas', A.hasPerd ? A.fcom / G : null, B.fcom / G0, 1, -1]
+  ];
+  var cnt = document.getElementById('s27-comp-count');
+  if (cnt) cnt.textContent = '26/27: ' + G + ' PJ · 25/26: ' + G0 + ' PJ';
+  var t = document.getElementById('s27-comp-team');
+  if (t) t.innerHTML = '<thead><tr><th>INDICADOR (por partido)</th><th>26/27</th><th>25/26</th><th>VARIACIÓN</th></tr></thead><tbody>' +
+    rows.map(function(r){
+      var d = (r[1] == null || r[2] == null) ? null : r[1] - r[2];
+      var cls = d == null || r[4] === 0 || Math.abs(d) < 0.05 ? '' : ((d * r[4] > 0) ? 's27-up' : 's27-down');
+      var u = r[5] || '';
+      return '<tr><td>' + r[0] + '</td><td class="hi">' + (r[1] == null ? '<span style="color:var(--muted)">pendiente</span>' : s27Fmt(r[1], r[3]) + u) + '</td><td>' + s27Fmt(r[2], r[3]) + u + '</td>' +
+        '<td class="' + cls + '">' + (d == null ? '—' : s27Sign(d, r[3]) + (u === '%' ? ' pp' : (u === '°' ? '' : ''))) + '</td></tr>';
+    }).join('') + '</tbody>';
+  var tp = document.getElementById('s27-comp-players');
+  if (tp) {
+    var pr = function(p){ var fga = p.t2[1] + p.t3[1] + 0.44 * p.tl[1]; return fga ? p.pts / (2 * fga) * 100 : null; };
+    var ipPrev = prev.ip10_muestra || {};
+    var list = (P.jugadores || []).filter(function(p){ return p.pj > 0; }).sort(function(a, b){ return b.pts / b.pj - a.pts / a.pj; });
+    var dcell = function(a, b, d, inv){ if (a == null || b == null) return '<td>—</td>'; var x = a - b; return '<td class="' + (Math.abs(x) < .05 ? '' : ((x * (inv ? -1 : 1)) > 0 ? 's27-up' : 's27-down')) + '">' + s27Sign(x, d) + '</td>'; };
+    tp.innerHTML = '<thead><tr><th>JUGADOR</th><th>MIN 26/27</th><th>MIN 25/26</th><th>Δ</th><th>PTS 26/27</th><th>PTS 25/26</th><th>Δ</th><th>RT 26/27</th><th>RT 25/26</th><th>Δ</th><th>AST 26/27</th><th>AST 25/26</th><th>Δ</th><th>TS% 26/27</th><th>TS% 25/26</th><th>Δ</th></tr></thead><tbody>' +
+      list.map(function(p){
+        var o = prev.jugadores[p.n], pj = p.pj, oj = o ? o.pj : 0;
+        var v = function(x, n){ return n ? x / n : null; };
+        var a = { min: v(p.min, pj), pts: v(p.pts, pj), rt: v(p.ro + p.rd, pj), ast: v(p.ast, pj), ts: pr(p) };
+        var b = o ? { min: v(o.min, oj), pts: v(o.pts, oj), rt: v(o.ro + o.rd, oj), ast: v(o.ast, oj), ts: pr(o) } : {};
+        var tag = !o ? ' <span class="s27-new" style="color:var(--muted);border-color:var(--border2)">SIN DATOS LNB</span>' : (o.otro_club ? ' <span class="s27-new" style="color:#5B9BF0;border-color:rgba(91,155,240,.4)">OTRO CLUB</span>' : '');
+        return '<tr><td>' + s27Esc(p.n) + tag + '</td>' +
+          ['min','pts','rt','ast','ts'].map(function(k){ return '<td class="hi">' + s27Fmt(a[k], 1) + '</td><td>' + s27Fmt(b[k], 1) + '</td>' + dcell(a[k], b[k], 1); }).join('') + '</tr>';
+      }).join('') + '</tbody>';
+  }
+}
+
+// ── Estado de módulos en el hub ──
+function s27RenderHub() {
+  var fx = s27Fixture(), pl = s27Played(fx), P = s27Read('s27-plantel') || {};
+  var set = function(id, ok, txt){ var e = document.getElementById(id); if (e) { e.className = 's27-status ' + (ok ? 'ok' : 'warn'); e.textContent = txt; } };
+  var withBox = pl.filter(function(g){ return g.box; }).length, withQ = pl.filter(function(g){ return g.cuartos && g.cuartos.length >= 4; }).length;
+  set('s27-st-plantel', true, '● ' + (P.partidos_equipo || 0) + ' PARTIDOS CARGADOS');
+  set('s27-st-ip', withBox === pl.length && pl.length > 0, '● ' + withBox + '/' + pl.length + ' PARTIDOS CON PLANILLA');
+  set('s27-st-cuartos', withQ === pl.length && pl.length > 0, '● ' + withQ + '/' + pl.length + ' PARTIDOS CON PARCIALES');
+  set('s27-st-pred', true, '● AUTOMÁTICA');
+  set('s27-st-comp', true, '● ' + pl.length + ' PJ vs 36 PJ');
+}
+
+// ── Navegación por temporada + historial (botón atrás del navegador/celular) ──
 window.CURRENT_SEASON = '2526';
 function s27ApplySeason(season) {
   window.CURRENT_SEASON = season;
@@ -8535,14 +9056,50 @@ function s27ApplySeason(season) {
   var ft = document.getElementById('footer-season');
   if (ft) ft.textContent = season === '2526' ? 'Liga Nacional 2025/26 (archivo)' : 'Liga Nacional 2026/27';
 }
+function s27SeasonOf(id) {
+  if (S27_PAGES.indexOf(id) >= 0) return '2627';
+  if (S27_NEUTRAL.indexOf(id) >= 0) return null;
+  return '2526';
+}
 function s27Home() { showPage(window.CURRENT_SEASON === '2627' ? 'h2627' : 'home'); }
+function s27Back(fallback) {
+  if (history.state && history.state.s27prev) history.back(); else showPage(fallback);
+}
 function s27OnShow(id) {
+  var season = s27SeasonOf(id);
+  if (season && season !== window.CURRENT_SEASON) s27ApplySeason(season);
+  // nav 26/27: las subpáginas de Mi Equipo marcan "Mi Equipo"
+  var map = { plantel2627: 'eq2627', ip2627: 'eq2627', cuartos2627: 'eq2627', pred2627: 'eq2627', comp2627: 'eq2627' };
+  if (map[id]) document.querySelectorAll('#nav-2627 .nav-link').forEach(function(l){
+    if ((l.getAttribute('onclick') || '') === "showPage('" + map[id] + "')") l.classList.add('active');
+  });
   try {
-    if (id === 'h2627') s27RenderHome();
-    else if (id === 'plantel2627') s27RenderPlantel();
-    else if (id === 'tabla2627') s27RenderTabla();
+    var R = { h2627: s27RenderHome, fix2627: s27RenderFixture, eq2627: s27RenderHub, plantel2627: s27RenderPlantel,
+              ip2627: s27RenderIP, cuartos2627: s27RenderCuartos, pred2627: s27RenderPred, comp2627: s27RenderComp, tabla2627: s27RenderTabla };
+    if (R[id]) R[id]();
   } catch (e) { console.error('[S27] error al renderizar ' + id, e); }
 }
+var S27_NAV = { popping: false };
+function s27PushHistory(id) {
+  if (S27_NAV.popping) return;
+  var cur = history.state && history.state.page;
+  if (cur === id) return;
+  try { history.pushState({ page: id, s27prev: cur || null }, '', '#' + id); } catch (e) {}
+}
+window.addEventListener('popstate', function(ev) {
+  var st = ev.state;
+  if (!document.getElementById('login-overlay') || !document.getElementById('login-overlay').classList.contains('hidden')) return;
+  S27_NAV.popping = true;
+  try {
+    if (!st || !st.page || st.page === '__selector') showSeasonSelector(true);
+    else {
+      document.getElementById('season-selector').classList.add('hidden');
+      document.querySelector('nav').style.display = '';
+      document.querySelector('footer').style.display = '';
+      showPage(st.page);
+    }
+  } finally { S27_NAV.popping = false; }
+});
 </script>
 
 <!-- ── LNB PLAYER DATA ── -->
