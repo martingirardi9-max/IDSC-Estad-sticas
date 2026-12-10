@@ -1,0 +1,24 @@
+name: Recordatorio pre-partido
+on:
+  schedule:
+    - cron: '0 13 * * *'      # todos los días 10:00 (Argentina), después de la actualización de las 9
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Prueba: manda el mail del próximo partido ahora, solo a tu casilla'
+        type: boolean
+        default: true
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python recordatorio.py
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          PRUEBA: ${{ github.event.inputs.prueba }}
