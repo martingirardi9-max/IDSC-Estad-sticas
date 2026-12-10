@@ -173,7 +173,10 @@ def main():
     user, pwd = os.environ.get('GMAIL_USER', '').strip(), os.environ.get('GMAIL_APP_PASSWORD', '').replace(' ', '').strip()
     to = [x.strip() for x in os.environ.get('MAIL_TO', '').split(',') if x.strip()]
     if not user or not pwd:
-        sys.exit('❌ Faltan los secretos GMAIL_USER y/o GMAIL_APP_PASSWORD en GitHub.')
+        # todavía no se configuró el mail: no es un error, simplemente no se envía
+        print('⚠️  Faltan los secretos GMAIL_USER y/o GMAIL_APP_PASSWORD en GitHub: el recordatorio no se envía.')
+        print('    Asunto que se hubiera enviado:', asunto)
+        return
     if prueba or not to:
         to = [user]
     msg = MIMEMultipart('alternative')
