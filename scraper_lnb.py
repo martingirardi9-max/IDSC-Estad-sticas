@@ -1,5 +1,5 @@
 """
-IDSC Oliva - LNB Scraper v14
+IDSC Oliva - LNB Scraper v15
 365scores API — Fase regular Liga Nacional 2026/27
 
 Qué hace (dos veces por día, desde GitHub Actions):
@@ -12,6 +12,9 @@ Qué hace (dos veces por día, desde GitHub Actions):
     de IDSC. El robot encuentra SOLO los links en el fixture de la liga y carga cada partido
     terminado. Respaldo manual: pegar el link en "Run workflow", agregarlo a partidos.txt o
     subir la página guardada (.html) al repo. Ver lnb_partido.py.
+  - TODA LA LIGA: lee la planilla de cada partido jugado de la temporada (cualquier equipo),
+    guarda el detalle en liga_2627.json y escribe en el dashboard los totales por jugador y
+    por equipo (bloque S27-LIGA): informe del rival con sus jugadores y Scouting 26/27.
   Lo de 365scores se escribe en este bloque JSON del index.html:
         <!-- S27-AUTO-START --> <script id="s27-auto" ...>{...}</script> <!-- S27-AUTO-END -->
   No toca ninguna otra parte del HTML: la temporada 2025/26 queda congelada.
@@ -35,6 +38,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone, timedelta
 
 import requests
@@ -62,6 +66,9 @@ HEADERS = {
     'Origin': 'https://www.365scores.com',
     'Referer': 'https://www.365scores.com/en/basketball/league/liga-nacional-403/standings',
 }
+LIGA_PATH = 'liga_2627.json'
+LIGA_MAX_POR_CORRIDA = 150
+LIGA_BLOCK_RE = re.compile(r'(<!-- S27-LIGA-START -->)(.*?)(<!-- S27-LIGA-END -->)', re.S)
 LNB_BLOCK_RE = re.compile(r'(<!-- S27-LNB-START -->)(.*?)(<!-- S27-LNB-END -->)', re.S)
 LNB_JSON_RE  = re.compile(r'<script id="s27-lnb" type="application/json">(.*?)</script>', re.S)
 BLOCK_RE = re.compile(r'(<!-- S27-AUTO-START -->)(.*?)(<!-- S27-AUTO-END -->)', re.S)
@@ -374,25 +381,125 @@ def write_block(content, data):
 LNB_BASE = 'https://www.laliganacional.com.ar'
 
 
-def lnb_discover(LNB):
-    """Links de los partidos YA JUGADOS de IDSC, desde el fixture de la liga (no hace falta pegarlos)."""
+_FIXTURE_CACHE = {}
+
+
+def lnb_jugados(LNB):
+    """Links de TODOS los partidos ya jugados de la temporada (fixture de la liga). Se descarga una vez."""
+    if 'jugados' in _FIXTURE_CACHE:
+        return _FIXTURE_CACHE['jugados']
     hoy = datetime.now(AR_TZ).strftime('%Y-%m-%d')
     url = f'{LNB_BASE}/laliga/fixture?handler=ProximosPartidos&fechaInicio={SEASON_START}&fechaFin={hoy}'
     try:
         page = LNB.descargar(url)
     except Exception as e:
-        print(f'  ⚠️  No pude leer el fixture de la liga ({e}); se usan solo los links cargados a mano')
+        print(f'  ⚠️  No pude leer el fixture de la liga ({e})')
+        _FIXTURE_CACHE['jugados'] = []
         return []
     out = []
     for row in re.findall(r'<tr class="fila-tabla-calendarios.*?</tr>', page, re.S):
         m = re.search(r'href="(/laliga/partido/[^"]+)"', row)
-        if not m or 'independiente-o' not in m.group(1):
+        if not m:
             continue
         sc = [int(x) for x in re.findall(r'<td class="resultados">\s*<strong>\s*(\d+)\s*</strong>', row)]
         if len(sc) == 2 and sum(sc) > 0:          # 0-0 = todavía no se jugó
             out.append(LNB_BASE + m.group(1))
-    print(f'  Fixture de la liga: {len(out)} partidos de IDSC jugados')
+    out = list(dict.fromkeys(out))
+    print(f'  Fixture de la liga: {len(out)} partidos jugados en la temporada')
+    _FIXTURE_CACHE['jugados'] = out
     return out
+
+
+def lnb_discover(LNB):
+    """Links de los partidos YA JUGADOS de IDSC (no hace falta pegarlos)."""
+    out = [u for u in lnb_jugados(LNB) if 'independiente-o' in u]
+    print(f'  De IDSC: {len(out)}')
+    return out
+
+
+# ── Toda la liga: totales por jugador y por equipo ────────────────────────────
+
+def liga_update(content):
+    m = LIGA_BLOCK_RE.search(content)
+    if not m:
+        print('  ⚠️  El HTML no tiene el bloque S27-LIGA: se omite la base de la liga')
+        return content
+    try:
+        import lnb_partido as LNB
+    except ImportError:
+        return content
+    try:
+        base = json.load(open(LIGA_PATH, encoding='utf-8'))
+    except Exception:
+        base = {}
+    partidos, fallos = base.setdefault('partidos', {}), base.setdefault('fallos', {})
+    nuevos = [u for u in lnb_jugados(LNB) if u not in partidos and fallos.get(u, {}).get('n', 0) < 3]
+    print(f'  Partidos de la liga nuevos para leer: {len(nuevos)} (máx. {LIGA_MAX_POR_CORRIDA} por corrida)')
+    leidos = 0
+    for u in nuevos[:LIGA_MAX_POR_CORRIDA]:
+        try:
+            partidos[u] = LNB.analizar_generico(LNB.descargar(u))
+            fallos.pop(u, None)
+            leidos += 1
+        except Exception as e:
+            f = fallos.setdefault(u, {'n': 0})
+            f['n'] += 1
+            f['error'] = str(e)[:200]
+            print(f'  ❌ {u.split("/")[-1]}: {e}')
+        time.sleep(0.3)
+    if leidos:
+        json.dump(base, open(LIGA_PATH, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(f'  ✅ {leidos} partidos nuevos de la liga ({len(partidos)} en total)')
+    agg = liga_aggregate(partidos, LNB.COLS)
+    payload = json.dumps(agg, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return LIGA_BLOCK_RE.sub(lambda mm: mm.group(1) + f'<script id="s27-liga" type="application/json">{payload}</script>' + mm.group(3), content, count=1)
+
+
+STAT_KEYS = ['min', 'pts', 't2m', 't2a', 't3m', 't3a', 'tlm', 'tla', 'ro', 'rd', 'ast', 'rec', 'perd', 'tap', 'fcom', 'frec', 'val']
+
+
+def liga_aggregate(partidos, cols):
+    idx = {c: i for i, c in enumerate(cols)}
+    equipos, jug = {}, {}
+    for url, g in sorted(partidos.items(), key=lambda kv: kv[1].get('fecha') or ''):
+        tot = {}
+        for row in g['jugadores']:
+            eq = row[idx['eq']]
+            t = tot.setdefault(eq, {k: 0 for k in STAT_KEYS})
+            for k in STAT_KEYS:
+                t[k] += row[idx[k]]
+            key = f'{eq}|{row[idx["n"]]}'
+            p = jug.setdefault(key, {'eq': eq, 'n': row[idx['n']], 'tot': {k: 0 for k in STAT_KEYS}, 'pj': 0, 'juegos': []})
+            if row[idx['min']] > 0:
+                p['pj'] += 1
+                for k in STAT_KEYS:
+                    p['tot'][k] += row[idx[k]]
+                p['juegos'].append([row[idx['min']], row[idx['pts']], row[idx['ro']] + row[idx['rd']], row[idx['ast']]])
+        for side, other in (('local', 'visitante'), ('visitante', 'local')):
+            e, o = g[side], g[other]
+            t = equipos.setdefault(e['id'], {'nombre': e['nombre'], 'pj': 0, 'pg': 0, 'pf': 0, 'pc': 0,
+                                             'tot': {k: 0 for k in STAT_KEYS}, 'opp': {k: 0 for k in STAT_KEYS}})
+            t['pj'] += 1
+            t['pg'] += 1 if e['pts'] > o['pts'] else 0
+            t['pf'] += e['pts']
+            t['pc'] += o['pts']
+            for k in STAT_KEYS:
+                t['tot'][k] += tot.get(e['id'], {}).get(k, 0)
+                t['opp'][k] += tot.get(o['id'], {}).get(k, 0)
+    r2 = lambda v: round(v, 1) if isinstance(v, float) else v
+    jugadores = []
+    for p in jug.values():
+        if not p['pj']:
+            continue
+        u3 = p['juegos'][-3:]
+        jugadores.append([p['eq'], p['n'], p['pj']] + [r2(p['tot'][k]) for k in STAT_KEYS] +
+                         [len(u3), r2(sum(x[0] for x in u3)), sum(x[1] for x in u3), sum(x[2] for x in u3), sum(x[3] for x in u3)])
+    for e in equipos.values():
+        e['tot'] = {k: r2(v) for k, v in e['tot'].items()}
+        e['opp'] = {k: r2(v) for k, v in e['opp'].items()}
+    return {'updated': datetime.now(AR_TZ).strftime('%d/%m/%Y %H:%M'), 'partidos': len(partidos),
+            'cols': ['eq', 'n', 'pj'] + STAT_KEYS + ['u3pj', 'u3min', 'u3pts', 'u3reb', 'u3ast'],
+            'equipos': {str(k): v for k, v in equipos.items()}, 'jugadores': jugadores}
 
 
 def lnb_sources():
@@ -499,14 +606,19 @@ def main(dry_run=False):
         print(f'  IDSC: {me["pg"]}-{me["pp"]} · {me["pf"]}-{me["pc"]}')
 
     new_content = write_block(content, data)
-    print('Partidos de la liga...')
+    print('Partidos de IDSC (liga)...')
     new_content = process_lnb(new_content)
+    print('Toda la liga...')
+    try:
+        new_content = liga_update(new_content)
+    except Exception as e:
+        print(f'  ⚠️  Base de la liga: {e} (se conserva lo anterior)')
     if dry_run:
         print('— dry run: no se escribe el archivo —')
         return data
     with open(HTML_PATH, 'w', encoding='utf-8') as f:
         f.write(new_content)
-    print('✅ index.html actualizado (solo bloques S27-AUTO y S27-LNB)')
+    print('✅ index.html actualizado (solo bloques S27-AUTO, S27-LNB y S27-LIGA)')
     return data
 
 

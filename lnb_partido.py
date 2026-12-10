@@ -284,3 +284,46 @@ if __name__ == '__main__':
     print(f"{d['fecha']} · IDSC {'local' if d['local'] else 'visitante'} vs {d['rival']} · {d['idsc']}-{d['rival_pts']}")
     print('Cuartos:', d['cuartos'])
     print('Validaciones:', 'OK' if not d['errores'] else d['errores'])
+
+
+# ── Lector genérico (cualquier partido de la liga) ────────────────────────────
+
+def analizar_generico(page):
+    """Planilla de los dos equipos + parciales, validado contra el resultado final.
+    Devuelve dict compacto para la base de la liga, o lanza PartidoError."""
+    box = parse_box(page)
+    acts = parse_pbp(page)
+    if not any(a['tipo'] == 'FINAL-PARTIDO' for a in acts):
+        raise PartidoError('El partido todavía no terminó')
+    if len(box) != 2:
+        raise PartidoError(f'Se esperaban 2 equipos en la planilla y hay {len(box)}')
+    final = (0, 0)
+    for a in acts:
+        if a['marcador']:
+            final = a['marcador']
+    ids = list(box)                       # la planilla trae primero al local
+    sums = {k: sum(p['pts'] for p in box[k]['jugadores']) for k in ids}
+    if sums[ids[0]] == final[0] and sums[ids[1]] == final[1]:
+        loc, vis = ids
+    elif sums[ids[1]] == final[0] and sums[ids[0]] == final[1]:
+        vis, loc = ids
+    else:
+        raise PartidoError(f'Las planillas ({sums}) no cierran con el resultado {final}')
+    cuartos, _ = quarters(acts, True)     # [[local, visitante], ...]
+    if [sum(x[0] for x in cuartos), sum(x[1] for x in cuartos)] != list(final):
+        raise PartidoError('Los cuartos no suman el resultado final')
+    mf = re.search(r'(\d{2})/(\d{2})/(\d{4})', page)
+    jug = []
+    for k in (loc, vis):
+        for p in box[k]['jugadores']:
+            jug.append([k, p['n'], p['dorsal'], round(p['min'], 2), p['pts'], p['t2'][0], p['t2'][1], p['t3'][0], p['t3'][1],
+                        p['tl'][0], p['tl'][1], p['ro'], p['rd'], p['ast'], p['rec'], p['perd'], p['tap'], p['fcom'], p['frec'], p['val']])
+    return {
+        'fecha': f'{mf.group(3)}-{mf.group(2)}-{mf.group(1)}' if mf else None,
+        'local': {'id': loc, 'nombre': box[loc]['nombre'], 'pts': final[0]},
+        'visitante': {'id': vis, 'nombre': box[vis]['nombre'], 'pts': final[1]},
+        'cuartos': cuartos, 'jugadores': jug,
+    }
+
+# orden de columnas de 'jugadores' en analizar_generico
+COLS = ['eq', 'n', 'dorsal', 'min', 'pts', 't2m', 't2a', 't3m', 't3a', 'tlm', 'tla', 'ro', 'rd', 'ast', 'rec', 'perd', 'tap', 'fcom', 'frec', 'val']
