@@ -8572,7 +8572,13 @@ function doLogin() {
   if (pwd === LOGIN_PWD) {
     sessionStorage.setItem(SESSION_KEY, '1');
     document.getElementById('login-overlay').classList.add('hidden');
-    showSeasonSelector();
+    var h = (location.hash || '').slice(1);   // link directo (ej. #rival2627 desde el mail)
+    if (h && h !== '__selector' && document.getElementById('page-' + h) && typeof s27SeasonOf === 'function') {
+      enterSeason(s27SeasonOf(h) || '2627');
+      showPage(h);
+    } else {
+      showSeasonSelector();
+    }
   } else {
     err.textContent = 'Clave incorrecta. Intentá de nuevo.';
     document.getElementById('login-pwd').value = '';
