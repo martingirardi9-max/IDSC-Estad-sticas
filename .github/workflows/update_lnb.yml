@@ -4,6 +4,19 @@ on:
     - cron: '0 12 * * *'
     - cron: '0 23 * * *'
   workflow_dispatch:
+    inputs:
+      partidos:
+        description: 'Link del partido en laliganacional.com.ar (opcional; varios separados por espacio)'
+        required: false
+        default: ''
+  push:
+    paths:
+      - 'partidos.txt'
+      - '*.html'
+      - '!index.html'
+concurrency:
+  group: actualizar-lnb
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -16,9 +29,13 @@ jobs:
           python-version: '3.11'
       - run: pip install requests beautifulsoup4 lxml
       - run: python scraper_lnb.py
+        env:
+          LNB_URLS: ${{ github.event.inputs.partidos }}
       - run: |
           git config --local user.email "action@github.com"
           git config --local user.name "LNB Auto-updater"
           git add index.html
+          git add -u
           git diff --staged --quiet || git commit -m "Auto-update LNB $(date +'%d/%m/%Y %H:%M')"
+          git pull --rebase --autostash || true
           git push
