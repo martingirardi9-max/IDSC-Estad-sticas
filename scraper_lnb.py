@@ -113,13 +113,17 @@ def get_standings():
 def get_idsc_games():
     """Devuelve (resultados_terminados, proximo_partido) de IDSC en la temporada."""
     games, seen = [], set()
-    for url in (f'{BASE}/games/results/?{COMMON}&competitions={COMPETITION}&competitors={IDSC_ID}',
-                f'{BASE}/games/current/?{COMMON}&competitions={COMPETITION}&competitors={IDSC_ID}',
-                f'{BASE}/games/current/?{COMMON}&competitions={COMPETITION}'):
+    urls = [(f'{BASE}/games/results/?{COMMON}&competitions={COMPETITION}&competitors={IDSC_ID}', True),
+            (f'{BASE}/games/current/?{COMMON}&competitions={COMPETITION}&competitors={IDSC_ID}', False),
+            (f'{BASE}/games/current/?{COMMON}&competitions={COMPETITION}', False)]
+    for url, from_results in urls:
         try:
-            for g in get_json(url).get('games', []):
+            got = get_json(url).get('games', [])
+            print(f'    {len(got)} partidos en la respuesta')
+            for g in got:
                 if g.get('id') not in seen:
                     seen.add(g.get('id'))
+                    g['_from_results'] = from_results
                     games.append(g)
         except Exception as e:
             print(f'  ⚠️  Games error: {e}')
@@ -136,20 +140,26 @@ def get_idsc_games():
             continue
         local = is_idsc(hn)
         me, rv = (home, away) if local else (away, home)
-        status = g.get('statusId', 0)
+        status, group = g.get('statusId', 0), g.get('statusGroup', 0)
         s_me, s_rv = score(me), score(rv)
-        if status == 5 and s_me >= 0 and s_rv >= 0 and (s_me + s_rv) > 0:
+        has_score = s_me >= 0 and s_rv >= 0 and (s_me + s_rv) > 0
+        dt = to_ar(start)
+        hours_ago = (now - dt).total_seconds() / 3600 if dt else 0
+        # Terminado: 365 lo marca como finalizado (statusGroup 4 / statusId 5), o
+        # no está en vivo y empezó hace más de 2,5 h (resultados) / 4 h (otros endpoints).
+        explicit = group == 4 or status == 5
+        finished = has_score and (explicit or (group != 3 and hours_ago > 2.5 and (g['_from_results'] or hours_ago > 4)))
+        print(f'    IDSC vs {rv.get("name", "?")} {start[:10]} statusId={status} statusGroup={group} '
+              f'{s_me}-{s_rv} -> {"terminado" if finished else "pendiente"}')
+        if finished:
             results.append({
                 'id': g.get('id'), 'date': start, 'fecha': fecha_corta(start),
                 'rival': rv.get('name', '?'), 'local': local,
                 'idsc': s_me, 'rival_pts': s_rv,
             })
-        elif status != 5:
-            dt = to_ar(start)
-            # partido no empezado (o empezado hace menos de 3 h y sin terminar)
-            if dt and (now - dt).total_seconds() < 3 * 3600:
-                upcoming.append({'date': start, 'rival': rv.get('name', '?'), 'local': local,
-                                 'fecha': fecha_corta(start, with_time=True)})
+        elif hours_ago < 3:
+            upcoming.append({'date': start, 'rival': rv.get('name', '?'), 'local': local,
+                             'fecha': fecha_corta(start, with_time=True)})
     upcoming.sort(key=lambda x: x['date'])
     return results, (upcoming[0] if upcoming else None)
 
