@@ -162,7 +162,7 @@ def main():
     if not d:
         print(f'Mañana ({(hoy + timedelta(days=1)).strftime("%d/%m")}) no juega IDSC: no se manda nada.')
         return
-    asunto = f'🏀 Mañana IDSC vs {d["g"]["rival"]} · {dia_txt(d["g"]["fecha"])}{" " + d["hora"] + " hs" if d["hora"] else ""} · Informe pre-partido'
+    asunto = f'🏀 Informe Pre Partido IDSC VS {d["g"]["rival"]}' + (f' · {d["hora"]} hs' if d['hora'] else '')
     if prueba:
         asunto = '[PRUEBA] ' + asunto
     cuerpo = html_mail(d)
