@@ -1956,6 +1956,7 @@ body.season-2526 #archive-banner{display:block;}
       <button class="chat-sug" onclick="s27ChatSug(this)">¿En qué cuarto perdemos terreno?</button>
       <button class="chat-sug" onclick="s27ChatSug(this)">Compará esta temporada con la pasada</button>
     </div>
+    <div id="s27-key-panel"></div>
     <div id="s27-chat-box"></div>
     <div style="display:flex;gap:.6rem;align-items:flex-end;">
       <textarea id="s27-chat-input" rows="2" placeholder="Ej: ¿Cómo le fue a IDSC de visitante y qué cambió?" style="flex:1;background:var(--navy2);border:1.5px solid rgba(245,166,35,.25);border-radius:10px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;padding:.75rem 1rem;resize:none;outline:none;line-height:1.5;" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();s27ChatSend();}"></textarea>
@@ -2388,7 +2389,7 @@ function sctSwitchTab(tab) {
 <!-- ══════════════ CHAT SCOUTING — GROQ JS ══════════════ -->
 <script>
 (function(){
-  var GROQ_KEY = window.IDSC_GROQ_KEY = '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';
+  var GROQ_KEY = window.IDSC_GROQ_KEY = (function(){ try { return localStorage.getItem('idsc_groq_key') || ''; } catch (e) { return ''; } })();
   var scoutHistory = [];
 
   // ── CONTEXT: build compact player table from LNB_PLAYERS ──────────────
@@ -2531,7 +2532,7 @@ function sctSwitchTab(tab) {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + GROQ_KEY
+          'Authorization': 'Bearer ' + (window.IDSC_GROQ_KEY || GROQ_KEY)
         },
         body: JSON.stringify({
           model: 'llama-3.3-70b-versatile',
@@ -2545,7 +2546,7 @@ function sctSwitchTab(tab) {
 
       if (!res.ok || data.error) {
         scoutRemoveTyping(typingId);
-        var errMsg = (data.error && data.error.message) ? data.error.message : 'HTTP ' + res.status;
+        var errMsg = ((data.error && data.error.message) ? data.error.message : 'HTTP ' + res.status) + ((res.status === 401 || !(window.IDSC_GROQ_KEY || GROQ_KEY)) ? ' — cargá la clave de Groq en Asistente IA 26/27 (menú de la temporada 26/27).' : '');
         scoutAppendMsg('assistant', '⚠️ Error Groq: ' + errMsg);
         btn.disabled = false; btn.textContent = 'Enviar ↑';
         return;
@@ -9640,13 +9641,13 @@ async function s27ChatSend() {
   s27ChatAppend('user', text); S27C.history.push({ role: 'user', content: text });
   var tid = 's27t' + Date.now(); s27ChatAppend('assistant', '⠋ Analizando la temporada...', tid);
   try {
-    if (!window.IDSC_GROQ_KEY) throw new Error('No encontré la clave de Groq en el dashboard.');
+    if (!window.IDSC_GROQ_KEY) { s27KeyPanel(); throw new Error('Falta cargar la clave de Groq en este dispositivo (arriba del chat).'); }
     var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + window.IDSC_GROQ_KEY },
       body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'system', content: s27ChatSystem() }].concat(S27C.history.slice(-8)), max_tokens: 900, temperature: 0.3 })
     });
     var data = await res.json(); var t = document.getElementById(tid); if (t) t.remove();
-    if (!res.ok || data.error) { s27ChatAppend('assistant', '⚠️ Error de Groq: ' + ((data.error && data.error.message) || ('HTTP ' + res.status))); }
+    if (!res.ok || data.error) { s27ChatAppend('assistant', '⚠️ Error de Groq: ' + ((data.error && data.error.message) || ('HTTP ' + res.status)) + (res.status === 401 ? ' — la clave no es válida: tocá "cambiar" arriba y cargá una nueva.' : '')); }
     else {
       var reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || 'Sin respuesta.';
       S27C.history.push({ role: 'assistant', content: reply }); s27ChatAppend('assistant', reply);
@@ -9799,6 +9800,32 @@ s27ChatContext = function() {
   } catch (e) {}
   return out;
 };
+</script>
+
+<script>
+
+// ── Clave de Groq: se guarda en el navegador de cada usuario, nunca en el archivo (si se publica, Groq la anula) ──
+function s27KeyGet() { try { return localStorage.getItem('idsc_groq_key') || ''; } catch (e) { return window.IDSC_GROQ_KEY || ''; } }
+function s27KeySave() {
+  var v = (document.getElementById('s27-key-input').value || '').trim();
+  if (!/^gsk_[A-Za-z0-9]{20,}$/.test(v)) { alertBox('La clave tiene que empezar con gsk_ (copiala completa desde console.groq.com).'); return; }
+  try { localStorage.setItem('idsc_groq_key', v); } catch (e) {}
+  window.IDSC_GROQ_KEY = v; s27KeyPanel(); s27ChatAppend('assistant', '✅ Clave guardada en este dispositivo. ¡Ya podés preguntar!');
+}
+function alertBox(t) { var e = document.getElementById('s27-key-msg'); if (e) e.textContent = t; }
+function s27KeyForget() { try { localStorage.removeItem('idsc_groq_key'); } catch (e) {} window.IDSC_GROQ_KEY = ''; s27KeyPanel(); }
+function s27KeyPanel() {
+  var el = document.getElementById('s27-key-panel'); if (!el) return;
+  var k = window.IDSC_GROQ_KEY || s27KeyGet(); window.IDSC_GROQ_KEY = k;
+  if (k) { el.innerHTML = '<div class="s27-empty" style="margin-bottom:.6rem;font-size:.72rem;">🔑 Clave de Groq cargada en este dispositivo (' + k.slice(0, 8) + '…) · <a style="cursor:pointer;text-decoration:underline;" onclick="s27KeyForget()">cambiar</a></div>'; return; }
+  el.innerHTML = '<div class="s27-warn"><b>Para usar el asistente, cargá la clave de Groq en este dispositivo (una sola vez).</b> ' +
+    'Por seguridad la clave no va dentro del dashboard: queda guardada solo en este navegador.<br>' +
+    '<div style="display:flex;gap:.5rem;margin-top:.7rem;flex-wrap:wrap;"><input id="s27-key-input" type="password" placeholder="gsk_..." style="flex:1;min-width:220px;background:var(--navy2);border:1px solid var(--border2);border-radius:8px;color:var(--white);padding:.55rem .8rem;font-family:DM Mono,monospace;font-size:.8rem;">' +
+    '<button onclick="s27KeySave()" style="background:linear-gradient(135deg,#D4891A,#F5A623);border:none;border-radius:8px;color:#0A1628;font-weight:700;padding:.55rem 1rem;cursor:pointer;">Guardar</button></div>' +
+    '<div id="s27-key-msg" style="color:#F1948A;font-size:.75rem;margin-top:.4rem;"></div></div>';
+}
+var s27RenderChat_base = s27RenderChat;
+s27RenderChat = function() { s27KeyPanel(); s27RenderChat_base(); };
 </script>
 
 <!-- ── LNB PLAYER DATA ── -->
