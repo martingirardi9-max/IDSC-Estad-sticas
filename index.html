@@ -410,6 +410,68 @@ footer em{color:var(--gold);font-style:normal;}
 .scout-top-empty{grid-column:1/-1;text-align:center;border:1px dashed var(--border2);border-radius:14px;color:var(--muted);font-size:.82rem;padding:1.2rem;}
 @media(max-width:1100px){.scout-advanced-grid{grid-template-columns:repeat(3,1fr)}.scout-top-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.scout-advanced-grid,.scout-kpi-grid,.scout-top-grid{grid-template-columns:1fr}.scout-adv-profile{max-width:none}}
+/* ── TEMPORADA 26/27 ─────────────────────────────────────────── */
+.s27-wrap{max-width:1180px;margin:0 auto;padding:0 2rem 3rem;}
+.s27-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:.75rem;margin-bottom:1.6rem;}
+.s27-kpi{background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:1rem;text-align:center;}
+.s27-kpi b{display:block;font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;color:var(--white);}
+.s27-kpi b.gold{color:var(--gold);}.s27-kpi b.green{color:#4AE382;}.s27-kpi b.red{color:#F1948A;}
+.s27-kpi span{display:block;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:1.5px;color:var(--muted);margin-top:.4rem;text-transform:uppercase;}
+.s27-row2{display:grid;grid-template-columns:1fr 1.4fr;gap:1rem;margin-bottom:1.6rem;}
+.s27-panel{background:var(--navy2);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.3rem;}
+.s27-panel h4{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:2px;color:var(--gold);margin-bottom:.9rem;font-weight:500;}
+.s27-next-rival{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.5px;line-height:1.05;}
+.s27-next-meta{font-size:.8rem;color:var(--muted);margin-top:.45rem;}
+.s27-cond{display:inline-block;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:1px;padding:.2rem .55rem;border-radius:20px;margin-top:.7rem;}
+.s27-cond.loc{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.35);color:#4AE382;}
+.s27-cond.vis{background:rgba(91,155,240,.1);border:1px solid rgba(91,155,240,.35);color:#5B9BF0;}
+.s27-empty{font-size:.8rem;color:var(--muted);line-height:1.6;}
+.s27-res{display:grid;grid-template-columns:1.6rem 4.6rem 1fr auto;gap:.6rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.8rem;}
+.s27-res:last-child{border-bottom:none;}
+.s27-wl{font-family:'Bebas Neue',sans-serif;font-size:1rem;text-align:center;border-radius:6px;padding:.1rem 0;}
+.s27-wl.w{background:rgba(46,204,113,.14);color:#4AE382;}.s27-wl.l{background:rgba(231,76,60,.14);color:#F1948A;}
+.s27-res-date{font-family:'DM Mono',monospace;font-size:.66rem;color:var(--muted);}
+.s27-res-score{font-family:'DM Mono',monospace;font-size:.78rem;}
+.s27-streak{display:flex;gap:.3rem;margin-top:.8rem;}
+.s27-hub{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;}
+.s27-hub-card{background:var(--navy2);border:1.5px solid var(--border2);border-radius:16px;padding:1.3rem;cursor:pointer;transition:all .2s;}
+.s27-hub-card:hover{transform:translateY(-2px);border-color:rgba(245,166,35,.45);}
+.s27-hub-card .ic{font-size:1.6rem;margin-bottom:.6rem;}
+.s27-hub-card .tt{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.5px;margin-bottom:.35rem;}
+.s27-hub-card .ds{font-size:.75rem;color:var(--muted);line-height:1.55;}
+.s27-updated{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted);letter-spacing:1px;margin:-1rem 0 1.2rem;}
+/* plantel */
+.s27-moves{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.4rem;}
+.s27-move h5{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:1.5px;margin-bottom:.55rem;font-weight:500;}
+.s27-chip{display:inline-block;font-size:.72rem;padding:.22rem .55rem;border-radius:6px;margin:0 .3rem .35rem 0;background:rgba(238,242,247,.06);border:1px solid var(--border2);}
+.s27-chip.in{border-color:rgba(46,204,113,.4);color:#4AE382;}.s27-chip.out{border-color:rgba(231,76,60,.35);color:#F1948A;opacity:.85;}
+.s27-leaders{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin-bottom:1.4rem;}
+.s27-leader{background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:.9rem 1rem;}
+.s27-leader span{display:block;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:1.5px;color:var(--muted);}
+.s27-leader b{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--gold);line-height:1.1;margin-top:.3rem;}
+.s27-leader em{display:block;font-style:normal;font-size:.78rem;font-weight:600;}
+.s27-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.7rem;}
+.s27-toggle button{background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.74rem;padding:.38rem .8rem;cursor:pointer;}
+.s27-toggle button:first-child{border-radius:8px 0 0 8px;}.s27-toggle button:last-child{border-radius:0 8px 8px 0;border-left:none;}
+.s27-toggle button.active{background:rgba(245,166,35,.12);border-color:rgba(245,166,35,.45);color:var(--gold);}
+.s27-tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;}
+.s27-table{width:100%;border-collapse:collapse;font-size:.76rem;min-width:980px;}
+.s27-table th{background:var(--navy3);font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.5px;color:var(--gold);font-weight:500;padding:.6rem .45rem;text-align:center;cursor:pointer;white-space:nowrap;user-select:none;}
+.s27-table th:first-child,.s27-table td:first-child{text-align:left;padding-left:.9rem;}
+.s27-table th.sorted{color:var(--white);}
+.s27-table td{padding:.5rem .45rem;text-align:center;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;color:var(--muted);white-space:nowrap;}
+.s27-table td:first-child{font-family:'DM Sans',sans-serif;color:var(--white);font-weight:600;}
+.s27-table tr:hover td{background:var(--navy3);}
+.s27-table td.hi{color:var(--white);}
+.s27-table tr.tot td{background:rgba(245,166,35,.06);color:var(--gold);font-weight:600;border-bottom:none;}
+.s27-new{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.5px;color:#4AE382;border:1px solid rgba(46,204,113,.4);border-radius:4px;padding:.05rem .3rem;margin-left:.4rem;vertical-align:middle;}
+.s27-note{font-size:.74rem;color:var(--muted);line-height:1.6;margin-top:.9rem;padding:.75rem 1rem;border:1px dashed var(--border2);border-radius:10px;}
+/* archivo 25/26 */
+#archive-banner{display:none;position:relative;z-index:5;background:rgba(245,166,35,.08);border-bottom:1px solid rgba(245,166,35,.25);color:var(--gold);font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:1px;text-align:center;padding:.5rem 1rem;}
+#archive-banner a{color:var(--white);cursor:pointer;text-decoration:underline;margin-left:.6rem;}
+body.season-2526 #archive-banner{display:block;}
+@media(max-width:1000px){.s27-kpis{grid-template-columns:repeat(3,1fr)}.s27-hub,.s27-leaders{grid-template-columns:repeat(2,1fr)}.s27-row2,.s27-moves{grid-template-columns:1fr}}
+@media(max-width:540px){.s27-wrap{padding:0 1rem 2rem}.s27-kpis{grid-template-columns:repeat(2,1fr)}.s27-hub,.s27-leaders{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -435,25 +497,32 @@ footer em{color:var(--gold);font-style:normal;}
   </div>
   <div class="season-cards">
     <div class="season-card season-card-25" onclick="enterSeason('2526')">
-      <div class="season-card-badge sc-badge-25">✅ FINALIZADA</div>
+      <div class="season-card-badge sc-badge-25">📁 ARCHIVO · MODO CONSULTA</div>
       <div class="season-card-year">25/26</div>
-      <div class="season-card-desc">Liga Nacional · Playoff Cuartos de Final<br>Análisis completo de temporada, IP10, lineups, scouting y más.</div>
+      <div class="season-card-desc">Temporada finalizada · Cuartos de Final vs Gimnasia CR<br>Rivales, IP10, lineups, cuartos y playoff. Solo consulta.</div>
     </div>
     <div class="season-card season-card-26" onclick="enterSeason('2627')">
-      <div class="season-card-badge sc-badge-26">🔜 EN PREPARACIÓN</div>
+      <div class="season-card-badge sc-badge-26">🟢 EN CURSO</div>
       <div class="season-card-year">26/27</div>
-      <div class="season-card-desc">Scouting LNB · Base de datos de jugadores<br>Temporada comienza en septiembre 2026.</div>
+      <div class="season-card-desc">Fase regular en curso · Tabla y resultados automáticos<br>Plantel, estadísticas y scouting LNB.</div>
     </div>
   </div>
   <span class="season-logout" onclick="doLogout()">Cerrar sesión</span>
 </div>
 
 <nav>
-  <div class="nav-logo" onclick="showPage('home')">
+  <div class="nav-logo" onclick="s27Home()">
     <div class="nav-escudo"><img src="data:image/png;base64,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" alt="IDSC"></div>
     <div class="nav-name">IDSC OLIVA<small>ANÁLISIS ESTADÍSTICO</small></div>
   </div>
-  <div class="nav-links">
+  <div class="nav-links" id="nav-2627" style="display:none">
+    <button class="nav-link" onclick="showPage('h2627')">Inicio</button>
+    <button class="nav-link" onclick="showPage('plantel2627')">Plantel</button>
+    <button class="nav-link" onclick="showPage('tabla2627')">Tabla</button>
+    <button class="nav-link" onclick="showPage('scouting')" style="border-color:rgba(46,204,113,.3);color:#4AE382;">🔍 Scouting</button>
+    <button class="nav-link" onclick="showSeasonSelector()" style="border-color:rgba(52,152,219,.3);color:#5B9BF0;font-size:.68rem;">⟵ Temporadas</button>
+  </div>
+  <div class="nav-links" id="nav-2526">
     <button class="nav-link active" onclick="showPage('home')">Inicio</button>
     <button class="nav-link" onclick="showPage('rivales')">Rivales</button>
     <button class="nav-link" onclick="showPage('equipo')">Mi Equipo</button>
@@ -463,8 +532,9 @@ footer em{color:var(--gold);font-style:normal;}
     <button class="nav-link" onclick="showSeasonSelector()" style="border-color:rgba(52,152,219,.3);color:#5B9BF0;font-size:.68rem;">⟵ Temporadas</button>
 
   </div>
-  <div class="nav-season">2025 / 26</div>
+  <div class="nav-season" id="nav-season-label">2025 / 26</div>
 </nav>
+<div id="archive-banner">📁 TEMPORADA 2025/26 · ARCHIVO EN MODO CONSULTA · los datos no se actualizan<a onclick="enterSeason('2627')">Ir a 2026/27 →</a></div>
 
 <!-- HOME -->
 <div class="page active" id="page-home">
@@ -526,9 +596,9 @@ footer em{color:var(--gold);font-style:normal;}
   </div>
   <div class="stats-strip">
     <div class="stat-item"><div class="stat-num">9°</div><div class="stat-lbl">Posición actual</div></div>
-    <div class="stat-item"><div class="stat-num">0</div><div class="stat-lbl">Victorias</div></div>
+    <div class="stat-item"><div class="stat-num">20</div><div class="stat-lbl">Victorias</div></div>
     <div class="stat-item"><div class="stat-num">55.6%</div><div class="stat-lbl">% victorias</div></div>
-    <div class="stat-item"><div class="stat-num">36</div><div class="stat-lbl">Partidos restantes</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-lbl">Partidos restantes</div></div>
     <div class="stat-item"><div class="stat-num">19</div><div class="stat-lbl">PDFs disponibles</div></div>
   </div>
 </div>
@@ -1197,11 +1267,11 @@ footer em{color:var(--gold);font-style:normal;}
     <div class="temporada-hero">
       <div class="temporada-stats">
         <div class="t-stat"><div class="t-stat-num">9°</div><div class="t-stat-lbl">Posición</div></div>
-        <div class="t-stat"><div class="t-stat-num">0</div><div class="t-stat-lbl">Victorias</div></div>
-        <div class="t-stat"><div class="t-stat-num">0</div><div class="t-stat-lbl">Derrotas</div></div>
+        <div class="t-stat"><div class="t-stat-num">20</div><div class="t-stat-lbl">Victorias</div></div>
+        <div class="t-stat"><div class="t-stat-num">16</div><div class="t-stat-lbl">Derrotas</div></div>
         <div class="t-stat"><div class="t-stat-num">55.6%</div><div class="t-stat-lbl">% Victorias</div></div>
-        <div class="t-stat"><div class="t-stat-num">+0</div><div class="t-stat-lbl">Diferencia PF-PC</div></div>
-        <div class="t-stat"><div class="t-stat-num">36</div><div class="t-stat-lbl">Restantes</div></div>
+        <div class="t-stat"><div class="t-stat-num">+105</div><div class="t-stat-lbl">Diferencia PF-PC</div></div>
+        <div class="t-stat"><div class="t-stat-num">0</div><div class="t-stat-lbl">Restantes</div></div>
         <div class="t-stat" style="border:1px solid rgba(245,166,35,.3);background:rgba(245,166,35,.07);position:relative;padding:.9rem .8rem;">
           <div style="position:absolute;top:.35rem;right:.45rem;font-family:'DM Mono',monospace;font-size:.5rem;color:var(--gold);letter-spacing:.5px;line-height:1.2;">🏆 #1 LIGA</div>
           <div class="t-stat-num" style="font-size:1.7rem;">87.4</div>
@@ -1214,7 +1284,7 @@ footer em{color:var(--gold);font-style:normal;}
         </div>
       </div>
     </div>
-    <div class="section-title" style="margin-top:2rem"><h3>TABLA DE POSICIONES</h3><div class="section-line"></div><div class="section-count">Actualizada al 10/12/2026 · P36</div></div>
+    <div class="section-title" style="margin-top:2rem"><h3>TABLA DE POSICIONES</h3><div class="section-line"></div><div class="section-count">Actualizada al 30/05/2026 · P36</div></div>
     <div class="standings-table">
       <div class="standings-header">
         <span class="st-pos">POS</span><span class="st-team">EQUIPO</span>
@@ -1222,24 +1292,25 @@ footer em{color:var(--gold);font-style:normal;}
         <span class="st-num">PF</span><span class="st-num">PC</span><span class="st-num">PTOS</span><span class="st-num">%V</span>
       </div>
       <!-- STANDINGS-START -->
-      <div class="standings-row playoff-zone"><span class="st-pos st-pos-num">1</span><span class="st-team">QUIMSA</span><span class="st-num">12</span><span class="st-num">10</span><span class="st-num">2</span><span class="st-num">1017</span><span class="st-num">910</span><span class="st-num">22</span><span class="st-num">83.3%</span></div>
-      <div class="standings-row standings-idsc playoff-zone"><span class="st-pos st-pos-num">2</span><span class="st-team">⭐ INDEPENDIENTE (O)</span><span class="st-num">7</span><span class="st-num">4</span><span class="st-num">3</span><span class="st-num">677</span><span class="st-num">613</span><span class="st-num">11</span><span class="st-num">57.1%</span></div>
-      <div class="standings-row playoff-zone"><span class="st-pos st-pos-num">3</span><span class="st-team">PENAROL</span><span class="st-num">8</span><span class="st-num">7</span><span class="st-num">1</span><span class="st-num">657</span><span class="st-num">598</span><span class="st-num">15</span><span class="st-num">87.5%</span></div>
-      <div class="standings-row playoff-zone"><span class="st-pos st-pos-num">4</span><span class="st-team">GIMNASIA Y ESGRIMA (CR)</span><span class="st-num">13</span><span class="st-num">10</span><span class="st-num">3</span><span class="st-num">1009</span><span class="st-num">954</span><span class="st-num">23</span><span class="st-num">76.9%</span></div>
-      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">5</span><span class="st-team">ATENAS</span><span class="st-num">12</span><span class="st-num">7</span><span class="st-num">5</span><span class="st-num">985</span><span class="st-num">931</span><span class="st-num">19</span><span class="st-num">58.3%</span></div>
-      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">6</span><span class="st-team">BOCA JUNIORS</span><span class="st-num">9</span><span class="st-num">5</span><span class="st-num">4</span><span class="st-num">782</span><span class="st-num">749</span><span class="st-num">14</span><span class="st-num">55.6%</span></div>
-      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">7</span><span class="st-team">INSTITUTO</span><span class="st-num">10</span><span class="st-num">8</span><span class="st-num">2</span><span class="st-num">793</span><span class="st-num">762</span><span class="st-num">18</span><span class="st-num">80.0%</span></div>
-      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">8</span><span class="st-team">CICLISTA OLÍMPICO</span><span class="st-num">10</span><span class="st-num">5</span><span class="st-num">5</span><span class="st-num">862</span><span class="st-num">835</span><span class="st-num">15</span><span class="st-num">50.0%</span></div>
-      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">9</span><span class="st-team">OBERA TC</span><span class="st-num">9</span><span class="st-num">5</span><span class="st-num">4</span><span class="st-num">735</span><span class="st-num">743</span><span class="st-num">14</span><span class="st-num">55.6%</span></div>
-      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">10</span><span class="st-team">PLATENSE</span><span class="st-num">9</span><span class="st-num">4</span><span class="st-num">5</span><span class="st-num">690</span><span class="st-num">701</span><span class="st-num">13</span><span class="st-num">44.4%</span></div>
-      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">11</span><span class="st-team">RACING CLUB CHIVILCOY</span><span class="st-num">12</span><span class="st-num">5</span><span class="st-num">7</span><span class="st-num">964</span><span class="st-num">979</span><span class="st-num">17</span><span class="st-num">41.7%</span></div>
-      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">12</span><span class="st-team">ARGENTINO JUNÍN</span><span class="st-num">10</span><span class="st-num">5</span><span class="st-num">5</span><span class="st-num">788</span><span class="st-num">806</span><span class="st-num">15</span><span class="st-num">50.0%</span></div>
-      <div class="standings-row out-zone"><span class="st-pos st-pos-num">13</span><span class="st-team">REGATAS</span><span class="st-num">9</span><span class="st-num">2</span><span class="st-num">7</span><span class="st-num">661</span><span class="st-num">688</span><span class="st-num">11</span><span class="st-num">22.2%</span></div>
-      <div class="standings-row out-zone"><span class="st-pos st-pos-num">14</span><span class="st-team">LANUS</span><span class="st-num">13</span><span class="st-num">4</span><span class="st-num">9</span><span class="st-num">999</span><span class="st-num">1027</span><span class="st-num">17</span><span class="st-num">30.8%</span></div>
-      <div class="standings-row out-zone"><span class="st-pos st-pos-num">15</span><span class="st-team">LA UNIÓN DE FORMOSA</span><span class="st-num">8</span><span class="st-num">3</span><span class="st-num">5</span><span class="st-num">627</span><span class="st-num">657</span><span class="st-num">11</span><span class="st-num">37.5%</span></div>
-      <div class="standings-row out-zone"><span class="st-pos st-pos-num">16</span><span class="st-team">FERRO CARRIL OESTE</span><span class="st-num">11</span><span class="st-num">3</span><span class="st-num">8</span><span class="st-num">903</span><span class="st-num">960</span><span class="st-num">14</span><span class="st-num">27.3%</span></div>
-      <div class="standings-row out-zone"><span class="st-pos st-pos-num">17</span><span class="st-team">SAN MARTIN DE CORIENTES</span><span class="st-num">11</span><span class="st-num">3</span><span class="st-num">8</span><span class="st-num">886</span><span class="st-num">966</span><span class="st-num">14</span><span class="st-num">27.3%</span></div>
-      <div class="standings-row out-zone"><span class="st-pos st-pos-num">18</span><span class="st-team">SAN LORENZO</span><span class="st-num">11</span><span class="st-num">2</span><span class="st-num">9</span><span class="st-num">764</span><span class="st-num">920</span><span class="st-num">13</span><span class="st-num">18.2%</span></div>
+      <div class="standings-row playoff-zone"><span class="st-pos st-pos-num">1</span><span class="st-team">QUIMSA</span><span class="st-num">36</span><span class="st-num">24</span><span class="st-num">12</span><span class="st-num">3000</span><span class="st-num">2752</span><span class="st-num">60</span><span class="st-num">66.7%</span></div>
+      <div class="standings-row playoff-zone"><span class="st-pos st-pos-num">2</span><span class="st-team">GIMNASIA Y ESGRIMA (CR)</span><span class="st-num">36</span><span class="st-num">24</span><span class="st-num">12</span><span class="st-num">2943</span><span class="st-num">2755</span><span class="st-num">60</span><span class="st-num">66.7%</span></div>
+      <div class="standings-row playoff-zone"><span class="st-pos st-pos-num">3</span><span class="st-team">REGATAS</span><span class="st-num">36</span><span class="st-num">23</span><span class="st-num">13</span><span class="st-num">2867</span><span class="st-num">2743</span><span class="st-num">59</span><span class="st-num">63.9%</span></div>
+      <div class="standings-row playoff-zone"><span class="st-pos st-pos-num">4</span><span class="st-team">OBERA TC</span><span class="st-num">36</span><span class="st-num">23</span><span class="st-num">13</span><span class="st-num">2922</span><span class="st-num">2773</span><span class="st-num">59</span><span class="st-num">63.9%</span></div>
+      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">5</span><span class="st-team">BOCA JUNIORS</span><span class="st-num">36</span><span class="st-num">22</span><span class="st-num">14</span><span class="st-num">2932</span><span class="st-num">2799</span><span class="st-num">58</span><span class="st-num">61.1%</span></div>
+      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">6</span><span class="st-team">FERRO CARRIL OESTE</span><span class="st-num">36</span><span class="st-num">21</span><span class="st-num">15</span><span class="st-num">3013</span><span class="st-num">2950</span><span class="st-num">57</span><span class="st-num">58.3%</span></div>
+      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">7</span><span class="st-team">OBRAS SANITARIAS</span><span class="st-num">36</span><span class="st-num">21</span><span class="st-num">15</span><span class="st-num">2920</span><span class="st-num">2846</span><span class="st-num">57</span><span class="st-num">58.3%</span></div>
+      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">8</span><span class="st-team">LA UNIÓN DE FORMOSA</span><span class="st-num">36</span><span class="st-num">20</span><span class="st-num">16</span><span class="st-num">2925</span><span class="st-num">2889</span><span class="st-num">56</span><span class="st-num">55.6%</span></div>
+      <div class="standings-row standings-idsc playoffs-pre"><span class="st-pos st-pos-num">9</span><span class="st-team">⭐ INDEPENDIENTE (O)</span><span class="st-num">36</span><span class="st-num">20</span><span class="st-num">16</span><span class="st-num">3154</span><span class="st-num">3049</span><span class="st-num">56</span><span class="st-num">55.6%</span></div>
+      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">10</span><span class="st-team">INSTITUTO</span><span class="st-num">36</span><span class="st-num">20</span><span class="st-num">16</span><span class="st-num">2788</span><span class="st-num">2722</span><span class="st-num">56</span><span class="st-num">55.6%</span></div>
+      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">11</span><span class="st-team">PENAROL</span><span class="st-num">36</span><span class="st-num">19</span><span class="st-num">17</span><span class="st-num">2932</span><span class="st-num">2930</span><span class="st-num">55</span><span class="st-num">52.8%</span></div>
+      <div class="standings-row playoffs-pre"><span class="st-pos st-pos-num">12</span><span class="st-team">SAN MARTIN DE CORIENTES</span><span class="st-num">36</span><span class="st-num">17</span><span class="st-num">19</span><span class="st-num">2710</span><span class="st-num">2752</span><span class="st-num">53</span><span class="st-num">47.2%</span></div>
+      <div class="standings-row out-zone"><span class="st-pos st-pos-num">13</span><span class="st-team">CICLISTA OLÍMPICO</span><span class="st-num">36</span><span class="st-num">15</span><span class="st-num">21</span><span class="st-num">2850</span><span class="st-num">2881</span><span class="st-num">51</span><span class="st-num">41.7%</span></div>
+      <div class="standings-row out-zone"><span class="st-pos st-pos-num">14</span><span class="st-team">RACING CLUB CHIVILCOY</span><span class="st-num">36</span><span class="st-num">14</span><span class="st-num">22</span><span class="st-num">2858</span><span class="st-num">2946</span><span class="st-num">50</span><span class="st-num">38.9%</span></div>
+      <div class="standings-row out-zone"><span class="st-pos st-pos-num">15</span><span class="st-team">SAN LORENZO</span><span class="st-num">36</span><span class="st-num">13</span><span class="st-num">23</span><span class="st-num">2832</span><span class="st-num">2964</span><span class="st-num">49</span><span class="st-num">36.1%</span></div>
+      <div class="standings-row out-zone"><span class="st-pos st-pos-num">16</span><span class="st-team">UNION DE SANTA FE</span><span class="st-num">36</span><span class="st-num">13</span><span class="st-num">23</span><span class="st-num">2933</span><span class="st-num">3017</span><span class="st-num">49</span><span class="st-num">36.1%</span></div>
+      <div class="standings-row out-zone"><span class="st-pos st-pos-num">17</span><span class="st-team">PLATENSE</span><span class="st-num">36</span><span class="st-num">13</span><span class="st-num">23</span><span class="st-num">2962</span><span class="st-num">3067</span><span class="st-num">49</span><span class="st-num">36.1%</span></div>
+      <div class="standings-row out-zone"><span class="st-pos st-pos-num">18</span><span class="st-team">ATENAS</span><span class="st-num">36</span><span class="st-num">13</span><span class="st-num">23</span><span class="st-num">2770</span><span class="st-num">2935</span><span class="st-num">49</span><span class="st-num">36.1%</span></div>
+      <div class="standings-row out-zone"><span class="st-pos st-pos-num">19</span><span class="st-team">ARGENTINO JUNÍN</span><span class="st-num">36</span><span class="st-num">7</span><span class="st-num">29</span><span class="st-num">2660</span><span class="st-num">3201</span><span class="st-num">43</span><span class="st-num">19.4%</span></div>
       <!-- STANDINGS-END -->
       <div class="standings-legend">
         <span class="leg-item"><span class="leg-dot" style="background:rgba(245,166,35,.4)"></span>Top 4 — acceso directo a cuartos</span>
@@ -1497,31 +1568,103 @@ footer em{color:var(--gold);font-style:normal;}
 
   </div>
 </div>
-<!-- ── TEMPORADA 26/27 HOME ── -->
-<div class="page" id="page-s2627">
+<!-- ══════════════ TEMPORADA 2026/27 ══════════════ -->
+<!-- 26/27 · INICIO -->
+<div class="page" id="page-h2627">
   <div class="page-header">
     <div class="eyebrow">IDSC Oliva · Liga Nacional 2026/27</div>
-    <h2>TEMPORADA <em style="color:var(--blue)">26/27</em></h2>
-    <p>Módulos disponibles para la próxima temporada.</p>
+    <h2>TEMPORADA <em style="color:var(--gold);font-style:normal;">26/27</em></h2>
+    <p>Fase regular en curso. La tabla, los resultados y el próximo partido se actualizan solos dos veces por día.</p>
   </div>
-  <div class="s2627-grid">
-    <div class="s2627-card s2627-card-scout" onclick="showPage('scouting')">
-      <div class="s2627-card-icon">🔍</div>
-      <div class="s2627-card-title" style="color:#4AE382;">SCOUTING LNB</div>
-      <div class="s2627-card-desc">Base de datos completa de los 288 jugadores de la Liga Nacional 25/26. Filtros, rankings y chat IA para consultas tácticas.</div>
-      <div style="margin-top:1rem;"><span class="badge badge-done" style="cursor:pointer;">→ Explorar datos</span></div>
+  <div class="s27-wrap">
+    <div class="s27-updated" id="s27-updated"></div>
+    <div class="s27-kpis" id="s27-kpis"></div>
+    <div class="s27-row2">
+      <div class="s27-panel">
+        <h4>PRÓXIMO PARTIDO</h4>
+        <div id="s27-next"></div>
+      </div>
+      <div class="s27-panel">
+        <h4>ÚLTIMOS RESULTADOS</h4>
+        <div id="s27-results"></div>
+      </div>
     </div>
-    <div class="s2627-card s2627-card-season">
-      <div class="s2627-card-icon">🏗️</div>
-      <div class="s2627-card-title" style="color:var(--gold);">TEMPORADA 26/27</div>
-      <div class="s2627-card-desc">En construcción. La temporada comienza a fines de septiembre 2026. Los datos se irán cargando progresivamente.</div>
-      <div style="margin-top:1rem;"><span class="badge" style="background:rgba(245,166,35,.1);border:1px dashed rgba(245,166,35,.3);color:rgba(245,166,35,.5);font-size:.65rem;padding:.25rem .7rem;">🔜 Disponible sept. 2026</span></div>
+    <div class="s27-hub">
+      <div class="s27-hub-card" onclick="showPage('plantel2627')">
+        <div class="ic">👥</div><div class="tt" style="color:var(--gold);">PLANTEL Y ESTADÍSTICAS</div>
+        <div class="ds">Plantel 26/27, altas y bajas, líderes y estadísticas acumuladas por jugador.</div>
+      </div>
+      <div class="s27-hub-card" onclick="showPage('tabla2627')">
+        <div class="ic">📊</div><div class="tt" style="color:#5B9BF0;">TABLA DE POSICIONES</div>
+        <div class="ds">Tabla de la fase regular, actualizada automáticamente.</div>
+      </div>
+      <div class="s27-hub-card" onclick="showPage('scouting')">
+        <div class="ic">🔍</div><div class="tt" style="color:#4AE382;">SCOUTING LNB</div>
+        <div class="ds">Comparativo, scouting avanzado, Lineup Builder y asistente IA. Base de datos: LNB 25/26.</div>
+      </div>
+      <div class="s27-hub-card" onclick="showSeasonSelector()">
+        <div class="ic">📁</div><div class="tt" style="color:var(--muted);">ARCHIVO 25/26</div>
+        <div class="ds">Temporada pasada completa en modo consulta: rivales, IP10, lineups, playoff vs Gimnasia.</div>
+      </div>
     </div>
-  </div>
-  <div style="text-align:center;margin-top:1rem;">
-    <button onclick="showSeasonSelector()" style="background:transparent;border:1px solid var(--border2);border-radius:8px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.5rem 1.2rem;cursor:pointer;">← Volver al selector de temporada</button>
   </div>
 </div>
+
+<!-- 26/27 · PLANTEL -->
+<div class="page" id="page-plantel2627">
+  <div class="page-header">
+    <div class="eyebrow">IDSC Oliva · Liga Nacional 2026/27</div>
+    <h2>PLANTEL <em style="color:var(--gold);font-style:normal;">26/27</em></h2>
+    <p id="s27-plantel-sub">Estadísticas acumuladas de la fase regular.</p>
+  </div>
+  <div class="s27-wrap">
+    <div class="s27-moves">
+      <div class="s27-panel s27-move"><h5 style="color:#4AE382;">ALTAS</h5><div id="s27-altas"></div></div>
+      <div class="s27-panel s27-move"><h5 style="color:var(--white);">CONTINÚAN</h5><div id="s27-siguen"></div></div>
+      <div class="s27-panel s27-move"><h5 style="color:#F1948A;">BAJAS · vs plantel de playoff 25/26</h5><div id="s27-bajas"></div></div>
+    </div>
+    <div class="s27-leaders" id="s27-leaders"></div>
+    <div class="s27-toolbar">
+      <div class="section-title" style="margin:0;flex:1;"><h3>ESTADÍSTICAS POR JUGADOR</h3><div class="section-line"></div></div>
+      <div class="s27-toggle">
+        <button id="s27-mode-pp" class="active" onclick="s27SetMode('pp')">Por partido</button><button id="s27-mode-tot" onclick="s27SetMode('tot')">Totales</button>
+      </div>
+    </div>
+    <div class="s27-tablewrap"><table class="s27-table" id="s27-table"></table></div>
+    <div class="s27-note">
+      Clic en cualquier encabezado para ordenar. Porcentajes calculados a partir de convertidos/intentados (no redondeados).
+      TS% = PTS / (2 × (TC intentados + 0,44 × TL intentados)).<br>
+      <b style="color:var(--gold);">IP10 pendiente:</b> la fórmula necesita pérdidas, faltas cometidas y faltas recibidas, que no vienen en estas tablas.
+    </div>
+  </div>
+</div>
+
+<!-- 26/27 · TABLA -->
+<div class="page" id="page-tabla2627">
+  <div class="page-header">
+    <div class="eyebrow">Liga Nacional 2026/27 · Fase regular</div>
+    <h2>TABLA DE <em style="color:var(--gold);font-style:normal;">POSICIONES</em></h2>
+    <p>Se actualiza automáticamente desde 365scores dos veces por día.</p>
+  </div>
+  <div class="s27-wrap">
+    <div class="section-title"><h3>TABLA DE POSICIONES</h3><div class="section-line"></div><div class="section-count" id="s27-tabla-upd"></div></div>
+    <div class="standings-table">
+      <div class="standings-header">
+        <span class="st-pos">POS</span><span class="st-team">EQUIPO</span>
+        <span class="st-num">PJ</span><span class="st-num">PG</span><span class="st-num">PP</span>
+        <span class="st-num">PF</span><span class="st-num">PC</span><span class="st-num">DIF</span><span class="st-num">%V</span>
+      </div>
+      <div id="s27-standings"></div>
+      <div class="standings-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:rgba(245,166,35,.4)"></span>1°–4°</span>
+        <span class="leg-item"><span class="leg-dot" style="background:rgba(52,152,219,.35)"></span>5°–12°</span>
+        <span class="leg-item"><span class="leg-dot" style="background:rgba(231,76,60,.2)"></span>13° en adelante</span>
+        <span class="leg-item">Zonas según el formato 25/26 (referencia)</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ══════════════ FIN TEMPORADA 2026/27 ══════════════ -->
 
 <!-- ── SCOUTING LNB PAGE ── -->
 <div class="page" id="page-scouting">
@@ -1554,12 +1697,12 @@ footer em{color:var(--gold);font-style:normal;}
       <div class="s2627-card s2627-card-scout" onclick="showPage('scout-chat')">
         <div class="s2627-card-icon">🤖</div>
         <div class="s2627-card-title" style="color:#4AE382;">ASISTENTE IA DE SCOUTING</div>
-        <div class="s2627-card-desc">Chat con IA entrenado con todos los stats LNB 25/26. Preguntá sobre jugadores, perfiles, oportunidades y fit con IDSC.</div>
+        <div class="s2627-card-desc">Chat con IA sobre la base de stats LNB 25/26. Preguntá sobre jugadores, perfiles, oportunidades y fit con IDSC.</div>
       </div>
 
     </div>
     <div style="text-align:center;margin-top:2rem;">
-      <button onclick="showPage('s2627')" style="background:transparent;border:1px solid var(--border2);border-radius:8px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.5rem 1.4rem;cursor:pointer;">← Volver a 26/27</button>
+      <button onclick="showPage('h2627')" style="background:transparent;border:1px solid var(--border2);border-radius:8px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.5rem 1.4rem;cursor:pointer;">← Volver a 26/27</button>
     </div>
   </div>
 </div>
@@ -2592,7 +2735,7 @@ function sctSwitchTab(tab) {
 })();
 </script>
 
-<footer><em>IDSC Oliva</em> · Análisis Estadístico · Liga Nacional 2025/26 · Uso interno del cuerpo técnico</footer>
+<footer><em>IDSC Oliva</em> · Análisis Estadístico · <span id="footer-season">Liga Nacional 2026/27</span> · Uso interno del cuerpo técnico</footer>
 
 <div class="pdf-modal" id="pdfModal">
   <div class="pdf-modal-bar">
@@ -2727,12 +2870,14 @@ window.IDSC_SEASON = SEASON_STATS;
 
 let currentOpen = -1;
 function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-  document.getElementById('page-' + id).classList.add('active');
-  ['home','rivales','equipo','temporada','playoff','lineups','simulacion','localvis','cuartos','copa','chat'].forEach((p,i) => {
-    if(p===id) document.querySelectorAll('.nav-link')[i]?.classList.add('active');
+  var pg = document.getElementById('page-' + id);
+  if (!pg) { console.warn('Página inexistente: ' + id); return; }
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.nav-link').forEach(function(l){
+    l.classList.toggle('active', (l.getAttribute('onclick') || '') === "showPage('" + id + "')");
   });
+  pg.classList.add('active');
+  if (typeof s27OnShow === 'function') s27OnShow(id);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function openRival(idx) {
@@ -8136,16 +8281,18 @@ function showSeasonSelector() {
   document.querySelector('nav').style.display = 'none';
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   document.querySelector('footer').style.display = 'none';
+  document.body.classList.remove('season-2526','season-2627');
 }
 
 function enterSeason(season) {
   document.getElementById('season-selector').classList.add('hidden');
   document.querySelector('nav').style.display = '';
   document.querySelector('footer').style.display = '';
+  if (typeof s27ApplySeason === 'function') s27ApplySeason(season);
   if (season === '2526') {
     showPage('home');
   } else {
-    showPage('s2627');
+    showPage('h2627');
   }
 }
 
@@ -8156,6 +8303,246 @@ window.addEventListener('DOMContentLoaded', function() {
     showSeasonSelector();
   }
 });
+</script>
+
+<!-- ── TEMPORADA 26/27 · DATOS AUTOMÁTICOS (los escribe scraper_lnb.py, no editar a mano) ── -->
+<!-- S27-AUTO-START --><script id="s27-auto" type="application/json">{"updated": "10/12/2026 08:11", "standings": [{"pos": 1, "team": "QUIMSA", "pj": 12, "pg": 10, "pp": 2, "pf": 1017, "pc": 910}, {"pos": 2, "team": "INDEPENDIENTE (O)", "pj": 7, "pg": 4, "pp": 3, "pf": 677, "pc": 613}, {"pos": 3, "team": "PENAROL", "pj": 8, "pg": 7, "pp": 1, "pf": 657, "pc": 598}, {"pos": 4, "team": "GIMNASIA Y ESGRIMA (CR)", "pj": 13, "pg": 10, "pp": 3, "pf": 1009, "pc": 954}, {"pos": 5, "team": "ATENAS", "pj": 12, "pg": 7, "pp": 5, "pf": 985, "pc": 931}, {"pos": 6, "team": "BOCA JUNIORS", "pj": 9, "pg": 5, "pp": 4, "pf": 782, "pc": 749}, {"pos": 7, "team": "INSTITUTO", "pj": 10, "pg": 8, "pp": 2, "pf": 793, "pc": 762}, {"pos": 8, "team": "CICLISTA OLÍMPICO", "pj": 10, "pg": 5, "pp": 5, "pf": 862, "pc": 835}, {"pos": 9, "team": "OBERA TC", "pj": 9, "pg": 5, "pp": 4, "pf": 735, "pc": 743}, {"pos": 10, "team": "PLATENSE", "pj": 9, "pg": 4, "pp": 5, "pf": 690, "pc": 701}, {"pos": 11, "team": "RACING CLUB CHIVILCOY", "pj": 12, "pg": 5, "pp": 7, "pf": 964, "pc": 979}, {"pos": 12, "team": "ARGENTINO JUNÍN", "pj": 10, "pg": 5, "pp": 5, "pf": 788, "pc": 806}, {"pos": 13, "team": "REGATAS", "pj": 9, "pg": 2, "pp": 7, "pf": 661, "pc": 688}, {"pos": 14, "team": "LANUS", "pj": 13, "pg": 4, "pp": 9, "pf": 999, "pc": 1027}, {"pos": 15, "team": "LA UNIÓN DE FORMOSA", "pj": 8, "pg": 3, "pp": 5, "pf": 627, "pc": 657}, {"pos": 16, "team": "FERRO CARRIL OESTE", "pj": 11, "pg": 3, "pp": 8, "pf": 903, "pc": 960}, {"pos": 17, "team": "SAN MARTIN DE CORIENTES", "pj": 11, "pg": 3, "pp": 8, "pf": 886, "pc": 966}, {"pos": 18, "team": "SAN LORENZO", "pj": 11, "pg": 2, "pp": 9, "pf": 764, "pc": 920}], "results": [], "next": null}</script><!-- S27-AUTO-END -->
+<!-- ── TEMPORADA 26/27 · PLANTEL (carga manual) ── -->
+<script id="s27-plantel" type="application/json">{"fecha": "10/12/2026", "partidos_equipo": 7, "fuente": "Estadísticas LNB acumuladas (capturas del 10/12/2026)", "jugadores": [{"n": "BARRIONUEVO, F.", "pj": 7, "min": 158.2, "pts": 53, "tl": [4, 10], "t2": [11, 20], "t3": [9, 26], "ro": 2, "rd": 17, "ast": 16, "tap": 0, "tapr": 1, "rec": 9}, {"n": "CAFFARO, A.", "pj": 7, "min": 141.4, "pts": 79, "tl": [22, 34], "t2": [21, 32], "t3": [5, 10], "ro": 11, "rd": 23, "ast": 5, "tap": 5, "tapr": 0, "rec": 1}, {"n": "FILIPPETTI, E.", "pj": 7, "min": 130.6, "pts": 83, "tl": [21, 31], "t2": [31, 42], "t3": [0, 1], "ro": 10, "rd": 20, "ast": 7, "tap": 0, "tapr": 4, "rec": 3}, {"n": "GRYTSAK, A.", "pj": 7, "min": 111.5, "pts": 42, "tl": [6, 9], "t2": [12, 21], "t3": [4, 14], "ro": 17, "rd": 19, "ast": 2, "tap": 2, "tapr": 1, "rec": 4}, {"n": "GUARESCHI, R.", "pj": 1, "min": 0, "pts": 0, "tl": [0, 0], "t2": [0, 0], "t3": [0, 0], "ro": 0, "rd": 0, "ast": 0, "tap": 0, "tapr": 0, "rec": 0}, {"n": "GUERRERO, J.", "pj": 7, "min": 161.9, "pts": 83, "tl": [10, 13], "t2": [8, 16], "t3": [19, 39], "ro": 4, "rd": 25, "ast": 20, "tap": 0, "tapr": 1, "rec": 5}, {"n": "HOREN, E.", "pj": 2, "min": 6.3, "pts": 2, "tl": [0, 0], "t2": [1, 1], "t3": [0, 0], "ro": 0, "rd": 3, "ast": 2, "tap": 1, "tapr": 0, "rec": 0}, {"n": "MAINOLDI, R.", "pj": 3, "min": 5.6, "pts": 9, "tl": [2, 2], "t2": [2, 3], "t3": [1, 1], "ro": 0, "rd": 0, "ast": 0, "tap": 0, "tapr": 0, "rec": 0}, {"n": "MARCUCCI, N.", "pj": 7, "min": 162.2, "pts": 89, "tl": [16, 23], "t2": [17, 29], "t3": [13, 40], "ro": 9, "rd": 15, "ast": 8, "tap": 2, "tapr": 1, "rec": 7}, {"n": "PAUTASSO, A.", "pj": 6, "min": 113.9, "pts": 37, "tl": [5, 6], "t2": [10, 17], "t3": [4, 22], "ro": 5, "rd": 20, "ast": 15, "tap": 0, "tapr": 0, "rec": 5}, {"n": "ROLFI, F.", "pj": 5, "min": 115.6, "pts": 61, "tl": [12, 16], "t2": [11, 21], "t3": [9, 14], "ro": 1, "rd": 13, "ast": 26, "tap": 1, "tapr": 1, "rec": 2}, {"n": "TABAREZ, P.", "pj": 7, "min": 148.1, "pts": 41, "tl": [9, 13], "t2": [10, 16], "t3": [4, 27], "ro": 6, "rd": 14, "ast": 10, "tap": 3, "tapr": 1, "rec": 11}, {"n": "VALLEJOS, R.", "pj": 7, "min": 169.7, "pts": 98, "tl": [11, 16], "t2": [21, 34], "t3": [15, 39], "ro": 6, "rd": 28, "ast": 8, "tap": 1, "tapr": 1, "rec": 8}]}</script>
+<script>
+// ── TEMPORADA 2026/27 ────────────────────────────────────────────────
+window.IDSC_ROSTER_2627 = [
+  'BARRIONUEVO, F.','CAFFARO, A.','FILIPPETTI, E.','GRYTSAK, A.','GUARESCHI, R.',
+  'GUERRERO, J.','HOREN, E.','MAINOLDI, R.','MARCUCCI, N.','PAUTASSO, A.',
+  'ROLFI, F.','TABAREZ, P.','VALLEJOS, R.'
+];
+window.IDSC_ALTAS_2627 = ['GRYTSAK, A.','GUERRERO, J.','GUARESCHI, R.','HOREN, E.','MAINOLDI, R.'];
+window.IDSC_BAJAS_2627 = ['CONRRADI, F.','FERNANDEZ, M.','DUVANCED, V.','HURTADO, C.'];
+
+var S27 = { mode: 'pp', sortKey: 'pts', sortDir: -1 };
+
+function s27Read(id) {
+  try { return JSON.parse(document.getElementById(id).textContent); }
+  catch (e) { console.warn('[S27] no se pudo leer ' + id, e); return null; }
+}
+function s27Esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function s27IsIDSC(team) { return /independiente|oliva/i.test(team || ''); }
+function s27Pct(m, a) { return a > 0 ? m / a * 100 : null; }
+function s27Fmt(v, d) { return (v == null || isNaN(v)) ? '—' : v.toFixed(d == null ? 1 : d).replace('.', ','); }
+function s27Title(name) { return String(name || '').toLowerCase().replace(/(^|[\s(])\S/g, function(c){ return c.toUpperCase(); }); }
+
+// ── Inicio 26/27 ──
+function s27RenderHome() {
+  var auto = s27Read('s27-auto') || {};
+  var st = auto.standings || [];
+  var me = st.filter(function(r){ return s27IsIDSC(r.team); })[0];
+  var k = document.getElementById('s27-kpis');
+  if (k) {
+    if (me) {
+      var diff = me.pf - me.pc, pct = me.pj ? me.pg / me.pj * 100 : 0;
+      k.innerHTML =
+        '<div class="s27-kpi"><b class="gold">' + me.pos + '°</b><span>Posición</span></div>' +
+        '<div class="s27-kpi"><b>' + me.pg + '–' + me.pp + '</b><span>Récord (' + me.pj + ' PJ)</span></div>' +
+        '<div class="s27-kpi"><b>' + s27Fmt(pct, 1) + '%</b><span>% victorias</span></div>' +
+        '<div class="s27-kpi"><b>' + s27Fmt(me.pj ? me.pf / me.pj : 0, 1) + '</b><span>Pts a favor / PJ</span></div>' +
+        '<div class="s27-kpi"><b>' + s27Fmt(me.pj ? me.pc / me.pj : 0, 1) + '</b><span>Pts en contra / PJ</span></div>' +
+        '<div class="s27-kpi"><b class="' + (diff >= 0 ? 'green' : 'red') + '">' + (diff >= 0 ? '+' : '') + diff + '</b><span>Diferencia</span></div>';
+    } else {
+      k.innerHTML = '<div class="s27-kpi" style="grid-column:1/-1"><span>Sin datos de tabla todavía</span></div>';
+    }
+  }
+  var u = document.getElementById('s27-updated');
+  if (u) u.textContent = auto.updated ? 'ACTUALIZADO AL ' + auto.updated : '';
+
+  var n = document.getElementById('s27-next');
+  if (n) {
+    var nx = auto.next;
+    if (nx && nx.rival) {
+      n.innerHTML = '<div class="s27-next-rival">' + s27Esc(nx.rival.toUpperCase()) + '</div>' +
+        '<div class="s27-next-meta">' + s27Esc(nx.fecha || '') + '</div>' +
+        '<span class="s27-cond ' + (nx.local ? 'loc">🏠 LOCAL · EL GIGANTE' : 'vis">✈️ VISITANTE') + '</span>';
+    } else {
+      n.innerHTML = '<div class="s27-empty">Sin próximo partido cargado. Se completa con la próxima corrida automática.</div>';
+    }
+  }
+  var r = document.getElementById('s27-results');
+  if (r) {
+    var res = (auto.results || []).slice().sort(function(a, b){ return (b.date || '').localeCompare(a.date || ''); });
+    if (!res.length) {
+      r.innerHTML = '<div class="s27-empty">Todavía no hay resultados cargados. Se completan con la próxima corrida automática.</div>';
+    } else {
+      var html = res.slice(0, 6).map(function(g){
+        var w = g.idsc > g.rival_pts;
+        return '<div class="s27-res"><div class="s27-wl ' + (w ? 'w">G' : 'l">P') + '</div>' +
+          '<div class="s27-res-date">' + s27Esc(g.fecha || '') + '</div>' +
+          '<div>' + (g.local ? 'vs ' : '@ ') + s27Esc(s27Title(g.rival)) + '</div>' +
+          '<div class="s27-res-score">' + g.idsc + '–' + g.rival_pts + '</div></div>';
+      }).join('');
+      var last5 = res.slice(0, 5).reverse().map(function(g){
+        var w = g.idsc > g.rival_pts;
+        return '<span class="s27-wl ' + (w ? 'w' : 'l') + '" style="width:1.6rem;display:inline-block;">' + (w ? 'G' : 'P') + '</span>';
+      }).join('');
+      r.innerHTML = html + '<div class="s27-streak"><span class="s27-res-date" style="margin-right:.4rem;align-self:center;">ÚLTIMOS 5 →</span>' + last5 + '</div>';
+    }
+  }
+}
+
+// ── Tabla 26/27 ──
+function s27RenderTabla() {
+  var auto = s27Read('s27-auto') || {};
+  var el = document.getElementById('s27-standings');
+  var up = document.getElementById('s27-tabla-upd');
+  if (up) up.textContent = auto.updated ? 'Actualizada al ' + auto.updated : '';
+  if (!el) return;
+  var st = (auto.standings || []).slice().sort(function(a, b){ return a.pos - b.pos; });
+  el.innerHTML = st.map(function(s){
+    var idsc = s27IsIDSC(s.team);
+    var zone = s.pos <= 4 ? 'playoff-zone' : (s.pos <= 12 ? 'playoffs-pre' : 'out-zone');
+    var pct = s.pj ? (s.pg / s.pj * 100) : 0, diff = s.pf - s.pc;
+    return '<div class="standings-row ' + (idsc ? 'standings-idsc ' : '') + zone + '">' +
+      '<span class="st-pos st-pos-num">' + s.pos + '</span>' +
+      '<span class="st-team">' + (idsc ? '⭐ ' : '') + s27Esc(String(s.team).toUpperCase()) + '</span>' +
+      '<span class="st-num">' + s.pj + '</span><span class="st-num">' + s.pg + '</span><span class="st-num">' + s.pp + '</span>' +
+      '<span class="st-num">' + s.pf + '</span><span class="st-num">' + s.pc + '</span>' +
+      '<span class="st-num">' + (diff >= 0 ? '+' : '') + diff + '</span>' +
+      '<span class="st-num">' + s27Fmt(pct, 1) + '%</span></div>';
+  }).join('') || '<div class="standings-row"><span></span><span class="st-team" style="color:var(--muted)">Sin datos todavía</span></div>';
+}
+
+// ── Plantel 26/27 ──
+function s27Rows() {
+  var P = s27Read('s27-plantel') || { jugadores: [] };
+  return (P.jugadores || []).map(function(p){
+    var fgm = p.t2[0] + p.t3[0], fga = p.t2[1] + p.t3[1];
+    var ts = (fga + 0.44 * p.tl[1]) > 0 ? p.pts / (2 * (fga + 0.44 * p.tl[1])) * 100 : null;
+    return {
+      n: p.n, pj: p.pj, min: p.min, pts: p.pts, ro: p.ro, rd: p.rd, rt: p.ro + p.rd,
+      ast: p.ast, rec: p.rec, tap: p.tap, tapr: p.tapr,
+      tl: p.tl, t2: p.t2, t3: p.t3,
+      tlp: s27Pct(p.tl[0], p.tl[1]), t2p: s27Pct(p.t2[0], p.t2[1]), t3p: s27Pct(p.t3[0], p.t3[1]),
+      tcp: s27Pct(fgm, fga), ts: ts, isNew: (window.IDSC_ALTAS_2627 || []).indexOf(p.n) >= 0
+    };
+  });
+}
+var S27_COLS = [
+  { k: 'n',   t: 'JUGADOR' },
+  { k: 'pj',  t: 'PJ',  f: function(r){ return r.pj; } },
+  { k: 'min', t: 'MIN', per: true },
+  { k: 'pts', t: 'PTS', per: true, hi: true },
+  { k: 'tl',  t: 'TL',  shot: 'tl' },  { k: 'tlp', t: 'TL%', pct: true },
+  { k: 't2',  t: 'T2',  shot: 't2' },  { k: 't2p', t: 'T2%', pct: true },
+  { k: 't3',  t: 'T3',  shot: 't3' },  { k: 't3p', t: 'T3%', pct: true },
+  { k: 'tcp', t: 'TC%', pct: true },   { k: 'ts',  t: 'TS%', pct: true, hi: true },
+  { k: 'ro',  t: 'RO',  per: true },   { k: 'rd',  t: 'RD',  per: true },
+  { k: 'rt',  t: 'RT',  per: true, hi: true },
+  { k: 'ast', t: 'AST', per: true, hi: true },
+  { k: 'rec', t: 'REC', per: true },   { k: 'tap', t: 'TAP', per: true }
+];
+function s27Cell(r, c, mode) {
+  if (c.shot) {
+    var s = r[c.shot];
+    return mode === 'pp' && r.pj ? s27Fmt(s[0] / r.pj, 1) + '/' + s27Fmt(s[1] / r.pj, 1) : s[0] + '/' + s[1];
+  }
+  if (c.pct) return r[c.k] == null ? '—' : s27Fmt(r[c.k], 1);
+  if (c.per) return mode === 'pp' ? (r.pj ? s27Fmt(r[c.k] / r.pj, 1) : '0') : (c.k === 'min' ? s27Fmt(r[c.k], 1) : r[c.k]);
+  return r[c.k];
+}
+function s27SortVal(r, k, mode) {
+  if (k === 'n') return r.n;
+  var c = S27_COLS.filter(function(x){ return x.k === k; })[0] || {};
+  if (c.shot) { var s = r[c.shot]; return mode === 'pp' && r.pj ? s[0] / r.pj : s[0]; }
+  if (c.per && mode === 'pp') return r.pj ? r[k] / r.pj : 0;
+  return r[k] == null ? -1 : r[k];
+}
+function s27SetMode(m) {
+  S27.mode = m;
+  document.getElementById('s27-mode-pp').classList.toggle('active', m === 'pp');
+  document.getElementById('s27-mode-tot').classList.toggle('active', m === 'tot');
+  s27RenderTable();
+}
+function s27Sort(k) {
+  if (S27.sortKey === k) S27.sortDir *= -1; else { S27.sortKey = k; S27.sortDir = (k === 'n' ? 1 : -1); }
+  s27RenderTable();
+}
+function s27RenderTable() {
+  var tb = document.getElementById('s27-table'); if (!tb) return;
+  var rows = s27Rows(), mode = S27.mode;
+  rows.sort(function(a, b){
+    var va = s27SortVal(a, S27.sortKey, mode), vb = s27SortVal(b, S27.sortKey, mode);
+    if (typeof va === 'string') return va.localeCompare(vb) * S27.sortDir;
+    return (va - vb) * S27.sortDir;
+  });
+  var head = '<tr>' + S27_COLS.map(function(c){
+    return '<th class="' + (S27.sortKey === c.k ? 'sorted' : '') + '" onclick="s27Sort(\'' + c.k + '\')">' + c.t + (S27.sortKey === c.k ? (S27.sortDir < 0 ? ' ▾' : ' ▴') : '') + '</th>';
+  }).join('') + '</tr>';
+  var body = rows.map(function(r){
+    return '<tr>' + S27_COLS.map(function(c){
+      if (c.k === 'n') return '<td>' + s27Esc(r.n) + (r.isNew ? '<span class="s27-new">NUEVO</span>' : '') + '</td>';
+      return '<td class="' + (c.hi ? 'hi' : '') + '">' + s27Cell(r, c, mode) + '</td>';
+    }).join('') + '</tr>';
+  }).join('');
+  // Totales de equipo
+  var P = s27Read('s27-plantel') || {}, G = P.partidos_equipo || 0;
+  var sum = function(k){ return rows.reduce(function(a, r){ return a + r[k]; }, 0); };
+  var sumS = function(k){ return [rows.reduce(function(a, r){ return a + r[k][0]; }, 0), rows.reduce(function(a, r){ return a + r[k][1]; }, 0)]; };
+  var T = { pj: G, min: sum('min'), pts: sum('pts'), ro: sum('ro'), rd: sum('rd'), rt: sum('rt'), ast: sum('ast'), rec: sum('rec'), tap: sum('tap'),
+            tl: sumS('tl'), t2: sumS('t2'), t3: sumS('t3') };
+  T.tlp = s27Pct(T.tl[0], T.tl[1]); T.t2p = s27Pct(T.t2[0], T.t2[1]); T.t3p = s27Pct(T.t3[0], T.t3[1]);
+  T.tcp = s27Pct(T.t2[0] + T.t3[0], T.t2[1] + T.t3[1]);
+  T.ts = T.pts / (2 * (T.t2[1] + T.t3[1] + 0.44 * T.tl[1])) * 100;
+  var tot = '<tr class="tot">' + S27_COLS.map(function(c){
+    if (c.k === 'n') return '<td>EQUIPO' + (G ? ' · ' + G + ' PJ' : '') + '</td>';
+    if (c.k === 'pj') return '<td>' + G + '</td>';
+    return '<td>' + s27Cell(T, c, mode) + '</td>';
+  }).join('') + '</tr>';
+  tb.innerHTML = '<thead>' + head + '</thead><tbody>' + body + tot + '</tbody>';
+}
+function s27RenderPlantel() {
+  var P = s27Read('s27-plantel') || {};
+  var sub = document.getElementById('s27-plantel-sub');
+  if (sub) sub.textContent = 'Estadísticas acumuladas de la fase regular · ' + (P.partidos_equipo || 0) + ' partidos · datos al ' + (P.fecha || '—') + '.';
+  var chips = function(list, cls){ return list.map(function(n){ return '<span class="s27-chip ' + cls + '">' + s27Esc(n) + '</span>'; }).join(''); };
+  var roster = window.IDSC_ROSTER_2627 || [], altas = window.IDSC_ALTAS_2627 || [];
+  var el;
+  if ((el = document.getElementById('s27-altas')))  el.innerHTML = chips(altas, 'in');
+  if ((el = document.getElementById('s27-siguen'))) el.innerHTML = chips(roster.filter(function(n){ return altas.indexOf(n) < 0; }), '');
+  if ((el = document.getElementById('s27-bajas')))  el.innerHTML = chips(window.IDSC_BAJAS_2627 || [], 'out');
+  var rows = s27Rows().filter(function(r){ return r.pj > 0; });
+  var lead = function(label, key, perGame, minFilter){
+    var c = rows.filter(minFilter || function(){ return true; });
+    c.sort(function(a, b){ return (perGame ? b[key] / b.pj - a[key] / a.pj : b[key] - a[key]); });
+    var top = c[0]; if (!top) return '';
+    var v = perGame ? s27Fmt(top[key] / top.pj, 1) : s27Fmt(top[key], 1);
+    return '<div class="s27-leader"><span>' + label + '</span><b>' + v + '</b><em>' + s27Esc(top.n) + '</em></div>';
+  };
+  if ((el = document.getElementById('s27-leaders'))) el.innerHTML =
+    lead('PUNTOS / PJ', 'pts', true) + lead('REBOTES / PJ', 'rt', true) + lead('ASISTENCIAS / PJ', 'ast', true) +
+    lead('RECUPEROS / PJ', 'rec', true) + lead('TS% · mín. 50 min', 'ts', false, function(r){ return r.min >= 50; });
+  s27RenderTable();
+}
+
+// ── Navegación por temporada ──
+window.CURRENT_SEASON = '2526';
+function s27ApplySeason(season) {
+  window.CURRENT_SEASON = season;
+  document.body.classList.toggle('season-2526', season === '2526');
+  document.body.classList.toggle('season-2627', season === '2627');
+  var n1 = document.getElementById('nav-2526'), n2 = document.getElementById('nav-2627');
+  if (n1) n1.style.display = season === '2526' ? '' : 'none';
+  if (n2) n2.style.display = season === '2627' ? '' : 'none';
+  var lbl = document.getElementById('nav-season-label');
+  if (lbl) lbl.textContent = season === '2526' ? '2025 / 26 · ARCHIVO' : '2026 / 27';
+  var ft = document.getElementById('footer-season');
+  if (ft) ft.textContent = season === '2526' ? 'Liga Nacional 2025/26 (archivo)' : 'Liga Nacional 2026/27';
+}
+function s27Home() { showPage(window.CURRENT_SEASON === '2627' ? 'h2627' : 'home'); }
+function s27OnShow(id) {
+  try {
+    if (id === 'h2627') s27RenderHome();
+    else if (id === 'plantel2627') s27RenderPlantel();
+    else if (id === 'tabla2627') s27RenderTabla();
+  } catch (e) { console.error('[S27] error al renderizar ' + id, e); }
+}
 </script>
 
 <!-- ── LNB PLAYER DATA ── -->
@@ -8169,9 +8556,10 @@ window.IDSC_ROSTER_2526 = [
   'ROLFI, F.','TABAREZ, P.','TOLOSA, G.','VALLEJOS, R.'
 ];
 function isIDSCPlayer(nombre) {
-  if (!nombre || !window.IDSC_ROSTER_2526) return false;
+  var ROSTER = window.IDSC_ROSTER_2627 || window.IDSC_ROSTER_2526;
+  if (!nombre || !ROSTER) return false;
   var n = nombre.toUpperCase().trim();
-  return window.IDSC_ROSTER_2526.some(function(r) {
+  return ROSTER.some(function(r) {
     var rUp = r.toUpperCase().trim();
     // Exact match
     if (n === rUp) return true;
