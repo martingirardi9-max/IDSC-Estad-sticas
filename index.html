@@ -535,6 +535,26 @@ body.season-2526 #archive-banner{display:block;}
 .s27-mini span{display:block;font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:1px;color:var(--muted);text-transform:uppercase;}
 .s27-fx-score small{display:block;font-family:'DM Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:.5px;}
 @media(max-width:540px){.s27-mini{grid-template-columns:repeat(2,1fr)}.s27-rv-name{font-size:2rem}}
+
+/* v7: playoff proyectado + asistente 26/27 */
+.s27-hub5{grid-template-columns:repeat(5,1fr);}
+.s27-po-path{margin-bottom:1.4rem;font-size:.86rem;line-height:1.6;}
+.s27-po-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:start;}
+.s27-po-h{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:1.5px;color:var(--gold);margin-bottom:.7rem;}
+.s27-po-serie{background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:.55rem .7rem;margin-bottom:.7rem;}
+.s27-po-serie.has-idsc{border-color:rgba(245,166,35,.55);background:rgba(245,166,35,.05);}
+.s27-po-st{font-family:'DM Mono',monospace;font-size:.55rem;color:var(--muted);letter-spacing:1px;margin-bottom:.3rem;}
+.s27-po-team{display:grid;grid-template-columns:1.8rem 1fr auto;gap:.4rem;align-items:center;font-size:.78rem;padding:.2rem 0;}
+.s27-po-team .sd{font-family:'DM Mono',monospace;font-size:.66rem;color:var(--muted);}
+.s27-po-team .rc{font-family:'DM Mono',monospace;font-size:.64rem;color:var(--muted);}
+.s27-po-team.win .nm{font-weight:700;}
+.s27-po-team.lose{opacity:.55;}
+.s27-po-team.idsc .nm{color:var(--gold);}
+.s27-po-team.tbd{color:var(--muted);font-style:italic;}
+.s27-po-note{font-size:.62rem;color:var(--muted);margin-top:.2rem;}
+#s27-chat-box{min-height:260px;max-height:520px;overflow-y:auto;background:var(--navy2);border:1px solid rgba(245,166,35,.2);border-radius:14px;padding:1.2rem;margin-bottom:1rem;display:flex;flex-direction:column;gap:.85rem;}
+@media(max-width:1000px){.s27-hub5{grid-template-columns:repeat(2,1fr)}.s27-po-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.s27-hub5,.s27-po-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -584,6 +604,7 @@ body.season-2526 #archive-banner{display:block;}
     <button class="nav-link" onclick="showPage('eq2627')">Mi Equipo</button>
     <button class="nav-link" onclick="showPage('rival2627')">Próximo rival</button>
     <button class="nav-link" onclick="showPage('tabla2627')">Tabla</button>
+    <button class="nav-link" onclick="showPage('chat2627')" style="background:linear-gradient(135deg,rgba(91,155,240,.15),rgba(91,155,240,.05));border-color:rgba(91,155,240,.4);color:#5B9BF0;">🤖 Asistente IA</button>
     <button class="nav-link" onclick="showSeasonSelector()" style="border-color:rgba(52,152,219,.3);color:#5B9BF0;font-size:.68rem;">⟵ Temporadas</button>
   </div>
   <div class="nav-links" id="nav-2526">
@@ -1653,7 +1674,7 @@ body.season-2526 #archive-banner{display:block;}
         <div id="s27-results"></div>
       </div>
     </div>
-    <div class="s27-hub">
+    <div class="s27-hub s27-hub5">
       <div class="s27-hub-card" onclick="showPage('eq2627')">
         <div class="ic">🏀</div><div class="tt" style="color:var(--gold);">MI EQUIPO</div>
         <div class="ds">Plantel, IP10, análisis por cuartos, predicción y comparativo vs 25/26.</div>
@@ -1665,6 +1686,10 @@ body.season-2526 #archive-banner{display:block;}
       <div class="s27-hub-card" onclick="showPage('tabla2627')">
         <div class="ic">📊</div><div class="tt" style="color:#5B9BF0;">TABLA DE POSICIONES</div>
         <div class="ds">Ordenada como la LNB: por % de victorias.</div>
+      </div>
+      <div class="s27-hub-card" onclick="showPage('po2627')">
+        <div class="ic">🏆</div><div class="tt" style="color:var(--gold);">PLAYOFF PROYECTADO</div>
+        <div class="ds">El cuadro si la fase regular terminara hoy, y el camino de IDSC.</div>
       </div>
       <div class="s27-hub-card" onclick="showPage('scouting')">
         <div class="ic">🔍</div><div class="tt" style="color:#4AE382;">SCOUTING LNB</div>
@@ -1895,6 +1920,48 @@ body.season-2526 #archive-banner{display:block;}
     <div id="s27-l-top"></div>
     <div class="s27-tablewrap"><table class="s27-table" id="s27-l-table" style="min-width:680px;"></table></div>
     <div id="s27-l-timeline"></div>
+  </div>
+</div>
+<!-- 26/27 · PLAYOFF PROYECTADO -->
+<div class="page" id="page-po2627">
+  <div class="s27-back"><button onclick="s27Back('h2627')">← Inicio 26/27</button></div>
+  <div class="page-header">
+    <div class="eyebrow">Liga Nacional 2026/27 · Postemporada</div>
+    <h2>PLAYOFF <em style="color:var(--gold);font-style:normal;">PROYECTADO</em></h2>
+    <p>Cómo quedaría el cuadro si la fase regular terminara hoy, según la tabla. Se actualiza solo con cada fecha.</p>
+  </div>
+  <div class="s27-wrap">
+    <div id="s27-po-body"></div>
+    <div class="s27-note">Formato 26/27 según la web de la liga: los 4 primeros van directo a cuartos; del 5° al 12° juegan la reclasificación; todas las series al mejor de 5 y la final al mejor de 7; 17° vs 18° juegan el play-out y el perdedor desciende.
+      La liga no publica los cruces exactos: se usan los de 25/26 (5°–12°, 6°–11°, 7°–10°, 8°–9°; en cuartos el 1° enfrenta al peor clasificado que sobrevive). En cada serie avanza el mejor ubicado en la tabla.</div>
+  </div>
+</div>
+
+<!-- 26/27 · ASISTENTE IA -->
+<div class="page" id="page-chat2627">
+  <div class="s27-back"><button onclick="s27Back('h2627')">← Inicio 26/27</button></div>
+  <div class="page-header">
+    <div class="eyebrow">IDSC Oliva · Asistente IA 26/27</div>
+    <h2>ASISTENTE <em style="color:var(--gold);font-style:normal;">IA</em></h2>
+    <p>Preguntale sobre la temporada: plantel, IP10, quintetos, cuartos, el próximo rival o la proyección. Responde con los datos actuales del dashboard.</p>
+  </div>
+  <div class="s27-wrap">
+    <div class="s27-chips" style="margin-bottom:1rem;">
+      <button class="chat-sug" onclick="s27ChatSug(this)">Claves para el próximo partido</button>
+      <button class="chat-sug" onclick="s27ChatSug(this)">¿Cómo viene el IP10 del plantel? ¿Quién sube y quién baja?</button>
+      <button class="chat-sug" onclick="s27ChatSug(this)">¿Qué quinteto rinde mejor y cuál conviene cuidar?</button>
+      <button class="chat-sug" onclick="s27ChatSug(this)">¿En qué cuarto perdemos terreno?</button>
+      <button class="chat-sug" onclick="s27ChatSug(this)">Compará esta temporada con la pasada</button>
+    </div>
+    <div id="s27-chat-box"></div>
+    <div style="display:flex;gap:.6rem;align-items:flex-end;">
+      <textarea id="s27-chat-input" rows="2" placeholder="Ej: ¿Cómo le fue a IDSC de visitante y qué cambió?" style="flex:1;background:var(--navy2);border:1.5px solid rgba(245,166,35,.25);border-radius:10px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;padding:.75rem 1rem;resize:none;outline:none;line-height:1.5;" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();s27ChatSend();}"></textarea>
+      <div style="display:flex;flex-direction:column;gap:.4rem;">
+        <button id="s27-chat-btn" onclick="s27ChatSend()" style="background:linear-gradient(135deg,#D4891A,#F5A623);border:none;border-radius:10px;color:#0A1628;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.82rem;padding:.7rem 1.1rem;cursor:pointer;">Enviar ↑</button>
+        <button onclick="s27ChatClear()" style="background:transparent;border:1px solid var(--border2);border-radius:10px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.72rem;padding:.45rem .8rem;cursor:pointer;">Reiniciar</button>
+      </div>
+    </div>
+    <div class="s27-note" id="s27-chat-ctx"></div>
   </div>
 </div>
 <!-- ══════════════ FIN TEMPORADA 2026/27 ══════════════ -->
@@ -2313,7 +2380,7 @@ function sctSwitchTab(tab) {
 <!-- ══════════════ CHAT SCOUTING — GROQ JS ══════════════ -->
 <script>
 (function(){
-  var GROQ_KEY = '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';
+  var GROQ_KEY = window.IDSC_GROQ_KEY = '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';
   var scoutHistory = [];
 
   // ── CONTEXT: build compact player table from LNB_PLAYERS ──────────────
@@ -9144,7 +9211,7 @@ function s27OnShow(id) {
   });
   try {
     var R = { h2627: s27RenderHome, fix2627: s27RenderFixture, eq2627: s27RenderHub, plantel2627: s27RenderPlantel,
-              ip2627: s27RenderIP, cuartos2627: s27RenderCuartos, pred2627: s27RenderPred, comp2627: s27RenderComp, tabla2627: s27RenderTabla, rival2627: s27RenderRival, lineups2627: s27RenderLineups };
+              ip2627: s27RenderIP, cuartos2627: s27RenderCuartos, pred2627: s27RenderPred, comp2627: s27RenderComp, tabla2627: s27RenderTabla, rival2627: s27RenderRival, lineups2627: s27RenderLineups, po2627: s27RenderPlayoff, chat2627: s27RenderChat };
     if (R[id]) R[id]();
   } catch (e) { console.error('[S27] error al renderizar ' + id, e); }
 }
@@ -9417,6 +9484,164 @@ function s27RenderLineups() {
       return '<tr><td>' + (s.q <= 4 ? s.q + '°' : 'OT' + (s.q - 4)) + '</td><td>' + s27FmtClock(s.desde) + '</td><td>' + s27FmtClock(s.hasta) + '</td><td>' + s27FmtClock(s.seg) + '</td>' +
         '<td>' + s27Esc(s27LName(s.jugadores)) + '</td><td class="' + (d > 0 ? 's27-up' : (d < 0 ? 's27-down' : '')) + '">' + s.pf + '–' + s.pc + '</td></tr>';
     }).join('') + '</tbody></table></div>';
+}
+</script>
+
+<script>
+// ── 26/27 · CUADRO DE PLAYOFF PROYECTADO + ASISTENTE IA 26/27 ──
+S27_PAGES.push('po2627', 'chat2627');
+
+// ── Playoff proyectado (si la fase regular terminara hoy) ──
+function s27PoTeam(s, cls) {
+  if (!s) return '<div class="s27-po-team tbd">Por definir</div>';
+  var idsc = s.key === 'independiente';
+  return '<div class="s27-po-team ' + (idsc ? 'idsc ' : '') + (cls || '') + '"><span class="sd">' + s.rank + '°</span><span class="nm">' + (idsc ? '⭐ ' : '') +
+    s27Esc(s27Name(s.team)) + '</span><span class="rc">' + s.pg + '–' + s.pp + '</span></div>';
+}
+function s27PoSerie(title, a, b, note) { // a = mejor sembrado (localía), b = rival; gana a por tabla
+  return '<div class="s27-po-serie' + ((a && a.key === 'independiente') || (b && b.key === 'independiente') ? ' has-idsc' : '') + '">' +
+    '<div class="s27-po-st">' + title + '</div>' + s27PoTeam(a, 'win') + s27PoTeam(b, 'lose') +
+    (note ? '<div class="s27-po-note">' + note + '</div>' : '') + '</div>';
+}
+function s27RenderPlayoff() {
+  var st = s27Standings(), el = document.getElementById('s27-po-body');
+  if (!el) return;
+  if (st.length < 12) { el.innerHTML = '<div class="s27-warn">Sin tabla suficiente para proyectar el cuadro.</div>'; return; }
+  var S = function(r){ return st[r - 1]; };
+  // Reclasificación (al mejor de 5): 5–12, 6–11, 7–10, 8–9 → pasa el mejor ubicado
+  var rec = [[5, 12], [6, 11], [7, 10], [8, 9]];
+  var surv = rec.map(function(p){ return S(p[0]); }).sort(function(a, b){ return a.rank - b.rank; });
+  // Cuartos: 1° vs el peor sobreviviente, 2° vs el siguiente, etc.
+  var qf = [[S(1), surv[3]], [S(4), surv[0]], [S(2), surv[2]], [S(3), surv[1]]];
+  var sf = [[qf[0][0], qf[1][0]], [qf[2][0], qf[3][0]]];
+  var fin = [sf[0][0], sf[1][0]];
+  var me = s27Team(st, 'independiente');
+  // Camino de IDSC
+  var path = '';
+  if (me) {
+    var r = me.rank;
+    if (r <= 4) {
+      var q = qf.filter(function(p){ return p[0].key === 'independiente'; })[0];
+      path = 'Hoy IDSC es <b>' + r + '°</b>: iría <b>directo a cuartos</b> con localía, contra <b>' + s27Esc(s27Name(q[1].team)) + '</b> (' + q[1].rank + '°).';
+    } else if (r <= 12) {
+      var pr = rec.filter(function(p){ return p[0] === r || p[1] === r; })[0], opp = S(pr[0] === r ? pr[1] : pr[0]);
+      var local = pr[0] === r;
+      var q2 = qf.filter(function(p){ return p[1] && p[1].rank === pr[0]; })[0];
+      path = 'Hoy IDSC es <b>' + r + '°</b>: jugaría la <b>reclasificación</b> ' + (local ? 'con localía' : 'sin localía') + ' contra <b>' + s27Esc(s27Name(opp.team)) + '</b> (' + opp.rank + '°)' +
+        (q2 ? '. Si pasa, en cuartos enfrentaría a <b>' + s27Esc(s27Name(q2[0].team)) + '</b> (' + q2[0].rank + '°)' + (local ? '' : ' o al rival que le toque por reacomodamiento') + '.' : '.');
+      var gap4 = S(4);
+      path += ' Para entrar directo a cuartos hoy le faltan <b>' + s27Fmt((gap4.pct - me.pct) * 100, 1) + ' pp</b> de % de victorias (4° ' + s27Esc(s27Name(gap4.team)) + ', ' + s27Fmt(gap4.pct * 100, 1) + '%).';
+    } else if (r <= 16) path = 'Hoy IDSC es <b>' + r + '°</b>: quedaría <b>fuera de la postemporada</b>.';
+    else path = 'Hoy IDSC es <b>' + r + '°</b>: jugaría el <b>play-out</b> por la permanencia.';
+  }
+  el.innerHTML =
+    (path ? '<div class="s27-panel s27-po-path">🏀 ' + path + '</div>' : '') +
+    '<div class="s27-po-grid">' +
+      '<div class="s27-po-col"><div class="s27-po-h">RECLASIFICACIÓN · al mejor de 5</div>' +
+        rec.map(function(p){ return s27PoSerie(p[0] + '° vs ' + p[1] + '°', S(p[0]), S(p[1])); }).join('') + '</div>' +
+      '<div class="s27-po-col"><div class="s27-po-h">CUARTOS DE FINAL · al mejor de 5</div>' +
+        qf.map(function(p){ return s27PoSerie('', p[0], p[1]); }).join('') + '</div>' +
+      '<div class="s27-po-col"><div class="s27-po-h">SEMIFINALES · al mejor de 5</div>' +
+        sf.map(function(p){ return s27PoSerie('', p[0], p[1]); }).join('') + '</div>' +
+      '<div class="s27-po-col"><div class="s27-po-h">FINAL · al mejor de 7</div>' + s27PoSerie('', fin[0], fin[1]) +
+        '<div class="s27-po-h" style="margin-top:1.4rem;">PLAY-OUT · permanencia</div>' + s27PoSerie('17° vs 18° · pierde y desciende', S(17), S(18)) + '</div>' +
+    '</div>';
+}
+
+// ── Asistente IA 26/27 (Groq, misma clave que el asistente de scouting) ──
+var S27C = { history: [] };
+function s27ChatContext() {
+  var st = s27Standings(), fx = s27Fixture(), pl = s27Played(fx), P = s27Plantel(), auto = s27Auto();
+  var me = s27Team(st, 'independiente'), L = [];
+  var f1 = function(v){ return v == null || isNaN(v) ? '-' : (Math.round(v * 10) / 10).toString(); };
+  if (me) L.push('IDSC 26/27: ' + me.rank + '° de 18, ' + me.pg + '-' + me.pp + ' (' + f1(me.pct * 100) + '%), PF/PJ ' + f1(me.pf / me.pj) + ', PC/PJ ' + f1(me.pc / me.pj) + '.');
+  var loc = pl.filter(function(g){ return g.local; }), vis = pl.filter(function(g){ return !g.local; });
+  var rec = function(a){ var w = a.filter(function(g){ return g.win; }).length; return w + '-' + (a.length - w); };
+  L.push('Local ' + rec(loc) + ', visitante ' + rec(vis) + '.');
+  L.push('\nTABLA (pos equipo PG-PP PF PC): ' + st.map(function(s){ return s.rank + ' ' + s27Name(s.team) + ' ' + s.pg + '-' + s.pp + ' ' + s.pf + ' ' + s.pc; }).join(' | '));
+  L.push('\nRESULTADOS IDSC (fecha cond rival resultado [cuartos]):');
+  pl.forEach(function(g){ L.push('F' + g.n + ' ' + g.fecha + ' ' + (g.local ? 'L' : 'V') + ' ' + g.rival + ' ' + g.idsc + '-' + g.rival_pts + (g.cuartos ? ' [' + g.cuartos.map(function(q){ return q[0] + '-' + q[1]; }).join(', ') + ']' : '')); });
+  var nx = fx.filter(function(g){ return g.isNext; })[0];
+  if (nx) {
+    var pr = s27Predict(nx, st, fx), rv = s27Team(st, nx.key);
+    L.push('\nPRÓXIMO: ' + nx.fecha + ' ' + (nx.hora || '') + ' ' + (nx.local ? 'local' : 'visitante') + ' vs ' + nx.rival + (rv ? ' (' + rv.rank + '°, ' + rv.pg + '-' + rv.pp + ', PF/PJ ' + f1(rv.pf / rv.pj) + ', PC/PJ ' + f1(rv.pc / rv.pj) + ')' : '') +
+      (pr ? '. Proyección modelo: IDSC ' + Math.round(pr.eI) + '-' + Math.round(pr.eR) + ', ' + Math.round(pr.p * 100) + '% victoria.' : ''));
+    var R = auto.rival && s27Key(auto.rival.name) === nx.key ? auto.rival : null;
+    if (R && R.games.length) {
+      L.push('Rival, sus partidos 26/27 (cond rival resultado [cuartos]): ' + R.games.map(function(g){ return (g.local ? 'L ' : 'V ') + s27Name(g.rival) + ' ' + g.pts + '-' + g.opp + (g.cuartos ? ' [' + g.cuartos.map(function(q){ return q[0] + '-' + q[1]; }).join(',') + ']' : ''); }).join(' | '));
+      if (R.h2h && R.h2h.length) L.push('Historial vs IDSC (rival-IDSC): ' + R.h2h.map(function(g){ return g.temporada + ' ' + g.pts + '-' + g.opp; }).join(', '));
+    }
+    var up = fx.filter(function(g){ return !g.played && g.fecha >= s27Today(); }).slice(1, 5);
+    if (up.length) L.push('Siguientes: ' + up.map(function(g){ var p = s27Predict(g, st, fx); return g.fecha + ' ' + (g.local ? 'L' : 'V') + ' ' + g.rival + (p ? ' ' + Math.round(p.p * 100) + '%' : ''); }).join(' | '));
+  }
+  var rows = (P.jugadores || []).filter(function(p){ return p.pj > 0; });
+  L.push('\nPLANTEL 26/27 por partido (jugador PJ MIN PTS RT AST REC PERD TS% IP10-temporada):');
+  rows.forEach(function(p){
+    var fga = p.t2[1] + p.t3[1] + 0.44 * p.tl[1], ts = fga ? p.pts / (2 * fga) * 100 : null, ip = s27IP10(p);
+    L.push(p.n + ' ' + p.pj + ' ' + f1(p.min / p.pj) + ' ' + f1(p.pts / p.pj) + ' ' + f1((p.ro + p.rd) / p.pj) + ' ' + f1(p.ast / p.pj) + ' ' + f1(p.rec / p.pj) + ' ' +
+      (p.perd != null ? f1(p.perd / p.pj) : '-') + ' ' + f1(ts) + ' ' + (ip != null ? f1(ip) : '-') + (p.min < 50 ? ' (muestra chica)' : ''));
+  });
+  var d = s27IPSeries(fx);
+  if (d.games.length) {
+    L.push('\nIP10 POR PARTIDO (' + d.games.map(function(g){ return 'F' + g.n; }).join(',') + '):');
+    d.series.filter(function(s){ return s.ok; }).forEach(function(s){ L.push(s.n + ': ' + s.vals.map(function(v){ return v == null ? '-' : f1(v); }).join(' ')); });
+  }
+  var agg = {};
+  pl.forEach(function(g){ (g.lineups || []).forEach(function(s){ var k = s.jugadores.slice().sort().join('|'), a = agg[k] || (agg[k] = { js: s.jugadores, seg: 0, pf: 0, pc: 0 }); a.seg += s.seg; a.pf += s.pf; a.pc += s.pc; }); });
+  var top = Object.keys(agg).map(function(k){ return agg[k]; }).sort(function(a, b){ return b.seg - a.seg; }).slice(0, 8);
+  if (top.length) {
+    L.push('\nQUINTETOS MÁS USADOS (min PF-PC +/-):');
+    top.forEach(function(a){ L.push(a.js.map(function(n){ return n.split(',')[0]; }).join('-') + ': ' + f1(a.seg / 60) + ' min ' + a.pf + '-' + a.pc + ' (' + (a.pf - a.pc >= 0 ? '+' : '') + (a.pf - a.pc) + ')'); });
+  }
+  var prev = s27Read('s27-prev');
+  if (prev) L.push('\n25/26 (fase regular): ' + prev.pg + '-' + prev.pp + ', ' + prev.pos + '°, PF/PJ ' + f1(prev.pf / prev.pj) + ', PC/PJ ' + f1(prev.pc / prev.pj) +
+    '. IP10 25/26 (muestra): ' + Object.keys(prev.ip10_muestra || {}).map(function(k){ return k + ' ' + prev.ip10_muestra[k]; }).join(', '));
+  return L.join('\n');
+}
+function s27ChatSystem() {
+  return 'Sos el asistente de análisis de IDSC Oliva (Liga Nacional de Básquetbol, Argentina) para la temporada 2026/27. El usuario es el cuerpo técnico (Tincho).\n' +
+    'Reglas: respondé en español rioplatense, directo y con terminología de básquet. Usá SOLO los datos de abajo y citá números exactos; si un dato no está, decilo y no lo inventes. ' +
+    'Advertí cuando la muestra sea chica. Respuestas cortas para preguntas simples; análisis más largos solo si te los piden. ' +
+    'Si te piden una alerta de cancha, usá formato breve con emojis (📊🔴🟡🟢🔵⚡) y acciones concretas.\n' +
+    'IP10 = (PTS + AST×1,3 + RO×1,3 + RD×1,1 + REC×1,4 + TAP×1,3 − PERD×1,3 + FREC×0,7 − FCOM×0,6) cada 10 minutos.\n' +
+    'Hoy es ' + s27Today() + '.\n\nDATOS 26/27:\n' + s27ChatContext();
+}
+function s27ChatAppend(role, text, id) {
+  var box = document.getElementById('s27-chat-box'); if (!box) return;
+  var w = document.createElement('div'); w.className = 'chat-msg chat-msg-' + (role === 'user' ? 'user' : 'assistant'); if (id) w.id = id;
+  var av = document.createElement('div'); av.className = 'chat-avatar ' + (role === 'user' ? 'chat-avatar-user' : 'chat-avatar-scout'); av.textContent = role === 'user' ? 'T' : '🏀';
+  var b = document.createElement('div'); b.className = 'chat-bubble';
+  b.innerHTML = String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  w.appendChild(av); w.appendChild(b); box.appendChild(w); box.scrollTop = box.scrollHeight;
+}
+function s27ChatSug(btn) { var i = document.getElementById('s27-chat-input'); i.value = btn.textContent.trim(); i.focus(); }
+function s27ChatClear() { S27C.history = []; var b = document.getElementById('s27-chat-box'); if (b) b.innerHTML = ''; s27ChatAppend('assistant', 'Chat reiniciado. ¿Qué analizamos?'); }
+async function s27ChatSend() {
+  var input = document.getElementById('s27-chat-input'), btn = document.getElementById('s27-chat-btn');
+  var text = (input.value || '').trim(); if (!text) return;
+  input.value = ''; btn.disabled = true; btn.textContent = '...';
+  s27ChatAppend('user', text); S27C.history.push({ role: 'user', content: text });
+  var tid = 's27t' + Date.now(); s27ChatAppend('assistant', '⠋ Analizando la temporada...', tid);
+  try {
+    if (!window.IDSC_GROQ_KEY) throw new Error('No encontré la clave de Groq en el dashboard.');
+    var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + window.IDSC_GROQ_KEY },
+      body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'system', content: s27ChatSystem() }].concat(S27C.history.slice(-8)), max_tokens: 900, temperature: 0.3 })
+    });
+    var data = await res.json(); var t = document.getElementById(tid); if (t) t.remove();
+    if (!res.ok || data.error) { s27ChatAppend('assistant', '⚠️ Error de Groq: ' + ((data.error && data.error.message) || ('HTTP ' + res.status))); }
+    else {
+      var reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || 'Sin respuesta.';
+      S27C.history.push({ role: 'assistant', content: reply }); s27ChatAppend('assistant', reply);
+    }
+  } catch (e) { var t2 = document.getElementById(tid); if (t2) t2.remove(); s27ChatAppend('assistant', '⚠️ ' + e.message); }
+  btn.disabled = false; btn.textContent = 'Enviar ↑';
+}
+function s27RenderChat() {
+  var b = document.getElementById('s27-chat-box');
+  if (b && !b.children.length) s27ChatAppend('assistant', '👋 Tengo cargada la temporada 26/27 completa: tabla, resultados y cuartos, plantel, IP10 por partido, quintetos, próximo rival y proyecciones. ¿Qué querés analizar?');
+  var c = document.getElementById('s27-chat-ctx');
+  if (c) { var n = s27ChatSystem().length; c.textContent = 'Contexto: ~' + Math.round(n / 3.6) + ' tokens · se arma en el momento con los datos actuales del dashboard'; }
 }
 </script>
 

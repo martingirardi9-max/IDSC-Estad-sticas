@@ -1,5 +1,5 @@
 """
-IDSC Oliva - LNB Scraper v13
+IDSC Oliva - LNB Scraper v14
 365scores API — Fase regular Liga Nacional 2026/27
 
 Qué hace (dos veces por día, desde GitHub Actions):
@@ -9,8 +9,9 @@ Qué hace (dos veces por día, desde GitHub Actions):
   - PROYECCIONES: guarda la proyección de cada partido ANTES de jugarse, para que
     después el dashboard muestre si el modelo acertó.
   - PARTIDOS DE LA LIGA (laliganacional.com.ar): planilla, play-by-play, cuartos y quintetos
-    de IDSC. Se cargan pegando el link en "Run workflow", agregándolo a partidos.txt o
-    subiendo la página guardada (.html) al repo. Ver lnb_partido.py.
+    de IDSC. El robot encuentra SOLO los links en el fixture de la liga y carga cada partido
+    terminado. Respaldo manual: pegar el link en "Run workflow", agregarlo a partidos.txt o
+    subir la página guardada (.html) al repo. Ver lnb_partido.py.
   Lo de 365scores se escribe en este bloque JSON del index.html:
         <!-- S27-AUTO-START --> <script id="s27-auto" ...>{...}</script> <!-- S27-AUTO-END -->
   No toca ninguna otra parte del HTML: la temporada 2025/26 queda congelada.
@@ -370,6 +371,30 @@ def write_block(content, data):
 
 # ── Partidos de la web de la liga ─────────────────────────────────────────────
 
+LNB_BASE = 'https://www.laliganacional.com.ar'
+
+
+def lnb_discover(LNB):
+    """Links de los partidos YA JUGADOS de IDSC, desde el fixture de la liga (no hace falta pegarlos)."""
+    hoy = datetime.now(AR_TZ).strftime('%Y-%m-%d')
+    url = f'{LNB_BASE}/laliga/fixture?handler=ProximosPartidos&fechaInicio={SEASON_START}&fechaFin={hoy}'
+    try:
+        page = LNB.descargar(url)
+    except Exception as e:
+        print(f'  ⚠️  No pude leer el fixture de la liga ({e}); se usan solo los links cargados a mano')
+        return []
+    out = []
+    for row in re.findall(r'<tr class="fila-tabla-calendarios.*?</tr>', page, re.S):
+        m = re.search(r'href="(/laliga/partido/[^"]+)"', row)
+        if not m or 'independiente-o' not in m.group(1):
+            continue
+        sc = [int(x) for x in re.findall(r'<td class="resultados">\s*<strong>\s*(\d+)\s*</strong>', row)]
+        if len(sc) == 2 and sum(sc) > 0:          # 0-0 = todavía no se jugó
+            out.append(LNB_BASE + m.group(1))
+    print(f'  Fixture de la liga: {len(out)} partidos de IDSC jugados')
+    return out
+
+
 def lnb_sources():
     """Links (input del workflow + partidos.txt) y páginas guardadas (.html en la raíz del repo)."""
     urls = re.split(r'[\s,]+', os.environ.get('LNB_URLS', '') or '')
@@ -402,7 +427,10 @@ def process_lnb(content):
         print('  ⚠️  Falta lnb_partido.py en el repo')
         return content
     hubo = False
-    for kind, src in lnb_sources():
+    fuentes = lnb_sources()
+    ya = {src for kind, src in fuentes}
+    fuentes += [('url', u) for u in lnb_discover(LNB) if u not in ya]
+    for kind, src in fuentes:
         origen = src if kind == 'url' else 'archivo'
         if kind == 'url' and src in cargados:
             continue

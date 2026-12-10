@@ -237,6 +237,8 @@ def analizar(page):
 
     # ── validaciones ──
     errores = []
+    if not any(a['tipo'] == 'FINAL-PARTIDO' for a in acts):
+        errores.append('El partido todavía no terminó (no hay FINAL-PARTIDO en el play-by-play)')
     if sum(p['pts'] for p in idsc['jugadores']) != pts_idsc:
         errores.append(f'Planilla IDSC suma {sum(p["pts"] for p in idsc["jugadores"])} y el final es {pts_idsc}')
     if sum(p['pts'] for p in rival['jugadores']) != pts_rival:
