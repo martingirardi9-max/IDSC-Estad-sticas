@@ -1718,6 +1718,11 @@ body.season-2526 #archive-banner{display:block;}
         <div class="ds">Proyección de marcador y probabilidad, y los próximos 5 partidos.</div>
         <div class="s27-status" id="s27-st-pred"></div>
       </div>
+      <div class="s27-hub-card" onclick="showPage('lineups2627')">
+        <div class="ic">🔢</div><div class="tt" style="color:#1ABC9C;">QUINTETOS</div>
+        <div class="ds">Qué quintetos usa IDSC, cuántos minutos y con qué diferencia. Secuencia completa por partido.</div>
+        <div class="s27-status" id="s27-st-lineups"></div>
+      </div>
       <div class="s27-hub-card" onclick="showPage('comp2627')">
         <div class="ic">🔁</div><div class="tt" style="color:#C39BD3;">26/27 vs 25/26</div>
         <div class="ds">Indicadores del equipo y de cada jugador comparados con la temporada pasada.</div>
@@ -1875,6 +1880,20 @@ body.season-2526 #archive-banner{display:block;}
   <div class="s27-wrap">
     <div id="s27-rv-head"></div>
     <div id="s27-rv-body"></div>
+  </div>
+</div>
+<!-- 26/27 · QUINTETOS -->
+<div class="page" id="page-lineups2627">
+  <div class="s27-back"><button onclick="s27Back('eq2627')">← Mi Equipo</button></div>
+  <div class="page-header">
+    <div class="eyebrow">IDSC Oliva · Análisis de lineups 26/27</div>
+    <h2>QUINTETOS <em style="color:var(--gold);font-style:normal;">EN CANCHA</em></h2>
+    <p>Reconstruidos del play-by-play oficial de la liga: minutos y puntos a favor y en contra de cada quinteto. Validados contra el resultado y el +/- oficial.</p>
+  </div>
+  <div class="s27-wrap">
+    <div id="s27-l-top"></div>
+    <div class="s27-tablewrap"><table class="s27-table" id="s27-l-table" style="min-width:680px;"></table></div>
+    <div id="s27-l-timeline"></div>
   </div>
 </div>
 <!-- ══════════════ FIN TEMPORADA 2026/27 ══════════════ -->
@@ -8529,6 +8548,8 @@ window.addEventListener('DOMContentLoaded', function() {
 
 <!-- ── TEMPORADA 26/27 · DATOS AUTOMÁTICOS (los escribe scraper_lnb.py, no editar a mano) ── -->
 <!-- S27-AUTO-START --><script id="s27-auto" type="application/json">{"updated": "10/12/2026 12:51", "standings": [{"pos": 1, "team": "Quimsa", "id": 6979, "pj": 12, "pg": 10, "pp": 2, "pf": 1017, "pc": 910}, {"pos": 2, "team": "Independiente De Oliva", "id": 72002, "pj": 7, "pg": 4, "pp": 3, "pf": 677, "pc": 613}, {"pos": 3, "team": "Penarol", "id": 6984, "pj": 8, "pg": 7, "pp": 1, "pf": 657, "pc": 598}, {"pos": 4, "team": "Gimnasia y Esgrima (CR)", "id": 6971, "pj": 13, "pg": 10, "pp": 3, "pf": 1009, "pc": 954}, {"pos": 5, "team": "Atenas", "id": 6968, "pj": 12, "pg": 7, "pp": 5, "pf": 985, "pc": 931}, {"pos": 6, "team": "Boca Juniors", "id": 6977, "pj": 9, "pg": 5, "pp": 4, "pf": 782, "pc": 749}, {"pos": 7, "team": "Instituto", "id": 27334, "pj": 10, "pg": 8, "pp": 2, "pf": 793, "pc": 762}, {"pos": 8, "team": "Ciclista Olímpico", "id": 6974, "pj": 10, "pg": 5, "pp": 5, "pf": 862, "pc": 835}, {"pos": 9, "team": "Obera TC", "id": 67464, "pj": 9, "pg": 5, "pp": 4, "pf": 735, "pc": 743}, {"pos": 10, "team": "Platense", "id": 54922, "pj": 9, "pg": 4, "pp": 5, "pf": 690, "pc": 701}, {"pos": 11, "team": "Racing Club Chivilcoy", "id": 78611, "pj": 12, "pg": 5, "pp": 7, "pf": 964, "pc": 979}, {"pos": 12, "team": "Argentino Junín", "id": 10687, "pj": 10, "pg": 5, "pp": 5, "pf": 788, "pc": 806}, {"pos": 13, "team": "Regatas", "id": 6972, "pj": 9, "pg": 2, "pp": 7, "pf": 661, "pc": 688}, {"pos": 14, "team": "Lanus", "id": 6967, "pj": 13, "pg": 4, "pp": 9, "pf": 999, "pc": 1027}, {"pos": 15, "team": "La Unión de Formosa", "id": 8795, "pj": 8, "pg": 3, "pp": 5, "pf": 627, "pc": 657}, {"pos": 16, "team": "Ferro Carril Oeste", "id": 27581, "pj": 11, "pg": 3, "pp": 8, "pf": 903, "pc": 960}, {"pos": 17, "team": "San Martin de Corientes", "id": 8796, "pj": 11, "pg": 3, "pp": 8, "pf": 886, "pc": 966}, {"pos": 18, "team": "San Lorenzo", "id": 27332, "pj": 11, "pg": 2, "pp": 9, "pf": 764, "pc": 920}], "results": [{"id": 4853612, "date": "2026-10-08T21:30:00-03:00", "fecha": "Jue 08/10", "rival": "Ferro Carril Oeste", "rival_id": 27581, "local": true, "idsc": 92, "rival_pts": 97, "cuartos": [[28, 33], [23, 14], [23, 27], [18, 23]]}, {"id": 4860715, "date": "2026-10-19T21:00:00-03:00", "fecha": "Lun 19/10", "rival": "Lanus", "rival_id": 6967, "local": true, "idsc": 108, "rival_pts": 93, "cuartos": [[26, 18], [34, 22], [25, 25], [23, 28]]}, {"id": 4869311, "date": "2026-11-05T21:30:00-03:00", "fecha": "Jue 05/11", "rival": "Gimnasia y Esgrima (CR)", "rival_id": 6971, "local": true, "idsc": 76, "rival_pts": 77, "cuartos": [[21, 19], [22, 15], [6, 14], [13, 14], [14, 15]]}, {"id": 4869329, "date": "2026-11-14T21:30:00-03:00", "fecha": "Sáb 14/11", "rival": "San Lorenzo", "rival_id": 27332, "local": true, "idsc": 122, "rival_pts": 89, "cuartos": [[21, 27], [32, 11], [30, 24], [39, 27]]}, {"id": 4860738, "date": "2026-11-19T21:30:00-03:00", "fecha": "Jue 19/11", "rival": "Obera TC", "rival_id": 67464, "local": false, "idsc": 89, "rival_pts": 96, "cuartos": [[11, 28], [22, 21], [25, 22], [31, 25]]}, {"id": 4860732, "date": "2026-11-21T21:30:00-03:00", "fecha": "Sáb 21/11", "rival": "La Unión de Formosa", "rival_id": 8795, "local": false, "idsc": 89, "rival_pts": 82, "cuartos": [[25, 20], [19, 23], [12, 14], [33, 25]]}, {"id": 4882638, "date": "2026-12-09T21:00:00-03:00", "fecha": "Mié 09/12", "rival": "Argentino Junín", "rival_id": 10687, "local": true, "idsc": 101, "rival_pts": 79, "cuartos": [[29, 20], [22, 23], [18, 16], [32, 20]]}], "next": {"id": 4869301, "date": "2026-12-12T21:00:00-03:00", "rival": "Racing Club Chivilcoy", "rival_id": 78611, "local": true, "fecha": "Sáb 12/12 · 21:00 hs"}, "season": "2026/27", "rival": {"id": 78611, "name": "Racing Club Chivilcoy", "games": [{"id": 4853611, "date": "2026-10-08T21:00:00-03:00", "fecha": "Jue 08/10", "rival": "San Martin de Corientes", "local": true, "pts": 126, "opp": 123, "cuartos": [[30, 18], [16, 23], [19, 23], [25, 26], [36, 33]]}, {"id": 4853617, "date": "2026-10-10T21:30:00-03:00", "fecha": "Sáb 10/10", "rival": "Gimnasia y Esgrima (CR)", "local": true, "pts": 72, "opp": 78, "cuartos": [[18, 20], [19, 17], [16, 16], [19, 25]]}, {"id": 4860707, "date": "2026-10-13T21:00:00-03:00", "fecha": "Mar 13/10", "rival": "Obera TC", "local": false, "pts": 84, "opp": 78, "cuartos": [[17, 23], [27, 22], [19, 18], [21, 15]]}, {"id": 4860710, "date": "2026-10-15T21:00:00-03:00", "fecha": "Jue 15/10", "rival": "La Unión de Formosa", "local": false, "pts": 74, "opp": 68, "cuartos": [[9, 19], [18, 19], [21, 12], [17, 15], [9, 3]]}, {"id": 4860727, "date": "2026-10-23T22:05:00-03:00", "fecha": "Vie 23/10", "rival": "Boca Juniors", "local": true, "pts": 72, "opp": 80, "cuartos": [[15, 21], [28, 23], [12, 21], [17, 15]]}, {"id": 4860730, "date": "2026-10-25T20:30:00-03:00", "fecha": "Dom 25/10", "rival": "Quimsa", "local": true, "pts": 54, "opp": 68, "cuartos": [[16, 17], [8, 19], [16, 14], [14, 18]]}, {"id": 4869298, "date": "2026-11-01T21:00:00-03:00", "fecha": "Dom 01/11", "rival": "Atenas", "local": false, "pts": 94, "opp": 95, "cuartos": [[22, 22], [25, 20], [14, 21], [27, 25], [6, 7]]}, {"id": 4869312, "date": "2026-11-03T21:00:00-03:00", "fecha": "Mar 03/11", "rival": "Instituto", "local": false, "pts": 71, "opp": 75, "cuartos": [[32, 12], [15, 25], [14, 27], [10, 11]]}, {"id": 4869319, "date": "2026-11-08T21:00:00-03:00", "fecha": "Dom 08/11", "rival": "Regatas", "local": true, "pts": 68, "opp": 80}, {"id": 4883168, "date": "2026-11-17T20:30:00-03:00", "fecha": "Mar 17/11", "rival": "Lanus", "local": true, "pts": 69, "opp": 66, "cuartos": [[21, 13], [15, 26], [18, 9], [15, 18]]}, {"id": 4882613, "date": "2026-12-03T22:05:00-03:00", "fecha": "Jue 03/12", "rival": "Ferro Carril Oeste", "local": false, "pts": 108, "opp": 93, "cuartos": [[28, 29], [25, 14], [27, 20], [28, 30]]}, {"id": 4882622, "date": "2026-12-05T20:05:00-03:00", "fecha": "Sáb 05/12", "rival": "Platense", "local": false, "pts": 72, "opp": 75, "cuartos": [[16, 19], [14, 17], [20, 25], [22, 14]]}], "h2h": [{"id": 4606680, "date": "2025-12-17T21:30:00-03:00", "fecha": "Mié 17/12", "rival": "Independiente De Oliva", "local": false, "pts": 86, "opp": 88, "temporada": "2025/26"}, {"id": 4618317, "date": "2026-03-06T21:00:00-03:00", "fecha": "Vie 06/03", "rival": "Independiente De Oliva", "local": true, "pts": 89, "opp": 84, "temporada": "2025/26"}], "updated": "10/12/2026 12:52"}, "proyecciones": {"4869301": {"pts_idsc": 90.7, "pts_rival": 81.8, "p": 0.782, "date": "2026-12-12T21:00:00-03:00", "rival": "Racing Club Chivilcoy", "local": true, "calculada": "10/12/2026 12:52"}}}</script><!-- S27-AUTO-END -->
+<!-- ── TEMPORADA 26/27 · PARTIDOS DE LA LIGA (los escribe scraper_lnb.py + lnb_partido.py, no editar a mano) ── -->
+<!-- S27-LNB-START --><script id="s27-lnb" type="application/json">{"partidos": {"2026-12-09|ARGENTINO (J)|L": {"fecha": "2026-12-09", "local": true, "rival": "ARGENTINO (J)", "idsc": 101, "rival_pts": 79, "cuartos": [[29, 20], [22, 23], [18, 16], [32, 20]], "box": {"CAFFARO, A.": {"n": "CAFFARO, A.", "completo": "CAFFARO, AGUSTIN", "dorsal": "1", "titular": false, "min": 17.28, "pts": 3, "t2": [0, 2], "t3": [0, 0], "tl": [3, 4], "ro": 2, "rd": 3, "ast": 1, "rec": 0, "perd": 0, "tap": 0, "tapr": 0, "fcom": 4, "frec": 4, "val": 6, "mm": 0}, "GUERRERO, J.": {"n": "GUERRERO, J.", "completo": "GUERRERO MARGARIT, JUAN MARTIN", "dorsal": "4", "titular": true, "min": 17.82, "pts": 8, "t2": [0, 3], "t3": [2, 3], "tl": [2, 3], "ro": 1, "rd": 5, "ast": 4, "rec": 1, "perd": 1, "tap": 0, "tapr": 0, "fcom": 0, "frec": 2, "val": 15, "mm": 9}, "MARCUCCI, N.": {"n": "MARCUCCI, N.", "completo": "MARCUCCI, NICOLAS JAVIER", "dorsal": "6", "titular": true, "min": 28.5, "pts": 14, "t2": [4, 6], "t3": [1, 5], "tl": [3, 4], "ro": 1, "rd": 2, "ast": 1, "rec": 1, "perd": 1, "tap": 0, "tapr": 1, "fcom": 3, "frec": 3, "val": 10, "mm": 15}, "BARRIONUEVO, F.": {"n": "BARRIONUEVO, F.", "completo": "BARRIONUEVO, FELIPE", "dorsal": "7", "titular": false, "min": 17.63, "pts": 4, "t2": [2, 3], "t3": [0, 3], "tl": [0, 0], "ro": 0, "rd": 3, "ast": 3, "rec": 2, "perd": 3, "tap": 0, "tapr": 0, "fcom": 3, "frec": 1, "val": 3, "mm": 5}, "TABAREZ, P.": {"n": "TABAREZ, P.", "completo": "TABAREZ, PATRICIO CARLOS", "dorsal": "8", "titular": true, "min": 17.67, "pts": 7, "t2": [3, 3], "t3": [0, 2], "tl": [1, 2], "ro": 1, "rd": 2, "ast": 1, "rec": 0, "perd": 1, "tap": 0, "tapr": 0, "fcom": 4, "frec": 3, "val": 6, "mm": 11}, "ROLFI, F.": {"n": "ROLFI, F.", "completo": "ROLFI, FORTUNATO JOSE ", "dorsal": "9", "titular": false, "min": 14.58, "pts": 11, "t2": [1, 3], "t3": [3, 3], "tl": [0, 0], "ro": 0, "rd": 0, "ast": 3, "rec": 0, "perd": 1, "tap": 0, "tapr": 0, "fcom": 4, "frec": 0, "val": 7, "mm": 11}, "PAUTASSO, A.": {"n": "PAUTASSO, A.", "completo": "PAUTASSO, AGUSTIN", "dorsal": "10", "titular": false, "min": 22.33, "pts": 11, "t2": [4, 6], "t3": [1, 3], "tl": [0, 0], "ro": 2, "rd": 5, "ast": 2, "rec": 0, "perd": 0, "tap": 0, "tapr": 0, "fcom": 1, "frec": 2, "val": 17, "mm": 11}, "HOREN, E.": {"n": "HOREN, E.", "completo": "HOREN, EZEQUIEL JOEL", "dorsal": "11", "titular": false, "min": 1.47, "pts": 0, "t2": [0, 0], "t3": [0, 0], "tl": [0, 0], "ro": 0, "rd": 1, "ast": 1, "rec": 0, "perd": 1, "tap": 0, "tapr": 0, "fcom": 0, "frec": 0, "val": 1, "mm": 4}, "VALLEJOS, R.": {"n": "VALLEJOS, R.", "completo": "VALLEJOS, ROLANDO EXEQUIEL", "dorsal": "19", "titular": true, "min": 24.32, "pts": 15, "t2": [5, 5], "t3": [1, 5], "tl": [2, 2], "ro": 0, "rd": 4, "ast": 2, "rec": 1, "perd": 1, "tap": 0, "tapr": 0, "fcom": 2, "frec": 1, "val": 16, "mm": 16}, "GRYTSAK, A.": {"n": "GRYTSAK, A.", "completo": "GRYTSAK, ANDRIY", "dorsal": "23", "titular": false, "min": 15.68, "pts": 7, "t2": [2, 3], "t3": [1, 2], "tl": [0, 0], "ro": 1, "rd": 5, "ast": 0, "rec": 0, "perd": 1, "tap": 1, "tapr": 1, "fcom": 2, "frec": 0, "val": 8, "mm": 6}, "MAINOLDI, R.": {"n": "MAINOLDI, R.", "completo": "MAINOLDI, RANIERO", "dorsal": "25", "titular": false, "min": 1.47, "pts": 3, "t2": [0, 0], "t3": [1, 1], "tl": [0, 0], "ro": 0, "rd": 0, "ast": 0, "rec": 0, "perd": 0, "tap": 0, "tapr": 0, "fcom": 1, "frec": 0, "val": 2, "mm": 4}, "FILIPPETTI, E.": {"n": "FILIPPETTI, E.", "completo": "FILIPPETTI SATURNO, ENZO MATEO", "dorsal": "27", "titular": true, "min": 21.25, "pts": 18, "t2": [6, 8], "t3": [0, 0], "tl": [6, 7], "ro": 1, "rd": 3, "ast": 4, "rec": 0, "perd": 1, "tap": 0, "tapr": 1, "fcom": 2, "frec": 4, "val": 23, "mm": 18}}, "box_rival": {"FERNANDEZ, J.": {"n": "FERNANDEZ, J.", "completo": "FERNANDEZ ALVAREZ, JOAQUIN", "dorsal": "2", "titular": false, "min": 18.12, "pts": 0, "t2": [0, 2], "t3": [0, 2], "tl": [0, 0], "ro": 0, "rd": 2, "ast": 2, "rec": 0, "perd": 1, "tap": 0, "tapr": 0, "fcom": 1, "frec": 1, "val": -1, "mm": -10}, "SMITH, D.": {"n": "SMITH, D.", "completo": "SMITH, DYLAN JUROD", "dorsal": "3", "titular": true, "min": 19.87, "pts": 11, "t2": [1, 4], "t3": [1, 4], "tl": [6, 8], "ro": 0, "rd": 4, "ast": 2, "rec": 0, "perd": 2, "tap": 0, "tapr": 0, "fcom": 5, "frec": 4, "val": 6, "mm": 6}, "PATTERSON, Z.": {"n": "PATTERSON, Z.", "completo": "PATTERSON, ZYON EZEKIEL", "dorsal": "5", "titular": false, "min": 26.35, "pts": 16, "t2": [3, 6], "t3": [1, 2], "tl": [7, 9], "ro": 3, "rd": 3, "ast": 0, "rec": 0, "perd": 1, "tap": 1, "tapr": 0, "fcom": 2, "frec": 5, "val": 19, "mm": -6}, "CAPORALETTI, M.": {"n": "CAPORALETTI, M.", "completo": "CAPORALETTI, MARTINO", "dorsal": "7", "titular": false, "min": 1.47, "pts": 0, "t2": [0, 0], "t3": [0, 0], "tl": [0, 0], "ro": 0, "rd": 0, "ast": 0, "rec": 0, "perd": 0, "tap": 0, "tapr": 0, "fcom": 0, "frec": 0, "val": 0, "mm": -4}, "DI PRINZIO, P.": {"n": "DI PRINZIO, P.", "completo": "DI PRINZIO, PIERO", "dorsal": "8", "titular": false, "min": 4.03, "pts": 2, "t2": [1, 1], "t3": [0, 0], "tl": [0, 1], "ro": 0, "rd": 0, "ast": 1, "rec": 0, "perd": 1, "tap": 0, "tapr": 0, "fcom": 0, "frec": 1, "val": 2, "mm": -11}, "PEREZ, S.": {"n": "PEREZ, S.", "completo": "PEREZ DOUTHAT, SANTIAGO", "dorsal": "11", "titular": false, "min": 20.13, "pts": 5, "t2": [1, 1], "t3": [1, 6], "tl": [0, 2], "ro": 1, "rd": 3, "ast": 1, "rec": 2, "perd": 3, "tap": 0, "tapr": 0, "fcom": 2, "frec": 2, "val": 2, "mm": -30}, "CERMINATO, L.": {"n": "CERMINATO, L.", "completo": "CERMINATO, LEANDRO GABRIEL", "dorsal": "13", "titular": true, "min": 31.28, "pts": 2, "t2": [1, 4], "t3": [0, 2], "tl": [0, 0], "ro": 0, "rd": 2, "ast": 5, "rec": 1, "perd": 1, "tap": 1, "tapr": 0, "fcom": 1, "frec": 2, "val": 6, "mm": -12}, "GUSMAO, R.": {"n": "GUSMAO, R.", "completo": "GUSMAO COSTA, ROMULO", "dorsal": "16", "titular": false, "min": 8.42, "pts": 5, "t2": [2, 4], "t3": [0, 0], "tl": [1, 1], "ro": 1, "rd": 1, "ast": 0, "rec": 0, "perd": 0, "tap": 1, "tapr": 0, "fcom": 5, "frec": 1, "val": 2, "mm": -4}, "CARDO, C.": {"n": "CARDO, C.", "completo": "CARDO, CRISTIAN", "dorsal": "17", "titular": true, "min": 23.2, "pts": 10, "t2": [2, 5], "t3": [2, 5], "tl": [0, 0], "ro": 3, "rd": 0, "ast": 1, "rec": 1, "perd": 1, "tap": 0, "tapr": 1, "fcom": 1, "frec": 2, "val": 8, "mm": -24}, "BILBAO, S.": {"n": "BILBAO, S.", "completo": "BILBAO, SANTIAGO MANUEL", "dorsal": "20", "titular": false, "min": 0.0, "pts": 0, "t2": [0, 0], "t3": [0, 0], "tl": [0, 0], "ro": 0, "rd": 0, "ast": 0, "rec": 0, "perd": 0, "tap": 0, "tapr": 0, "fcom": 0, "frec": 0, "val": 0, "mm": 0}, "SANDRINI, J.": {"n": "SANDRINI, J.", "completo": "SANDRINI, JEREMIAS", "dorsal": "22", "titular": true, "min": 18.62, "pts": 2, "t2": [1, 3], "t3": [0, 3], "tl": [0, 0], "ro": 0, "rd": 3, "ast": 3, "rec": 1, "perd": 0, "tap": 0, "tapr": 0, "fcom": 2, "frec": 1, "val": 3, "mm": -4}, "FERGUSON, J.": {"n": "FERGUSON, J.", "completo": "FERGUSON, JOSHUA ARMANI", "dorsal": "25", "titular": true, "min": 28.52, "pts": 26, "t2": [11, 15], "t3": [0, 1], "tl": [4, 6], "ro": 3, "rd": 4, "ast": 0, "rec": 0, "perd": 0, "tap": 0, "tapr": 0, "fcom": 2, "frec": 7, "val": 31, "mm": -11}}, "lineups": [{"q": 1, "desde": 600, "jugadores": ["FILIPPETTI, E.", "GUERRERO, J.", "MARCUCCI, N.", "TABAREZ, P.", "VALLEJOS, R."], "pf": 17, "pc": 15, "hasta": 211, "seg": 389, "min": 6.48}, {"q": 1, "desde": 211, "jugadores": ["FILIPPETTI, E.", "GUERRERO, J.", "PAUTASSO, A.", "ROLFI, F.", "VALLEJOS, R."], "pf": 1, "pc": 0, "hasta": 211, "seg": 0, "min": 0.0}, {"q": 1, "desde": 211, "jugadores": ["CAFFARO, A.", "GUERRERO, J.", "PAUTASSO, A.", "ROLFI, F.", "VALLEJOS, R."], "pf": 0, "pc": 3, "hasta": 160, "seg": 51, "min": 0.85}, {"q": 1, "desde": 160, "jugadores": ["BARRIONUEVO, F.", "CAFFARO, A.", "GRYTSAK, A.", "PAUTASSO, A.", "ROLFI, F."], "pf": 11, "pc": 2, "hasta": 0, "seg": 160, "min": 2.67}, {"q": 2, "desde": 600, "jugadores": ["BARRIONUEVO, F.", "CAFFARO, A.", "GRYTSAK, A.", "PAUTASSO, A.", "ROLFI, F."], "pf": 9, "pc": 11, "hasta": 354, "seg": 246, "min": 4.1}, {"q": 2, "desde": 354, "jugadores": ["BARRIONUEVO, F.", "CAFFARO, A.", "GRYTSAK, A.", "MARCUCCI, N.", "PAUTASSO, A."], "pf": 0, "pc": 0, "hasta": 338, "seg": 16, "min": 0.27}, {"q": 2, "desde": 338, "jugadores": ["BARRIONUEVO, F.", "CAFFARO, A.", "MARCUCCI, N.", "PAUTASSO, A.", "VALLEJOS, R."], "pf": 0, "pc": 3, "hasta": 292, "seg": 46, "min": 0.77}, {"q": 2, "desde": 292, "jugadores": ["FILIPPETTI, E.", "GUERRERO, J.", "MARCUCCI, N.", "TABAREZ, P.", "VALLEJOS, R."], "pf": 13, "pc": 9, "hasta": 0, "seg": 292, "min": 4.87}, {"q": 3, "desde": 600, "jugadores": ["FILIPPETTI, E.", "GUERRERO, J.", "MARCUCCI, N.", "TABAREZ, P.", "VALLEJOS, R."], "pf": 11, "pc": 6, "hasta": 263, "seg": 337, "min": 5.62}, {"q": 3, "desde": 263, "jugadores": ["BARRIONUEVO, F.", "FILIPPETTI, E.", "MARCUCCI, N.", "TABAREZ, P.", "VALLEJOS, R."], "pf": 2, "pc": 2, "hasta": 220, "seg": 43, "min": 0.72}, {"q": 3, "desde": 220, "jugadores": ["BARRIONUEVO, F.", "FILIPPETTI, E.", "MARCUCCI, N.", "PAUTASSO, A.", "VALLEJOS, R."], "pf": 2, "pc": 3, "hasta": 160, "seg": 60, "min": 1.0}, {"q": 3, "desde": 160, "jugadores": ["BARRIONUEVO, F.", "CAFFARO, A.", "GRYTSAK, A.", "PAUTASSO, A.", "ROLFI, F."], "pf": 3, "pc": 5, "hasta": 15, "seg": 145, "min": 2.42}, {"q": 3, "desde": 15, "jugadores": ["BARRIONUEVO, F.", "CAFFARO, A.", "GRYTSAK, A.", "MARCUCCI, N.", "PAUTASSO, A."], "pf": 0, "pc": 0, "hasta": 0, "seg": 15, "min": 0.25}, {"q": 4, "desde": 600, "jugadores": ["BARRIONUEVO, F.", "CAFFARO, A.", "GRYTSAK, A.", "MARCUCCI, N.", "PAUTASSO, A."], "pf": 12, "pc": 8, "hasta": 272, "seg": 328, "min": 5.47}, {"q": 4, "desde": 272, "jugadores": ["CAFFARO, A.", "GRYTSAK, A.", "MARCUCCI, N.", "PAUTASSO, A.", "ROLFI, F."], "pf": 0, "pc": 3, "hasta": 242, "seg": 30, "min": 0.5}, {"q": 4, "desde": 242, "jugadores": ["FILIPPETTI, E.", "MARCUCCI, N.", "PAUTASSO, A.", "ROLFI, F.", "VALLEJOS, R."], "pf": 12, "pc": 5, "hasta": 87, "seg": 155, "min": 2.58}, {"q": 4, "desde": 87, "jugadores": ["HOREN, E.", "MAINOLDI, R.", "PAUTASSO, A.", "ROLFI, F.", "VALLEJOS, R."], "pf": 8, "pc": 4, "hasta": 0, "seg": 87, "min": 1.45}], "periodos": 4, "origen": "https://www.laliganacional.com.ar/laliga/partido/v2C2JpNz6CcO6lxmrFFQk7GjSCq6s6Pia3IKvqESR5XDXCcrShL7AmWg==/independiente-o-vs-argentino-j", "cargado": "10/12/2026 13:10"}}}</script><!-- S27-LNB-END -->
 <!-- ── TEMPORADA 26/27 · FIXTURE (carga manual: resultados, parciales y planillas por partido) ── -->
 <script id="s27-fixture" type="application/json">[{"n": 1, "fecha": "2026-10-08", "hora": "21:30", "local": true, "rival": "FERRO", "sede": "El Gigante de la Ruta 9", "idsc": 92, "rival_pts": 97, "cuartos": null, "box": null}, {"n": 2, "fecha": "2026-10-19", "hora": "21:00", "local": true, "rival": "LANÚS", "sede": "El Gigante de la Ruta 9", "idsc": 108, "rival_pts": 93, "cuartos": null, "box": null}, {"n": 3, "fecha": "2026-11-05", "hora": "21:30", "local": true, "rival": "GIMNASIA (CR)", "sede": "El Gigante de la Ruta 9", "idsc": 76, "rival_pts": 77, "cuartos": null, "box": null}, {"n": 4, "fecha": "2026-11-14", "hora": "21:30", "local": true, "rival": "SAN LORENZO", "sede": "El Gigante de la Ruta 9", "idsc": 122, "rival_pts": 89, "cuartos": null, "box": null}, {"n": 5, "fecha": "2026-11-19", "hora": "21:30", "local": false, "rival": "OBERÁ", "sede": "Dr. Luis Augusto Derna", "idsc": 89, "rival_pts": 96, "cuartos": null, "box": null}, {"n": 6, "fecha": "2026-11-21", "hora": "21:00", "local": false, "rival": "LA UNION FSA", "sede": "Cincuentenario", "idsc": 89, "rival_pts": 82, "cuartos": null, "box": null}, {"n": 7, "fecha": "2026-12-09", "hora": "21:30", "local": true, "rival": "ARGENTINO (J)", "sede": "El Gigante de la Ruta 9", "idsc": 101, "rival_pts": 79, "cuartos": null, "box": null}, {"n": 8, "fecha": "2026-12-12", "hora": "21:00", "local": true, "rival": "RACING (CH)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 9, "fecha": "2026-12-16", "hora": "21:30", "local": false, "rival": "SAN MARTÍN (C)", "sede": "Raúl Argento Ortiz", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 10, "fecha": "2026-12-18", "hora": "21:30", "local": false, "rival": "REGATAS (C)", "sede": "Raúl Argento Ortiz", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 11, "fecha": "2026-12-22", "hora": "21:30", "local": true, "rival": "PLATENSE", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 12, "fecha": "2026-12-27", "hora": "21:00", "local": true, "rival": "ATENAS (C)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 13, "fecha": "2026-12-29", "hora": "21:30", "local": false, "rival": "INSTITUTO", "sede": "Ángel Sandrin", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 14, "fecha": "2027-01-12", "hora": null, "local": true, "rival": "BOCA", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 15, "fecha": "2027-01-14", "hora": null, "local": true, "rival": "PEÑAROL (MDP)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 16, "fecha": "2027-01-25", "hora": null, "local": false, "rival": "OLIMPICO (LB)", "sede": "Vicente Rosales", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 17, "fecha": "2027-01-27", "hora": null, "local": false, "rival": "QUIMSA", "sede": "Ciudad", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 18, "fecha": "2027-02-03", "hora": null, "local": false, "rival": "GIMNASIA (CR)", "sede": "Socios Fundadores", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 19, "fecha": "2027-02-07", "hora": null, "local": true, "rival": "SAN MARTÍN (C)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 20, "fecha": "2027-02-14", "hora": null, "local": false, "rival": "ARGENTINO (J)", "sede": "El Fortín de las Morochas", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 21, "fecha": "2027-02-16", "hora": null, "local": false, "rival": "RACING (CH)", "sede": "Grilón Arena", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 22, "fecha": "2027-02-22", "hora": null, "local": true, "rival": "QUIMSA", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 23, "fecha": "2027-03-04", "hora": null, "local": false, "rival": "ATENAS (C)", "sede": "Estructuras Pretensa Atenas", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 24, "fecha": "2027-03-08", "hora": null, "local": true, "rival": "INSTITUTO", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 25, "fecha": "2027-03-10", "hora": null, "local": true, "rival": "LA UNION FSA", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 26, "fecha": "2027-03-16", "hora": null, "local": false, "rival": "LANÚS", "sede": "Antonio Rotili", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 27, "fecha": "2027-03-18", "hora": null, "local": false, "rival": "PEÑAROL (MDP)", "sede": "Islas Malvinas", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 28, "fecha": "2027-03-28", "hora": null, "local": true, "rival": "OBERÁ", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 29, "fecha": "2027-04-04", "hora": null, "local": true, "rival": "REGATAS (C)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 30, "fecha": "2027-04-11", "hora": null, "local": false, "rival": "PLATENSE", "sede": "Ciudad de Vicente López", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 31, "fecha": "2027-04-13", "hora": null, "local": false, "rival": "BOCA", "sede": "Luis Conde", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 32, "fecha": "2027-04-20", "hora": null, "local": false, "rival": "SAN LORENZO", "sede": "Roberto Pando", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 33, "fecha": "2027-04-22", "hora": null, "local": false, "rival": "FERRO", "sede": "Héctor Etchart", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}, {"n": 34, "fecha": "2027-04-25", "hora": null, "local": true, "rival": "OLIMPICO (LB)", "sede": "El Gigante de la Ruta 9", "idsc": null, "rival_pts": null, "cuartos": null, "box": null}]</script>
 <!-- ── TEMPORADA 25/26 · BASE PARA COMPARATIVO ── -->
@@ -8622,6 +8643,12 @@ function s27Fixture() {
     // El horario de 365scores (fuente oficial actualizada) manda sobre el del fixture cargado a mano
     if (auto.next && s27Key(auto.next.rival) === g.key && auto.next.date && Math.abs(s27DayDiff(auto.next.date.slice(0, 10), g.fecha)) <= 1) {
       var m = /(\d{2}:\d{2})/.exec(auto.next.fecha || ''); if (m) g.hora = m[1];
+    }
+    var lp = typeof s27LnbFor === 'function' ? s27LnbFor(g) : null;
+    if (lp) {
+      g.lnb = true; g.box = lp.box; g.box_rival = lp.box_rival; g.lineups = lp.lineups;
+      if (g.idsc == null) { g.idsc = lp.idsc; g.rival_pts = lp.rival_pts; }
+      if (!g.cuartos || g.cuartosAuto) { g.cuartos = lp.cuartos; g.cuartosAuto = false; }
     }
     g.played = g.idsc != null && g.rival_pts != null;
     g.win = g.played && g.idsc > g.rival_pts;
@@ -8750,7 +8777,7 @@ function s27IP10(p) { // p con pts, ast, ro, rd, rec, tap, perd, frec, fcom, min
   return (p.pts + p.ast * 1.3 + p.ro * 1.3 + p.rd * 1.1 + p.rec * 1.4 + p.tap * 1.3 - p.perd * 1.3 + p.frec * 0.7 - p.fcom * 0.6) / p.min * 10;
 }
 function s27Rows() {
-  var P = s27Read('s27-plantel') || { jugadores: [] };
+  var P = s27Plantel();
   return (P.jugadores || []).map(function(p){
     var fgm = p.t2[0] + p.t3[0], fga = p.t2[1] + p.t3[1];
     var ts = (fga + 0.44 * p.tl[1]) > 0 ? p.pts / (2 * (fga + 0.44 * p.tl[1])) * 100 : null;
@@ -8814,7 +8841,7 @@ function s27RenderTable() {
       return '<td class="' + (c.hi ? 'hi' : '') + '">' + s27Cell(r, c, mode) + '</td>';
     }).join('') + '</tr>';
   }).join('');
-  var P = s27Read('s27-plantel') || {}, G = P.partidos_equipo || 0;
+  var P = s27Plantel(), G = P.partidos_equipo || 0;
   var sum = function(k){ return rows.reduce(function(a, r){ return a + (r[k] || 0); }, 0); };
   var sumS = function(k){ return [rows.reduce(function(a, r){ return a + r[k][0]; }, 0), rows.reduce(function(a, r){ return a + r[k][1]; }, 0)]; };
   var T = { pj: G, min: sum('min'), pts: sum('pts'), ro: sum('ro'), rd: sum('rd'), rt: sum('rt'), ast: sum('ast'), rec: sum('rec'), tap: sum('tap'),
@@ -8830,7 +8857,7 @@ function s27RenderTable() {
   tb.innerHTML = '<thead>' + head + '</thead><tbody>' + body + tot + '</tbody>';
 }
 function s27RenderPlantel() {
-  var P = s27Read('s27-plantel') || {};
+  var P = s27Plantel();
   var sub = document.getElementById('s27-plantel-sub');
   if (sub) sub.textContent = 'Estadísticas acumuladas de la fase regular · ' + (P.partidos_equipo || 0) + ' partidos · datos al ' + (P.fecha || '—') + '.';
   var chips = function(list, cls){ return list.map(function(n){ return '<span class="s27-chip ' + cls + '">' + s27Esc(n) + '</span>'; }).join(''); };
@@ -8851,7 +8878,7 @@ function s27RenderPlantel() {
     lead('RECUPEROS / PJ', 'rec', true) +
     (hasIP ? lead('IP10 · mín. 50 min', 'ip', false, function(r){ return r.min >= 50; }) : lead('TS% · mín. 50 min', 'ts', false, function(r){ return r.min >= 50; }));
   if ((el = document.getElementById('s27-ip-note'))) el.innerHTML = hasIP ? '' :
-    '<br><b style="color:var(--gold);">IP10 de temporada pendiente:</b> faltan pérdidas, faltas cometidas y faltas recibidas en la planilla acumulada.';
+    '<br><b style="color:var(--gold);">IP10 de temporada pendiente:</b> se calcula solo cuando todos los partidos jugados tengan su planilla de la liga cargada (faltan pérdidas y faltas en la tabla acumulada).';
   s27RenderTable();
 }
 
@@ -8880,7 +8907,7 @@ function s27RenderIP() {
   if (empty) empty.innerHTML = d.games.length >= pl.length ? '' :
     '<div class="s27-warn"><b>Faltan planillas de ' + (pl.length - d.games.length) + ' partido' + (pl.length - d.games.length === 1 ? '' : 's') + '.</b> ' +
     'El IP10 por partido necesita minutos, puntos, asistencias, rebotes (of/def), recuperos, tapones, pérdidas, faltas cometidas y faltas recibidas de cada jugador. ' +
-    'Sale del play-by-play o de la planilla del partido. El gráfico se va construyendo a medida que se cargan.<br>Pendientes: ' +
+    'Se cargan pegando el link del partido de laliganacional.com.ar en GitHub → Actions → Actualizar datos LNB → Run workflow. El gráfico se va construyendo a medida que se cargan.<br>Pendientes: ' +
     pl.filter(function(g){ return !g.box; }).map(function(g){ return 'F' + g.n + ' ' + s27Esc(g.rival); }).join(' · ') + '</div>';
   var tb = document.getElementById('s27-ip-table');
   if (tb) {
@@ -8896,7 +8923,7 @@ function s27RenderIP() {
   if (!box) return;
   if (!d.games.length || typeof Chart === 'undefined') { box.style.display = 'none'; return; }
   box.style.display = '';
-  if (!S27.ipOn) S27.ipOn = d.series.slice(0, 5).map(function(s){ return s.n; });
+  if (!S27.ipOn) S27.ipOn = d.series.slice().sort(function(a, b){ return b.min - a.min; }).slice(0, 5).map(function(s){ return s.n; });
   var chips = document.getElementById('s27-ip-players');
   chips.innerHTML = d.series.map(function(s, i){
     var on = S27.ipOn.indexOf(s.n) >= 0;
@@ -9007,7 +9034,7 @@ function s27TeamAgg(players) {
   return T;
 }
 function s27RenderComp() {
-  var prev = s27Read('s27-prev'), P = s27Read('s27-plantel') || {}, st = s27Standings();
+  var prev = s27Read('s27-prev'), P = s27Plantel(), st = s27Standings();
   if (!prev) return;
   var me = s27Team(st, 'independiente'), fx = s27Fixture(), pl = s27Played(fx);
   var G = pl.length || P.partidos_equipo || 1, G0 = prev.pj;
@@ -9067,7 +9094,7 @@ function s27RenderComp() {
 
 // ── Estado de módulos en el hub ──
 function s27RenderHub() {
-  var fx = s27Fixture(), pl = s27Played(fx), P = s27Read('s27-plantel') || {};
+  var fx = s27Fixture(), pl = s27Played(fx), P = s27Plantel();
   var set = function(id, ok, txt){ var e = document.getElementById(id); if (e) { e.className = 's27-status ' + (ok ? 'ok' : 'warn'); e.textContent = txt; } };
   var withBox = pl.filter(function(g){ return g.box; }).length, withQ = pl.filter(function(g){ return g.cuartos && g.cuartos.length >= 4; }).length;
   set('s27-st-plantel', true, '● ' + (P.partidos_equipo || 0) + ' PARTIDOS CARGADOS');
@@ -9075,6 +9102,8 @@ function s27RenderHub() {
   set('s27-st-cuartos', withQ === pl.length && pl.length > 0, '● ' + withQ + '/' + pl.length + ' PARTIDOS CON PARCIALES');
   set('s27-st-pred', true, '● AUTOMÁTICA');
   set('s27-st-comp', true, '● ' + pl.length + ' PJ vs 36 PJ');
+  var withL = pl.filter(function(g){ return g.lineups && g.lineups.length; }).length;
+  set('s27-st-lineups', withL === pl.length && pl.length > 0, '● ' + withL + '/' + pl.length + ' PARTIDOS CON PLAY-BY-PLAY');
 }
 
 // ── Navegación por temporada + historial (botón atrás del navegador/celular) ──
@@ -9104,13 +9133,13 @@ function s27OnShow(id) {
   var season = s27SeasonOf(id);
   if (season && season !== window.CURRENT_SEASON) s27ApplySeason(season);
   // nav 26/27: las subpáginas de Mi Equipo marcan "Mi Equipo"
-  var map = { plantel2627: 'eq2627', ip2627: 'eq2627', cuartos2627: 'eq2627', pred2627: 'eq2627', comp2627: 'eq2627' };
+  var map = { plantel2627: 'eq2627', ip2627: 'eq2627', cuartos2627: 'eq2627', pred2627: 'eq2627', comp2627: 'eq2627', lineups2627: 'eq2627' };
   if (map[id]) document.querySelectorAll('#nav-2627 .nav-link').forEach(function(l){
     if ((l.getAttribute('onclick') || '') === "showPage('" + map[id] + "')") l.classList.add('active');
   });
   try {
     var R = { h2627: s27RenderHome, fix2627: s27RenderFixture, eq2627: s27RenderHub, plantel2627: s27RenderPlantel,
-              ip2627: s27RenderIP, cuartos2627: s27RenderCuartos, pred2627: s27RenderPred, comp2627: s27RenderComp, tabla2627: s27RenderTabla, rival2627: s27RenderRival };
+              ip2627: s27RenderIP, cuartos2627: s27RenderCuartos, pred2627: s27RenderPred, comp2627: s27RenderComp, tabla2627: s27RenderTabla, rival2627: s27RenderRival, lineups2627: s27RenderLineups };
     if (R[id]) R[id]();
   } catch (e) { console.error('[S27] error al renderizar ' + id, e); }
 }
@@ -9302,6 +9331,87 @@ function s27RenderModelHist() {
 }
 var s27RenderPred_base = s27RenderPred;
 s27RenderPred = function() { s27RenderPred_base(); s27RenderModelHist(); };
+</script>
+
+<script>
+// ── 26/27 · PARTIDOS DE LA LIGA (planilla + play-by-play) · QUINTETOS ──
+S27_PAGES.push('lineups2627');
+
+function s27Lnb() { return (s27Read('s27-lnb') || {}).partidos || {}; }
+// Cruce de los partidos de la liga con el fixture (mismo rival, misma condición, ±1 día)
+function s27LnbFor(g) {
+  var L = s27Lnb();
+  for (var k in L) {
+    var p = L[k];
+    if (s27Key(p.rival) === g.key && p.local === g.local && p.fecha && Math.abs(s27DayDiff(p.fecha, g.fecha)) <= 1) return p;
+  }
+  return null;
+}
+// Plantel acumulado: si TODOS los partidos jugados tienen planilla de la liga, se calcula desde ahí (incluye
+// pérdidas y faltas → IP10 de temporada). Si no, se usa la tabla acumulada cargada a mano.
+function s27Plantel() {
+  var manual = s27Read('s27-plantel') || { jugadores: [] };
+  var pl = s27Played(s27Fixture());
+  if (!pl.length || pl.some(function(g){ return !g.lnb; })) return manual;
+  var acc = {};
+  pl.forEach(function(g){
+    Object.keys(g.box).forEach(function(n){
+      var b = g.box[n], a = acc[n];
+      if (!a) a = acc[n] = { n: n, pj: 0, min: 0, pts: 0, tl: [0, 0], t2: [0, 0], t3: [0, 0], ro: 0, rd: 0, ast: 0, rec: 0, tap: 0, tapr: 0, perd: 0, frec: 0, fcom: 0 };
+      if (b.min > 0) a.pj++;
+      ['min','pts','ro','rd','ast','rec','tap','tapr','perd','frec','fcom'].forEach(function(k){ a[k] += b[k] || 0; });
+      ['tl','t2','t3'].forEach(function(k){ a[k][0] += b[k][0]; a[k][1] += b[k][1]; });
+    });
+  });
+  var jug = Object.keys(acc).map(function(n){ acc[n].min = Math.round(acc[n].min * 10) / 10; return acc[n]; });
+  return { fecha: s27FechaTxt(pl[pl.length - 1].fecha) + ' (planillas de la liga)', partidos_equipo: pl.length, jugadores: jug, fuente: 'lnb' };
+}
+
+// ── Quintetos ──
+var S27L = { game: 'all', minMin: 2 };
+function s27LKey(js) { return js.slice().sort().join('|'); }
+function s27LName(js) { return js.map(function(n){ return n.split(',')[0]; }).join(' · '); }
+function s27FmtClock(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
+function s27LSet(k, v) { S27L[k] = v; s27RenderLineups(); }
+function s27RenderLineups() {
+  var fx = s27Fixture(), pl = s27Played(fx), withL = pl.filter(function(g){ return g.lineups && g.lineups.length; });
+  var top = document.getElementById('s27-l-top'), tb = document.getElementById('s27-l-table'), tl = document.getElementById('s27-l-timeline');
+  if (!top || !tb || !tl) return;
+  var miss = pl.filter(function(g){ return !(g.lineups && g.lineups.length); });
+  var warn = miss.length ? '<div class="s27-warn"><b>Faltan ' + miss.length + ' de ' + pl.length + ' partidos con play-by-play de la liga.</b> ' +
+    'Se cargan pegando el link del partido de laliganacional.com.ar en GitHub → Actions → Actualizar datos LNB → Run workflow.<br>Pendientes: ' +
+    miss.map(function(g){ return 'F' + g.n + ' ' + s27Esc(g.rival); }).join(' · ') + '</div>' : '';
+  var games = S27L.game === 'all' ? withL : withL.filter(function(g){ return String(g.n) === String(S27L.game); });
+  top.innerHTML = warn + (withL.length ? '<div class="s27-chips"><button class="' + (S27L.game === 'all' ? 'on' : '') + '" style="' + (S27L.game === 'all' ? 'color:var(--gold)' : '') + '" onclick="s27LSet(\'game\',\'all\')">Todos (' + withL.length + ')</button>' +
+    withL.map(function(g){ var on = String(S27L.game) === String(g.n); return '<button class="' + (on ? 'on' : '') + '" style="' + (on ? 'color:var(--gold)' : '') + '" onclick="s27LSet(\'game\',' + g.n + ')">F' + g.n + ' ' + s27Esc(g.rival.replace(/\s*\(.*\)/, '')) + '</button>'; }).join('') +
+    '</div><div class="s27-chips"><span class="s27-res-date" style="align-self:center;margin-right:.3rem;">MÍNIMO EN CANCHA:</span>' +
+    [0, 2, 5].map(function(m){ var on = S27L.minMin === m; return '<button class="' + (on ? 'on' : '') + '" style="' + (on ? 'color:var(--gold)' : '') + '" onclick="s27LSet(\'minMin\',' + m + ')">' + (m ? m + ' min' : 'todos') + '</button>'; }).join('') + '</div>' : '');
+  if (!games.length) { tb.innerHTML = ''; tl.innerHTML = ''; return; }
+  var agg = {};
+  games.forEach(function(g){ g.lineups.forEach(function(s){
+    var k = s27LKey(s.jugadores), a = agg[k] || (agg[k] = { js: s.jugadores, seg: 0, pf: 0, pc: 0, n: 0 });
+    a.seg += s.seg; a.pf += s.pf; a.pc += s.pc; a.n++;
+  }); });
+  var list = Object.keys(agg).map(function(k){ return agg[k]; }).filter(function(a){ return a.seg >= S27L.minMin * 60; })
+    .sort(function(a, b){ return b.seg - a.seg; });
+  tb.innerHTML = '<thead><tr><th>QUINTETO</th><th>MIN</th><th>PF</th><th>PC</th><th>+/-</th><th>NETO / 10 MIN</th><th>VECES</th></tr></thead><tbody>' +
+    list.map(function(a){
+      var d = a.pf - a.pc, n10 = a.seg ? d / (a.seg / 600) : null;
+      return '<tr><td>' + s27Esc(s27LName(a.js)) + '</td><td>' + s27FmtClock(a.seg) + '</td><td>' + a.pf + '</td><td>' + a.pc + '</td>' +
+        '<td class="' + (d > 0 ? 's27-up' : (d < 0 ? 's27-down' : '')) + '">' + (d > 0 ? '+' : '') + d + '</td>' +
+        '<td class="hi">' + (a.seg >= 120 ? s27Sign(n10, 1) : '—') + '</td><td>' + a.n + '</td></tr>';
+    }).join('') + '</tbody>';
+  // Línea de tiempo (solo con un partido elegido)
+  if (games.length !== 1) { tl.innerHTML = '<div class="s27-empty" style="margin-top:.8rem;">Elegí un partido arriba para ver la secuencia completa de quintetos.</div>'; return; }
+  var g = games[0];
+  tl.innerHTML = '<div class="section-title" style="margin-top:1.6rem;"><h3>SECUENCIA · F' + g.n + ' ' + s27Esc(g.rival) + '</h3><div class="section-line"></div><div class="section-count">' + g.idsc + '–' + g.rival_pts + '</div></div>' +
+    '<div class="s27-tablewrap"><table class="s27-table" style="min-width:720px;"><thead><tr><th>CUARTO</th><th>DESDE</th><th>HASTA</th><th>MIN</th><th>QUINTETO</th><th>PARCIAL</th></tr></thead><tbody>' +
+    g.lineups.map(function(s){
+      var d = s.pf - s.pc;
+      return '<tr><td>' + (s.q <= 4 ? s.q + '°' : 'OT' + (s.q - 4)) + '</td><td>' + s27FmtClock(s.desde) + '</td><td>' + s27FmtClock(s.hasta) + '</td><td>' + s27FmtClock(s.seg) + '</td>' +
+        '<td>' + s27Esc(s27LName(s.jugadores)) + '</td><td class="' + (d > 0 ? 's27-up' : (d < 0 ? 's27-down' : '')) + '">' + s.pf + '–' + s.pc + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
 </script>
 
 <!-- ── LNB PLAYER DATA ── -->

@@ -1,0 +1,3 @@
+# Links de partidos de IDSC en laliganacional.com.ar (uno por línea).
+# El robot carga planilla, cuartos, IP10 y quintetos de cada uno, y saltea los ya cargados.
+# Las líneas que empiezan con # se ignoran.

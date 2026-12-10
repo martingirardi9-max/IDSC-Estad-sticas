@@ -1,5 +1,5 @@
 """
-IDSC Oliva - LNB Scraper v12
+IDSC Oliva - LNB Scraper v13
 365scores API — Fase regular Liga Nacional 2026/27
 
 Qué hace (dos veces por día, desde GitHub Actions):
@@ -8,7 +8,10 @@ Qué hace (dos veces por día, desde GitHub Actions):
     e historial contra IDSC. Alimenta la página "Próximo rival" del dashboard.
   - PROYECCIONES: guarda la proyección de cada partido ANTES de jugarse, para que
     después el dashboard muestre si el modelo acertó.
-  Todo se escribe en un único bloque JSON del index.html:
+  - PARTIDOS DE LA LIGA (laliganacional.com.ar): planilla, play-by-play, cuartos y quintetos
+    de IDSC. Se cargan pegando el link en "Run workflow", agregándolo a partidos.txt o
+    subiendo la página guardada (.html) al repo. Ver lnb_partido.py.
+  Lo de 365scores se escribe en este bloque JSON del index.html:
         <!-- S27-AUTO-START --> <script id="s27-auto" ...>{...}</script> <!-- S27-AUTO-END -->
   No toca ninguna otra parte del HTML: la temporada 2025/26 queda congelada.
 
@@ -24,9 +27,12 @@ Protecciones:
 
 Uso local de prueba:  python scraper_lnb.py --dry-run   (no escribe el archivo)
 """
+import glob
 import json
 import math
+import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone, timedelta
 
@@ -55,6 +61,8 @@ HEADERS = {
     'Origin': 'https://www.365scores.com',
     'Referer': 'https://www.365scores.com/en/basketball/league/liga-nacional-403/standings',
 }
+LNB_BLOCK_RE = re.compile(r'(<!-- S27-LNB-START -->)(.*?)(<!-- S27-LNB-END -->)', re.S)
+LNB_JSON_RE  = re.compile(r'<script id="s27-lnb" type="application/json">(.*?)</script>', re.S)
 BLOCK_RE = re.compile(r'(<!-- S27-AUTO-START -->)(.*?)(<!-- S27-AUTO-END -->)', re.S)
 JSON_RE  = re.compile(r'<script id="s27-auto" type="application/json">(.*?)</script>', re.S)
 
@@ -360,6 +368,73 @@ def write_block(content, data):
     return BLOCK_RE.sub(lambda m: m.group(1) + new_inner + m.group(3), content, count=1)
 
 
+# ── Partidos de la web de la liga ─────────────────────────────────────────────
+
+def lnb_sources():
+    """Links (input del workflow + partidos.txt) y páginas guardadas (.html en la raíz del repo)."""
+    urls = re.split(r'[\s,]+', os.environ.get('LNB_URLS', '') or '')
+    if os.path.exists('partidos.txt'):
+        for line in open('partidos.txt', encoding='utf-8'):
+            line = line.strip()
+            if line and not line.startswith('#'):
+                urls.append(line)
+    out = [('url', u) for u in dict.fromkeys(u for u in urls if u.startswith('http'))]
+    for f in sorted(glob.glob('*.html')):
+        if os.path.basename(f) != HTML_PATH:
+            out.append(('archivo', f))
+    return out
+
+
+def process_lnb(content):
+    m = LNB_JSON_RE.search(content)
+    if not m:
+        print('  ⚠️  El HTML no tiene el bloque S27-LNB: se omiten los partidos de la liga')
+        return content
+    try:
+        data = json.loads(m.group(1).replace('<\\/', '</'))
+    except Exception:
+        data = {}
+    partidos = data.setdefault('partidos', {})
+    cargados = {p.get('origen') for p in partidos.values()}
+    try:
+        import lnb_partido as LNB
+    except ImportError:
+        print('  ⚠️  Falta lnb_partido.py en el repo')
+        return content
+    hubo = False
+    for kind, src in lnb_sources():
+        origen = src if kind == 'url' else 'archivo'
+        if kind == 'url' and src in cargados:
+            continue
+        try:
+            page = LNB.descargar(src) if kind == 'url' else open(src, encoding='utf-8', errors='replace').read()
+            d = LNB.analizar(page)
+        except Exception as e:
+            print(f'  ❌ {src[:90]}: {e}')
+            continue
+        if d['errores']:
+            print(f'  ❌ {d["fecha"]} vs {d["rival"]}: NO se carga, no pasa las validaciones: {d["errores"]}')
+            continue
+        key = f'{d["fecha"]}|{d["rival"]}|{"L" if d["local"] else "V"}'
+        d.pop('errores', None)
+        d['origen'] = origen
+        d['cargado'] = datetime.now(AR_TZ).strftime('%d/%m/%Y %H:%M')
+        partidos[key] = d
+        hubo = True
+        print(f'  ✅ {d["fecha"]} IDSC {d["idsc"]}-{d["rival_pts"]} {d["rival"]}: planilla, cuartos y {len(d["lineups"])} quintetos')
+        if kind == 'archivo':   # página guardada ya procesada: se borra del repo
+            try:
+                subprocess.run(['git', 'rm', '-q', '--cached', src], check=False)
+            except Exception:
+                pass
+            os.remove(src)
+    if not hubo:
+        print('  (sin partidos nuevos de la liga)')
+        return content
+    payload = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    return LNB_BLOCK_RE.sub(lambda mm: mm.group(1) + f'<script id="s27-lnb" type="application/json">{payload}</script>' + mm.group(3), content, count=1)
+
+
 def main(dry_run=False):
     print(f'🏀 IDSC Oliva - LNB Scraper v12 ({SEASON_LABEL}) - {datetime.now(AR_TZ):%d/%m/%Y %H:%M}')
     print('─' * 50)
@@ -396,12 +471,14 @@ def main(dry_run=False):
         print(f'  IDSC: {me["pg"]}-{me["pp"]} · {me["pf"]}-{me["pc"]}')
 
     new_content = write_block(content, data)
+    print('Partidos de la liga...')
+    new_content = process_lnb(new_content)
     if dry_run:
         print('— dry run: no se escribe el archivo —')
         return data
     with open(HTML_PATH, 'w', encoding='utf-8') as f:
         f.write(new_content)
-    print('✅ index.html actualizado (solo bloque S27-AUTO)')
+    print('✅ index.html actualizado (solo bloques S27-AUTO y S27-LNB)')
     return data
 
 
