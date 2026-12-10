@@ -518,6 +518,23 @@ body.season-2526 #archive-banner{display:block;}
 .s27-up{color:#4AE382!important;}.s27-down{color:#F1948A!important;}
 @media(max-width:1000px){.s27-hub3{grid-template-columns:repeat(2,1fr)}.s27-qgrid{grid-template-columns:repeat(2,1fr)}.s27-pred{grid-template-columns:1fr}.s27-fx{grid-template-columns:2rem 5.6rem 1.4rem 1fr 5rem}.s27-fx-sede{display:none}}
 @media(max-width:540px){.s27-back{padding:1rem 1rem 0}.s27-hub3{grid-template-columns:1fr}.s27-fx{grid-template-columns:4.8rem 1.3rem 1fr 4.4rem}.s27-fx-n{display:none}}
+
+/* v3: próximo rival */
+.s27-rv-hero{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.s27-rv-eyebrow{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:1.5px;color:var(--gold);}
+.s27-rv-name{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:1px;line-height:1.05;margin:.3rem 0 .2rem;}
+.s27-rv-pill{display:inline-block;margin-left:.5rem;font-family:'DM Mono',monospace;font-size:.62rem;padding:.2rem .6rem;border-radius:20px;border:1px solid var(--border2);color:var(--white);}
+.s27-rv-proj{text-align:center;padding:.8rem 1.4rem;border:1px solid rgba(245,166,35,.35);border-radius:14px;background:rgba(245,166,35,.05);}
+.s27-rv-proj span{display:block;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:2px;color:var(--muted);}
+.s27-rv-proj b{display:block;font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);line-height:1.1;}
+.s27-rv-proj em{display:block;font-style:normal;font-size:.78rem;}
+.s27-rv-proj a{display:inline-block;margin-top:.4rem;font-size:.7rem;color:var(--muted);cursor:pointer;text-decoration:underline;}
+.s27-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;}
+.s27-mini div{text-align:center;}
+.s27-mini b{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;}
+.s27-mini span{display:block;font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:1px;color:var(--muted);text-transform:uppercase;}
+.s27-fx-score small{display:block;font-family:'DM Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:.5px;}
+@media(max-width:540px){.s27-mini{grid-template-columns:repeat(2,1fr)}.s27-rv-name{font-size:2rem}}
 </style>
 </head>
 <body>
@@ -565,6 +582,7 @@ body.season-2526 #archive-banner{display:block;}
     <button class="nav-link" onclick="showPage('h2627')">Inicio</button>
     <button class="nav-link" onclick="showPage('fix2627')">Fixture</button>
     <button class="nav-link" onclick="showPage('eq2627')">Mi Equipo</button>
+    <button class="nav-link" onclick="showPage('rival2627')">Próximo rival</button>
     <button class="nav-link" onclick="showPage('tabla2627')">Tabla</button>
     <button class="nav-link" onclick="showSeasonSelector()" style="border-color:rgba(52,152,219,.3);color:#5B9BF0;font-size:.68rem;">⟵ Temporadas</button>
   </div>
@@ -1626,8 +1644,8 @@ body.season-2526 #archive-banner{display:block;}
     <div class="s27-updated" id="s27-updated"></div>
     <div class="s27-kpis" id="s27-kpis"></div>
     <div class="s27-row2">
-      <div class="s27-panel s27-click" onclick="showPage('pred2627')">
-        <h4>PRÓXIMO PARTIDO <span class="s27-link">ver predicción →</span></h4>
+      <div class="s27-panel s27-click" onclick="showPage('rival2627')">
+        <h4>PRÓXIMO PARTIDO <span class="s27-link">informe del rival →</span></h4>
         <div id="s27-next"></div>
       </div>
       <div class="s27-panel s27-click" onclick="showPage('fix2627')">
@@ -1786,6 +1804,7 @@ body.season-2526 #archive-banner{display:block;}
   </div>
   <div class="s27-wrap">
     <div id="s27-pred-main"></div>
+    <div id="s27-pred-hist"></div>
     <div class="section-title" style="margin-top:1.6rem;"><h3>PRÓXIMOS 5 PARTIDOS</h3><div class="section-line"></div></div>
     <div class="s27-tablewrap"><table class="s27-table" id="s27-pred-next" style="min-width:680px;"></table></div>
     <div class="s27-note">
@@ -1843,6 +1862,19 @@ body.season-2526 #archive-banner{display:block;}
         <span class="leg-item">Empates en % se ordenan por diferencia de puntos (la LNB usa enfrentamiento directo: puede variar en esos casos)</span>
       </div>
     </div>
+  </div>
+</div>
+<!-- 26/27 · PRÓXIMO RIVAL -->
+<div class="page" id="page-rival2627">
+  <div class="s27-back"><button onclick="s27Back('h2627')">← Inicio 26/27</button></div>
+  <div class="page-header">
+    <div class="eyebrow">IDSC Oliva · Informe pre-partido 26/27</div>
+    <h2>PRÓXIMO <em style="color:var(--gold);font-style:normal;">RIVAL</em></h2>
+    <p>Se arma solo con los datos de 365scores y cambia al siguiente rival después de cada partido.</p>
+  </div>
+  <div class="s27-wrap">
+    <div id="s27-rv-head"></div>
+    <div id="s27-rv-body"></div>
   </div>
 </div>
 <!-- ══════════════ FIN TEMPORADA 2026/27 ══════════════ -->
@@ -8680,7 +8712,9 @@ function s27RenderFixture() {
   fx.forEach(function(g){
     var m = g.fecha.slice(0, 7);
     if (m !== lastM) { html += '<div class="s27-month">' + meses[+g.fecha.slice(5, 7) - 1] + ' ' + g.fecha.slice(0, 4) + '</div>'; lastM = m; }
-    var sc = g.played ? '<div class="s27-fx-score ' + (g.win ? 'w' : 'l') + '">' + (g.win ? 'G ' : 'P ') + g.idsc + '–' + g.rival_pts + '</div>'
+    var pj = (g.played && typeof s27Proj === 'function') ? s27Proj(g) : null;
+    var sc = g.played ? '<div class="s27-fx-score ' + (g.win ? 'w' : 'l') + '">' + (g.win ? 'G ' : 'P ') + g.idsc + '–' + g.rival_pts +
+      (pj ? '<small>proy. ' + Math.round(pj.pts_idsc) + '–' + Math.round(pj.pts_rival) + ' ' + (((pj.p >= .5) === g.win) ? '✓' : '✗') + '</small>' : '') + '</div>'
                       : '<div class="s27-fx-score p">' + (g.hora ? g.hora + ' hs' : 'a confirmar') + '</div>';
     html += '<div class="s27-fx ' + (g.isNext ? 'next' : (g.played ? '' : 'pending')) + '">' +
       '<div class="s27-fx-n">F' + g.n + '</div><div class="s27-fx-date">' + s27FechaTxt(g.fecha) + '</div>' +
@@ -9076,7 +9110,7 @@ function s27OnShow(id) {
   });
   try {
     var R = { h2627: s27RenderHome, fix2627: s27RenderFixture, eq2627: s27RenderHub, plantel2627: s27RenderPlantel,
-              ip2627: s27RenderIP, cuartos2627: s27RenderCuartos, pred2627: s27RenderPred, comp2627: s27RenderComp, tabla2627: s27RenderTabla };
+              ip2627: s27RenderIP, cuartos2627: s27RenderCuartos, pred2627: s27RenderPred, comp2627: s27RenderComp, tabla2627: s27RenderTabla, rival2627: s27RenderRival };
     if (R[id]) R[id]();
   } catch (e) { console.error('[S27] error al renderizar ' + id, e); }
 }
@@ -9101,6 +9135,173 @@ window.addEventListener('popstate', function(ev) {
     }
   } finally { S27_NAV.popping = false; }
 });
+</script>
+
+<script>
+// ── 26/27 · PRÓXIMO RIVAL (informe pre-partido automático) + acierto del modelo ──
+S27_PAGES.push('rival2627');
+
+function s27Proj(g) { // proyección congelada por el scraper para un partido del fixture
+  var pj = s27Auto().proyecciones || {};
+  for (var k in pj) {
+    var p = pj[k];
+    if (p && p.date && s27Key(p.rival) === g.key && Math.abs(s27DayDiff(p.date.slice(0, 10), g.fecha)) <= 1) return p;
+  }
+  return null;
+}
+function s27Avg(arr, f) { return arr.length ? arr.reduce(function(a, x){ return a + f(x); }, 0) / arr.length : null; }
+function s27Rec(arr) { var w = arr.filter(function(g){ return g.pts > g.opp; }).length; return w + '–' + (arr.length - w); }
+
+function s27RenderRival() {
+  var st = s27Standings(), fx = s27Fixture(), auto = s27Auto();
+  var nx = fx.filter(function(g){ return g.isNext; })[0];
+  var hd = document.getElementById('s27-rv-head'), body = document.getElementById('s27-rv-body');
+  if (!hd || !body) return;
+  if (!nx) { hd.innerHTML = '<div class="s27-warn">No hay próximo partido en el fixture.</div>'; body.innerHTML = ''; return; }
+  var rv = s27Team(st, nx.key), me = s27Team(st, 'independiente');
+  var R = auto.rival && s27Key(auto.rival.name) === nx.key ? auto.rival : null;
+  var pr = s27Predict(nx, st, fx);
+  var rvCond = nx.local ? 'visitante' : 'local'; // condición del RIVAL en este partido
+
+  // ── encabezado ──
+  hd.innerHTML = '<div class="s27-panel s27-rv-hero">' +
+    '<div><div class="s27-rv-eyebrow">' + s27FechaTxt(nx.fecha) + (nx.hora ? ' · ' + nx.hora + ' hs' : '') + ' · ' + s27Esc(nx.sede) + '</div>' +
+    '<div class="s27-rv-name">' + s27Esc(nx.rival) + '</div>' +
+    '<span class="s27-cond ' + (nx.local ? 'loc">🏠 IDSC LOCAL' : 'vis">✈️ IDSC VISITANTE') + '</span>' +
+    (rv ? '<span class="s27-rv-pill">' + rv.rank + '° · ' + rv.pg + '–' + rv.pp + '</span>' : '') + '</div>' +
+    (pr ? '<div class="s27-rv-proj"><span>PROYECCIÓN</span><b>' + Math.round(pr.eI) + '–' + Math.round(pr.eR) + '</b><em>' + s27Fmt(pr.p * 100, 0) + '% IDSC</em>' +
+      '<a onclick="showPage(\'pred2627\')">detalle →</a></div>' : '') + '</div>';
+
+  if (!rv) { body.innerHTML = '<div class="s27-warn">El rival todavía no figura en la tabla.</div>'; return; }
+  var html = '';
+  if (!R) html += '<div class="s27-warn"><b>Los partidos del rival se completan con la próxima corrida automática</b> (o corré el workflow a mano). Mientras tanto, el informe usa solo la tabla.</div>';
+
+  var games = R ? R.games : [];
+  var league = st.reduce(function(a, s){ a.pf += s.pf; a.pj += s.pj; return a; }, { pf: 0, pj: 0 });
+  var lgAvg = league.pj ? league.pf / league.pj : null;
+  var cond = games.filter(function(g){ return g.local === !nx.local; });
+  var last5 = games.slice(-5);
+  var close = games.filter(function(g){ return Math.abs(g.pts - g.opp) <= 5; });
+
+  // ── KPIs ──
+  html += '<div class="s27-kpis">' +
+    '<div class="s27-kpi"><b class="gold">' + rv.rank + '°</b><span>Posición</span></div>' +
+    '<div class="s27-kpi"><b>' + rv.pg + '–' + rv.pp + '</b><span>Récord (' + rv.pj + ' PJ)</span></div>' +
+    '<div class="s27-kpi"><b>' + s27Fmt(rv.pf / rv.pj, 1) + '</b><span>Pts a favor / PJ</span></div>' +
+    '<div class="s27-kpi"><b>' + s27Fmt(rv.pc / rv.pj, 1) + '</b><span>Pts en contra / PJ</span></div>' +
+    '<div class="s27-kpi"><b class="' + (rv.diff >= 0 ? 'green' : 'red') + '">' + s27Sign(rv.diff / rv.pj, 1) + '</b><span>Dif. / PJ</span></div>' +
+    '<div class="s27-kpi"><b>' + (cond.length ? s27Rec(cond) : '—') + '</b><span>Récord de ' + rvCond + '</span></div></div>';
+
+  // ── forma + condición ──
+  html += '<div class="s27-row2"><div class="s27-panel"><h4>FORMA · ÚLTIMOS 5</h4>' +
+    (last5.length ? last5.slice().reverse().map(function(g){
+      var w = g.pts > g.opp;
+      return '<div class="s27-res"><div class="s27-wl ' + (w ? 'w">G' : 'l">P') + '</div><div class="s27-res-date">' + s27Esc(g.fecha) + '</div>' +
+        '<div>' + (g.local ? 'vs ' : '@ ') + s27Esc(s27Name(g.rival)) + '</div><div class="s27-res-score">' + g.pts + '–' + g.opp + '</div></div>';
+    }).join('') : '<div class="s27-empty">Pendiente de la próxima corrida.</div>') + '</div>' +
+    '<div class="s27-panel"><h4>' + s27Esc(nx.rival) + ' DE ' + rvCond.toUpperCase() + '</h4>' +
+    (cond.length ? '<div class="s27-mini">' +
+      '<div><b>' + s27Rec(cond) + '</b><span>Récord</span></div>' +
+      '<div><b>' + s27Fmt(s27Avg(cond, function(g){ return g.pts; }), 1) + '</b><span>Pts a favor</span></div>' +
+      '<div><b>' + s27Fmt(s27Avg(cond, function(g){ return g.opp; }), 1) + '</b><span>Pts en contra</span></div>' +
+      '<div><b>' + s27Sign(s27Avg(cond, function(g){ return g.pts - g.opp; }), 1) + '</b><span>Dif. promedio</span></div></div>' +
+      '<div class="s27-empty" style="margin-top:.8rem;">Partidos cerrados (≤5 pts) en la temporada: ' + (close.length ? s27Rec(close) : 'ninguno') + '.</div>'
+      : '<div class="s27-empty">Pendiente de la próxima corrida.</div>') + '</div></div>';
+
+  // ── cuartos: rival vs IDSC ──
+  var rq = games.filter(function(g){ return g.cuartos && g.cuartos.length >= 4; });
+  var iq = s27Played(fx).filter(function(g){ return g.cuartos && g.cuartos.length >= 4; });
+  var qd = function(arr, q, a, b){ return s27Avg(arr, function(g){ return g.cuartos[q][0] - g.cuartos[q][1]; }); };
+  var qw = function(arr, q){ return arr.filter(function(g){ return g.cuartos[q][0] > g.cuartos[q][1]; }).length; };
+  var qcls = function(v){ return v == null ? '' : (v >= 0 ? 's27-up' : 's27-down'); };
+  html += '<div class="section-title" style="margin-top:.4rem;"><h3>POR CUARTOS</h3><div class="section-line"></div><div class="section-count">diferencia promedio por cuarto</div></div>' +
+    '<div class="s27-tablewrap" style="margin-bottom:1.6rem;"><table class="s27-table" style="min-width:560px;"><thead><tr><th>CUARTO</th><th>' + s27Esc(nx.rival) + '</th><th>GANÓ</th><th>IDSC</th><th>GANÓ</th></tr></thead><tbody>' +
+    [0, 1, 2, 3].map(function(q){
+      var a = rq.length ? qd(rq, q) : null, b = iq.length ? qd(iq, q) : null;
+      return '<tr><td>' + (q + 1) + '° cuarto</td><td class="' + qcls(a) + '">' + s27Sign(a, 1) + '</td><td>' + (rq.length ? qw(rq, q) + '/' + rq.length : '—') + '</td>' +
+        '<td class="' + qcls(b) + '">' + s27Sign(b, 1) + '</td><td>' + (iq.length ? qw(iq, q) + '/' + iq.length : '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  // ── cara a cara ──
+  var idscCond = s27Played(fx).filter(function(g){ return g.local === nx.local; });
+  var rows = [
+    ['Puntos a favor / PJ', me.pf / me.pj, rv.pf / rv.pj, lgAvg],
+    ['Puntos en contra / PJ', me.pc / me.pj, rv.pc / rv.pj, lgAvg],
+    ['Diferencia / PJ', me.diff / me.pj, rv.diff / rv.pj, 0],
+    ['% victorias', me.pct * 100, rv.pct * 100, 50],
+    ['Dif. últimos 5', s27Avg(s27Played(fx).slice(-5), function(g){ return g.idsc - g.rival_pts; }), last5.length ? s27Avg(last5, function(g){ return g.pts - g.opp; }) : null, null],
+    ['Dif. en esta condición', s27Avg(idscCond, function(g){ return g.idsc - g.rival_pts; }), cond.length ? s27Avg(cond, function(g){ return g.pts - g.opp; }) : null, null]
+  ];
+  html += '<div class="section-title"><h3>CARA A CARA</h3><div class="section-line"></div></div>' +
+    '<div class="s27-tablewrap" style="margin-bottom:1.6rem;"><table class="s27-table" style="min-width:560px;"><thead><tr><th>INDICADOR</th><th>IDSC</th><th>' + s27Esc(nx.rival) + '</th><th>PROMEDIO LIGA</th></tr></thead><tbody>' +
+    rows.map(function(r){
+      return '<tr><td>' + r[0] + '</td><td class="hi">' + s27Fmt(r[1], 1) + '</td><td>' + s27Fmt(r[2], 1) + '</td><td>' + (r[3] == null ? '—' : s27Fmt(r[3], 1)) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  // ── claves automáticas ──
+  var k = [];
+  if (rq.length >= 3) {
+    var qs = [0, 1, 2, 3].map(function(q){ return { q: q, r: qd(rq, q), i: iq.length ? qd(iq, q) : null }; });
+    var worst = qs.slice().sort(function(a, b){ return a.r - b.r; })[0], best = qs.slice().sort(function(a, b){ return b.r - a.r; })[0];
+    if (worst.r < 0) k.push('🎯 <b>' + (worst.q + 1) + '° cuarto:</b> ' + s27Esc(nx.rival) + ' lo pierde por ' + s27Fmt(-worst.r, 1) + ' de promedio' +
+      (worst.i != null ? (worst.i > 0 ? ', y es un cuarto fuerte de IDSC (' + s27Sign(worst.i, 1) + '): momento para despegarse.' : '. IDSC tampoco viene fuerte ahí (' + s27Sign(worst.i, 1) + ').') : '.'));
+    if (best.r > 0) k.push('⚠️ <b>Cuidado con el ' + (best.q + 1) + '° cuarto:</b> ' + s27Esc(nx.rival) + ' lo gana por ' + s27Fmt(best.r, 1) + ' de promedio' +
+      (best.i != null ? ' (IDSC ' + s27Sign(best.i, 1) + ').' : '.'));
+  }
+  if (cond.length >= 2) {
+    var cw = cond.filter(function(g){ return g.pts > g.opp; }).length, cpc = s27Avg(cond, function(g){ return g.opp; });
+    k.push((cw / cond.length < 0.5 ? '➕' : '➖') + ' De ' + rvCond + ' es <b>' + s27Rec(cond) + '</b> y recibe ' + s27Fmt(cpc, 1) + ' (' + s27Fmt(rv.pc / rv.pj, 1) + ' en general).');
+  }
+  if (lgAvg != null) {
+    var dd = rv.pc / rv.pj - lgAvg, od = rv.pf / rv.pj - lgAvg;
+    if (dd > 2) k.push('➕ Defensa: recibe ' + s27Fmt(rv.pc / rv.pj, 1) + ' por partido, ' + s27Fmt(dd, 1) + ' más que el promedio de la liga.');
+    else if (dd < -2) k.push('➖ Defensa sólida: recibe ' + s27Fmt(rv.pc / rv.pj, 1) + ', ' + s27Fmt(-dd, 1) + ' menos que el promedio de la liga.');
+    if (od > 2) k.push('⚠️ Ataque: anota ' + s27Fmt(rv.pf / rv.pj, 1) + ', ' + s27Fmt(od, 1) + ' por encima del promedio de la liga.');
+    else if (od < -2) k.push('➕ Ataque: anota ' + s27Fmt(rv.pf / rv.pj, 1) + ', ' + s27Fmt(-od, 1) + ' por debajo del promedio de la liga.');
+  }
+  if (games.length) {
+    var streak = 0, sw = null;
+    for (var i = games.length - 1; i >= 0; i--) { var w = games[i].pts > games[i].opp; if (sw === null) sw = w; if (w !== sw) break; streak++; }
+    if (streak >= 2) k.push((sw ? '⚠️ Llega con ' + streak + ' victorias seguidas.' : '➕ Llega con ' + streak + ' derrotas seguidas.'));
+  }
+  if (close.length >= 2) k.push('ℹ️ En partidos cerrados (≤5 pts) es <b>' + s27Rec(close) + '</b>' + (close.filter(function(g){ return g.pts > g.opp; }).length * 2 >= close.length ? ': sabe cerrar partidos.' : ': le cuesta cerrar partidos ajustados.'));
+  html += '<div class="section-title"><h3>CLAVES DEL PARTIDO</h3><div class="section-line"></div><div class="section-count">generadas automáticamente</div></div>' +
+    '<div class="s27-panel" style="margin-bottom:1.6rem;"><ul class="s27-factors">' +
+    (k.length ? k.map(function(x){ return '<li>' + x + '</li>'; }).join('') : '<li><small>Se completan cuando llegan los partidos del rival.</small></li>') + '</ul></div>';
+
+  // ── historial ──
+  var h2h = (R && R.h2h) || [];
+  html += '<div class="section-title"><h3>HISTORIAL vs IDSC</h3><div class="section-line"></div><div class="section-count">25/26 y 26/27</div></div>' +
+    '<div class="s27-panel" style="margin-bottom:1.6rem;">' + (h2h.length ? h2h.slice().reverse().map(function(g){
+      var iw = g.opp > g.pts; // desde el punto de vista de IDSC
+      return '<div class="s27-res"><div class="s27-wl ' + (iw ? 'w">G' : 'l">P') + '</div><div class="s27-res-date">' + s27Esc(g.fecha) + ' · ' + s27Esc(g.temporada) + '</div>' +
+        '<div>' + (g.local ? 'IDSC de visitante' : 'IDSC de local') + '</div><div class="s27-res-score">IDSC ' + g.opp + '–' + g.pts + '</div></div>';
+    }).join('') : '<div class="s27-empty">' + (R ? 'Sin enfrentamientos en 25/26 ni 26/27.' : 'Pendiente de la próxima corrida.') + '</div>') + '</div>';
+
+  // ── jugadores (pendiente) ──
+  html += '<div class="section-title"><h3>JUGADORES</h3><div class="section-line"></div></div>' +
+    '<div class="s27-warn"><b>Próximamente:</b> figuras del rival (puntos, rebotes, asistencias, porcentajes, IP10) y sus quintetos. ' +
+    'Se suman cuando el robot lea las planillas de la web de la liga.</div>';
+  body.innerHTML = html;
+}
+
+// Historial del modelo en la página de predicción
+function s27RenderModelHist() {
+  var el = document.getElementById('s27-pred-hist'); if (!el) return;
+  var pl = s27Played(s27Fixture()), rows = [], ok = 0;
+  pl.forEach(function(g){
+    var p = s27Proj(g); if (!p) return;
+    var hit = (p.p >= 0.5) === g.win; if (hit) ok++;
+    rows.push('<tr><td>' + s27FechaTxt(g.fecha) + '</td><td>' + (g.local ? 'vs ' : '@ ') + s27Esc(g.rival) + '</td><td>' + Math.round(p.pts_idsc) + '–' + Math.round(p.pts_rival) +
+      '</td><td>' + s27Fmt(p.p * 100, 0) + '%</td><td class="hi">' + g.idsc + '–' + g.rival_pts + '</td><td class="' + (hit ? 's27-up">✓ acertó' : 's27-down">✗ falló') + '</td></tr>');
+  });
+  el.innerHTML = '<div class="section-title" style="margin-top:1.6rem;"><h3>HISTORIAL DEL MODELO</h3><div class="section-line"></div><div class="section-count">' +
+    (rows.length ? 'acertó ' + ok + ' de ' + rows.length : 'desde el partido vs Racing') + '</div></div>' +
+    (rows.length ? '<div class="s27-tablewrap"><table class="s27-table" style="min-width:620px;"><thead><tr><th>FECHA</th><th>PARTIDO</th><th>PROYECCIÓN</th><th>% IDSC</th><th>RESULTADO</th><th>MODELO</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
+      : '<div class="s27-empty">La proyección de cada partido se guarda antes de jugarse. Después del partido aparece acá si el modelo acertó el ganador.</div>');
+}
+var s27RenderPred_base = s27RenderPred;
+s27RenderPred = function() { s27RenderPred_base(); s27RenderModelHist(); };
 </script>
 
 <!-- ── LNB PLAYER DATA ── -->

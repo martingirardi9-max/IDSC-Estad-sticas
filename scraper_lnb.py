@@ -1,27 +1,31 @@
 """
-IDSC Oliva - LNB Scraper v11
+IDSC Oliva - LNB Scraper v12
 365scores API — Fase regular Liga Nacional 2026/27
 
-Qué hace:
-  - Descarga la tabla de posiciones, los resultados de IDSC y el próximo partido.
-  - Escribe TODO en un único bloque JSON del index.html:
+Qué hace (dos veces por día, desde GitHub Actions):
+  - Tabla de posiciones, resultados de IDSC (con parciales por cuarto) y próximo partido.
+  - PRÓXIMO RIVAL: sus resultados de la temporada (con parciales), local/visitante
+    e historial contra IDSC. Alimenta la página "Próximo rival" del dashboard.
+  - PROYECCIONES: guarda la proyección de cada partido ANTES de jugarse, para que
+    después el dashboard muestre si el modelo acertó.
+  Todo se escribe en un único bloque JSON del index.html:
         <!-- S27-AUTO-START --> <script id="s27-auto" ...>{...}</script> <!-- S27-AUTO-END -->
-    La página 26/27 lo lee y dibuja inicio, tabla y resultados.
-  - No toca ninguna otra parte del HTML: la temporada 2025/26 queda congelada como archivo.
+  No toca ninguna otra parte del HTML: la temporada 2025/26 queda congelada.
 
 Protecciones:
-  - Si la API falla o devuelve la tabla vacía, se conservan los datos anteriores.
-  - Si la API devuelve MENOS partidos jugados para IDSC que lo guardado, no pisa la tabla.
-  - Los resultados se acumulan por id de partido (el endpoint de resultados solo trae los últimos).
-  - Solo considera partidos desde SEASON_START (evita mezclar con 2025/26).
-  - Parciales por cuarto: los intenta leer del detalle de cada partido. Solo se guardan
-    si la suma de los cuartos coincide EXACTO con el resultado final.
-  - La posición en la tabla la calcula el dashboard (por % de victorias, como la LNB):
-    el campo "position" de 365scores no sigue ese criterio.
+  - Si la API falla o devuelve datos vacíos, se conservan los datos anteriores.
+  - Si la API trae MENOS partidos jugados para IDSC que lo guardado, no pisa la tabla.
+  - Los resultados se acumulan por id de partido.
+  - Parciales por cuarto: solo se guardan si suman EXACTO el resultado final.
+  - Un partido cuenta como terminado si 365 lo marca así, o si no está en vivo y empezó
+    hace más de 2,5 h (resultados) / 4 h (otros endpoints).
+  - La proyección de un partido se congela al empezar: nunca se recalcula después.
+  - La posición la calcula el dashboard (por % de victorias, como la LNB).
 
 Uso local de prueba:  python scraper_lnb.py --dry-run   (no escribe el archivo)
 """
 import json
+import math
 import re
 import sys
 from datetime import datetime, timezone, timedelta
@@ -29,11 +33,17 @@ from datetime import datetime, timezone, timedelta
 import requests
 
 SEASON_LABEL  = '2026/27'
-SEASON_START  = '2026-09-01'     # fecha ISO mínima de partidos de esta temporada
+SEASON_START  = '2026-09-01'     # partidos de esta temporada
+H2H_START     = '2025-09-01'     # historial vs IDSC: esta temporada y la anterior
 COMPETITION   = 403              # Liga Nacional en 365scores
 IDSC_ID       = 72002            # competitor id de Independiente de Oliva
 IDSC_KEYWORDS = ['independiente', 'oliva', 'idsc']
 HTML_PATH     = 'index.html'
+
+# Modelo de proyección (mismo que el dashboard)
+W_SEASON, W_LAST5 = 0.7, 0.3
+HOME_ADJ = 1.75                  # por equipo: 3,5 pts de diferencia
+SD_MARGIN = 11.5
 
 AR_TZ = timezone(timedelta(hours=-3))
 BASE  = 'https://webws.365scores.com/web'
@@ -82,7 +92,7 @@ def score(c):
 
 def get_json(url):
     r = requests.get(url, headers=HEADERS, timeout=20)
-    print(f'  GET {url.split("/web/")[1][:60]}... HTTP {r.status_code}')
+    print(f'  GET {url.split("/web/")[1][:70]}... HTTP {r.status_code}')
     r.raise_for_status()
     return r.json()
 
@@ -95,9 +105,11 @@ def get_standings():
         rows = data['standings'][0]['rows']
         out = []
         for row in rows:
+            comp = row.get('competitor', {}) or {}
             out.append({
                 'pos':  int(row.get('position', 0) or 0),
-                'team': row.get('competitor', {}).get('name', '?'),
+                'team': comp.get('name', '?'),
+                'id':   comp.get('id'),
                 'pj':   int(row.get('gamePlayed', 0) or 0),
                 'pg':   int(row.get('gamesWon', 0) or 0),
                 'pp':   int(row.get('gamesLost', 0) or 0),
@@ -110,12 +122,13 @@ def get_standings():
         return None
 
 
-def get_idsc_games():
-    """Devuelve (resultados_terminados, proximo_partido) de IDSC en la temporada."""
+def fetch_games(competitor_id, league_current=False):
+    """Partidos de un equipo (resultados + actuales). Marca de qué endpoint vino cada uno."""
+    urls = [(f'{BASE}/games/results/?{COMMON}&competitions={COMPETITION}&competitors={competitor_id}', True),
+            (f'{BASE}/games/current/?{COMMON}&competitions={COMPETITION}&competitors={competitor_id}', False)]
+    if league_current:
+        urls.append((f'{BASE}/games/current/?{COMMON}&competitions={COMPETITION}', False))
     games, seen = [], set()
-    urls = [(f'{BASE}/games/results/?{COMMON}&competitions={COMPETITION}&competitors={IDSC_ID}', True),
-            (f'{BASE}/games/current/?{COMMON}&competitions={COMPETITION}&competitors={IDSC_ID}', False),
-            (f'{BASE}/games/current/?{COMMON}&competitions={COMPETITION}', False)]
     for url, from_results in urls:
         try:
             got = get_json(url).get('games', [])
@@ -127,50 +140,62 @@ def get_idsc_games():
                     games.append(g)
         except Exception as e:
             print(f'  ⚠️  Games error: {e}')
+    return games
 
-    now = datetime.now(timezone.utc)
+
+def game_view(g, is_team, now=None):
+    """Vista de un partido desde el punto de vista de un equipo, o None si no lo juega."""
+    now = now or datetime.now(timezone.utc)
+    home, away = g.get('homeCompetitor', {}) or {}, g.get('awayCompetitor', {}) or {}
+    if is_team(home):
+        local, me, rv = True, home, away
+    elif is_team(away):
+        local, me, rv = False, away, home
+    else:
+        return None
+    start = g.get('startTime', '') or ''
+    status, group = g.get('statusId', 0), g.get('statusGroup', 0)
+    s_me, s_rv = score(me), score(rv)
+    has_score = s_me >= 0 and s_rv >= 0 and (s_me + s_rv) > 0
+    dt = to_ar(start)
+    hours_ago = (now - dt).total_seconds() / 3600 if dt else 0
+    explicit = group == 4 or status == 5
+    finished = has_score and (explicit or (group != 3 and hours_ago > 2.5 and (g.get('_from_results') or hours_ago > 4)))
+    return {
+        'id': g.get('id'), 'date': start, 'fecha': fecha_corta(start),
+        'rival': rv.get('name', '?'), 'rival_id': rv.get('id'), 'local': local,
+        'pts': s_me, 'opp': s_rv, 'finished': finished,
+        'upcoming': (not finished) and hours_ago < 3, 'status': status, 'group': group,
+    }
+
+
+def get_idsc_games():
+    """Devuelve (resultados_terminados, proximo_partido) de IDSC en la temporada."""
+    is_me = lambda c: c.get('id') == IDSC_ID or is_idsc(c.get('name', ''))
     results, upcoming = [], []
-    for g in games:
-        home, away = g.get('homeCompetitor', {}), g.get('awayCompetitor', {})
-        hn, an = home.get('name', ''), away.get('name', '')
-        if not (is_idsc(hn) or is_idsc(an)):
+    for g in fetch_games(IDSC_ID, league_current=True):
+        v = game_view(g, is_me)
+        if not v or v['date'][:10] < SEASON_START:
             continue
-        start = g.get('startTime', '') or ''
-        if start[:10] < SEASON_START:
-            continue
-        local = is_idsc(hn)
-        me, rv = (home, away) if local else (away, home)
-        status, group = g.get('statusId', 0), g.get('statusGroup', 0)
-        s_me, s_rv = score(me), score(rv)
-        has_score = s_me >= 0 and s_rv >= 0 and (s_me + s_rv) > 0
-        dt = to_ar(start)
-        hours_ago = (now - dt).total_seconds() / 3600 if dt else 0
-        # Terminado: 365 lo marca como finalizado (statusGroup 4 / statusId 5), o
-        # no está en vivo y empezó hace más de 2,5 h (resultados) / 4 h (otros endpoints).
-        explicit = group == 4 or status == 5
-        finished = has_score and (explicit or (group != 3 and hours_ago > 2.5 and (g['_from_results'] or hours_ago > 4)))
-        print(f'    IDSC vs {rv.get("name", "?")} {start[:10]} statusId={status} statusGroup={group} '
-              f'{s_me}-{s_rv} -> {"terminado" if finished else "pendiente"}')
-        if finished:
-            results.append({
-                'id': g.get('id'), 'date': start, 'fecha': fecha_corta(start),
-                'rival': rv.get('name', '?'), 'local': local,
-                'idsc': s_me, 'rival_pts': s_rv,
-            })
-        elif hours_ago < 3:
-            upcoming.append({'date': start, 'rival': rv.get('name', '?'), 'local': local,
-                             'fecha': fecha_corta(start, with_time=True)})
+        print(f'    IDSC vs {v["rival"]} {v["date"][:10]} statusId={v["status"]} statusGroup={v["group"]} '
+              f'{v["pts"]}-{v["opp"]} -> {"terminado" if v["finished"] else "pendiente"}')
+        if v['finished']:
+            results.append({'id': v['id'], 'date': v['date'], 'fecha': v['fecha'], 'rival': v['rival'],
+                            'rival_id': v['rival_id'], 'local': v['local'], 'idsc': v['pts'], 'rival_pts': v['opp']})
+        elif v['upcoming']:
+            upcoming.append({'id': v['id'], 'date': v['date'], 'rival': v['rival'], 'rival_id': v['rival_id'],
+                             'local': v['local'], 'fecha': fecha_corta(v['date'], with_time=True)})
     upcoming.sort(key=lambda x: x['date'])
     return results, (upcoming[0] if upcoming else None)
 
 
 def parse_quarters(game, local):
-    """Devuelve [[idsc, rival], ...] por período (Q1..Q4 y alargues) o None."""
-    stages = game.get('stages') or []
+    """Devuelve [[equipo, rival], ...] por período (Q1..Q4 y alargues) o None."""
     out = []
-    for st in stages:
+    for st in game.get('stages') or []:
         name = f"{st.get('name', '')} {st.get('shortName', '')}".lower()
-        if not any(k in name for k in ('quarter', 'cuarto', 'q1', 'q2', 'q3', 'q4', '1q', '2q', '3q', '4q', 'ot', 'overtime', 'prórroga', 'suplementario')):
+        if not any(k in name for k in ('quarter', 'cuarto', 'q1', 'q2', 'q3', 'q4', '1q', '2q', '3q', '4q',
+                                        'ot', 'overtime', 'prórroga', 'suplementario')):
             continue
         if any(k in name for k in ('half', 'mitad', 'total', 'final')):
             continue
@@ -185,15 +210,14 @@ def parse_quarters(game, local):
     return out if len(out) >= 4 else None
 
 
-def add_quarters(results, prev_results, max_calls=12):
-    """Completa 'cuartos' en los resultados que no los tengan (validando contra el final)."""
-    prev_q = {r['id']: r.get('cuartos') for r in prev_results or [] if r.get('cuartos')}
+def add_quarters(items, cache, pts_key, opp_key, max_calls=16, label=''):
+    """Completa 'cuartos' (validados contra el final). cache: {id: cuartos} de corridas previas."""
     calls = 0
-    for r in results:
+    for r in items:
         if r.get('cuartos'):
             continue
-        if prev_q.get(r['id']):
-            r['cuartos'] = prev_q[r['id']]
+        if cache.get(r['id']):
+            r['cuartos'] = cache[r['id']]
             continue
         if calls >= max_calls:
             break
@@ -201,13 +225,93 @@ def add_quarters(results, prev_results, max_calls=12):
         try:
             g = get_json(f'{BASE}/game/?{COMMON}&gameId={r["id"]}').get('game', {})
             q = parse_quarters(g, r['local'])
-            if q and sum(x[0] for x in q) == r['idsc'] and sum(x[1] for x in q) == r['rival_pts']:
+            if q and sum(x[0] for x in q) == r[pts_key] and sum(x[1] for x in q) == r[opp_key]:
                 r['cuartos'] = q
-                print(f'  Cuartos vs {r["rival"]}: {q}')
+                print(f'  Cuartos {label} vs {r["rival"]}: {q}')
             else:
-                print(f'  Cuartos vs {r["rival"]}: no disponibles o no cierran con el final')
+                print(f'  Cuartos {label} vs {r["rival"]}: no disponibles o no cierran con el final')
         except Exception as e:
             print(f'  ⚠️  Cuartos error ({r["rival"]}): {e}')
+
+
+def find_rival_id(nxt, standings):
+    if nxt.get('rival_id'):
+        return nxt['rival_id']
+    name = (nxt.get('rival') or '').lower()
+    for s in standings or []:
+        if s.get('id') and s['team'].lower() == name:
+            return s['id']
+    return None
+
+
+def get_rival(nxt, standings, prev_rival):
+    """Temporada del próximo rival + historial vs IDSC."""
+    rid = find_rival_id(nxt, standings)
+    if not rid:
+        print('  ⚠️  No se pudo identificar el id del rival')
+        return prev_rival if prev_rival and prev_rival.get('name') == nxt.get('rival') else None
+    is_rival = lambda c: c.get('id') == rid
+    games, h2h = [], []
+    for g in fetch_games(rid):
+        v = game_view(g, is_rival)
+        if not v or not v['finished'] or v['date'][:10] < H2H_START:
+            continue
+        item = {'id': v['id'], 'date': v['date'], 'fecha': v['fecha'], 'rival': v['rival'],
+                'local': v['local'], 'pts': v['pts'], 'opp': v['opp']}
+        if is_idsc(v['rival']) or v['rival_id'] == IDSC_ID:
+            h2h.append(dict(item, temporada='2026/27' if v['date'][:10] >= SEASON_START else '2025/26'))
+        if v['date'][:10] >= SEASON_START:
+            games.append(item)
+    games.sort(key=lambda x: x['date'])
+    h2h.sort(key=lambda x: x['date'])
+    if not games and prev_rival and prev_rival.get('id') == rid:
+        print('  ⚠️  Sin partidos del rival en la respuesta: se conservan los anteriores')
+        return prev_rival
+    cache = {}
+    if prev_rival and prev_rival.get('id') == rid:
+        cache = {x['id']: x.get('cuartos') for x in prev_rival.get('games', []) if x.get('cuartos')}
+    add_quarters(games, cache, 'pts', 'opp', label='rival')
+    print(f'  Rival {nxt.get("rival")}: {len(games)} partidos en la temporada, {len(h2h)} vs IDSC')
+    return {'id': rid, 'name': nxt.get('rival'), 'games': games, 'h2h': h2h,
+            'updated': datetime.now(AR_TZ).strftime('%d/%m/%Y %H:%M')}
+
+
+# ── Proyección (mismo modelo que el dashboard) ────────────────────────────────
+
+def project(nxt, standings, results):
+    me = next((s for s in standings or [] if is_idsc(s['team'])), None)
+    rid = nxt.get('rival_id')
+    rv = next((s for s in standings or [] if (rid and s.get('id') == rid) or s['team'] == nxt.get('rival')), None)
+    if not me or not rv or not me['pj'] or not rv['pj']:
+        return None
+    last = sorted(results, key=lambda r: r['date'])[-5:]
+    s_pf, s_pc = me['pf'] / me['pj'], me['pc'] / me['pj']
+    l_pf = sum(r['idsc'] for r in last) / len(last) if last else s_pf
+    l_pc = sum(r['rival_pts'] for r in last) / len(last) if last else s_pc
+    off_i, def_i = W_SEASON * s_pf + W_LAST5 * l_pf, W_SEASON * s_pc + W_LAST5 * l_pc
+    off_r, def_r = rv['pf'] / rv['pj'], rv['pc'] / rv['pj']
+    h = HOME_ADJ if nxt['local'] else -HOME_ADJ
+    e_i, e_r = (off_i + def_r) / 2 + h, (off_r + def_i) / 2 - h
+    p = 0.5 * (1 + math.erf((e_i - e_r) / SD_MARGIN / math.sqrt(2)))
+    return {'pts_idsc': round(e_i, 1), 'pts_rival': round(e_r, 1), 'p': round(p, 3)}
+
+
+def update_projections(prev_proj, nxt, standings, results):
+    """Guarda/actualiza la proyección del próximo partido mientras no haya empezado."""
+    proj = dict(prev_proj or {})
+    if nxt and nxt.get('id') is not None:
+        dt = to_ar(nxt['date'])
+        started = dt and datetime.now(timezone.utc) >= dt
+        key = str(nxt['id'])
+        if not started:
+            pr = project(nxt, standings, results)
+            if pr:
+                proj[key] = dict(pr, date=nxt['date'], rival=nxt['rival'], local=nxt['local'],
+                                 calculada=datetime.now(AR_TZ).strftime('%d/%m/%Y %H:%M'))
+                print(f'  Proyección vs {nxt["rival"]}: {pr["pts_idsc"]}-{pr["pts_rival"]} ({pr["p"] * 100:.0f}%)')
+        elif key in proj:
+            print(f'  Proyección vs {nxt["rival"]} congelada (el partido ya empezó)')
+    return proj
 
 
 # ── HTML ──────────────────────────────────────────────────────────────────────
@@ -226,8 +330,6 @@ def read_block(content):
 def merge(prev, standings, results, nxt):
     out = dict(prev)
     out['season'] = SEASON_LABEL
-
-    # Tabla: no retroceder si la API trae menos PJ de IDSC que lo guardado
     if standings:
         def idsc_pj(st):
             return next((r['pj'] for r in st if is_idsc(r['team'])), 0)
@@ -235,14 +337,10 @@ def merge(prev, standings, results, nxt):
             out['standings'] = standings
         else:
             print('  ⚠️  La API trae menos PJ de IDSC que lo guardado: se conserva la tabla anterior')
-
-    # Resultados: acumular por id
     by_id = {r['id']: r for r in (prev.get('results') or []) if r.get('id') is not None}
     for r in results:
         by_id[r['id']] = r
     out['results'] = sorted(by_id.values(), key=lambda r: r.get('date', ''))
-
-    # Próximo partido: si no se encontró, se limpia solo si ya pasó
     if nxt:
         out['next'] = nxt
     else:
@@ -250,7 +348,6 @@ def merge(prev, standings, results, nxt):
         dt = to_ar(old['date']) if old and old.get('date') else None
         if not dt or (datetime.now(timezone.utc) - dt).total_seconds() > 3 * 3600:
             out['next'] = None
-
     out['updated'] = datetime.now(AR_TZ).strftime('%d/%m/%Y %H:%M')
     return out
 
@@ -264,7 +361,7 @@ def write_block(content, data):
 
 
 def main(dry_run=False):
-    print(f'🏀 IDSC Oliva - LNB Scraper v11 ({SEASON_LABEL}) - {datetime.now(AR_TZ):%d/%m/%Y %H:%M}')
+    print(f'🏀 IDSC Oliva - LNB Scraper v12 ({SEASON_LABEL}) - {datetime.now(AR_TZ):%d/%m/%Y %H:%M}')
     print('─' * 50)
     with open(HTML_PATH, encoding='utf-8') as f:
         content = f.read()
@@ -276,14 +373,27 @@ def main(dry_run=False):
 
     print('Partidos de IDSC...')
     results, nxt = get_idsc_games()
-    print(f'  {len(results)} resultados nuevos/actualizados')
+    prev_q = {r['id']: r.get('cuartos') for r in prev.get('results') or [] if r.get('cuartos')}
+    add_quarters(results, prev_q, 'idsc', 'rival_pts', label='IDSC')
+    print(f'  {len(results)} resultados')
     print(f'  Próximo: {nxt["rival"]} ({"L" if nxt["local"] else "V"}) {nxt["fecha"]}' if nxt else '  Próximo: no encontrado')
 
-    add_quarters(results, prev.get('results'))
     data = merge(prev, standings, results, nxt)
-    me = next((r for r in data.get('standings') or [] if is_idsc(r['team'])), None)
+    st_now = data.get('standings') or []
+
+    print('Próximo rival...')
+    if data.get('next'):
+        try:
+            data['rival'] = get_rival(data['next'], st_now, prev.get('rival'))
+        except Exception as e:
+            print(f'  ⚠️  Rival error: {e} (se conserva lo anterior)')
+            data['rival'] = prev.get('rival')
+    print('Proyecciones...')
+    data['proyecciones'] = update_projections(prev.get('proyecciones'), data.get('next'), st_now, data.get('results') or [])
+
+    me = next((r for r in st_now if is_idsc(r['team'])), None)
     if me:
-        print(f'  IDSC: {me["pos"]}° · {me["pg"]}-{me["pp"]} · {me["pf"]}-{me["pc"]}')
+        print(f'  IDSC: {me["pg"]}-{me["pp"]} · {me["pf"]}-{me["pc"]}')
 
     new_content = write_block(content, data)
     if dry_run:
