@@ -2433,6 +2433,7 @@ function sctSwitchTab(tab) {
       + '— Si pregunta sobre un jugador de IDSC, podés mencionar que ya es del plantel propio\n'
       + '— Respuestas cortas (3–5 líneas) para consultas simples; más extensas para análisis de mercado\n'
       + '— No inventes datos: usá solo los que están en el contexto\n\n'
+      + (typeof IDSC_FORMATO !== 'undefined' ? IDSC_FORMATO + '\n' : '')
       + 'DATOS:\n' + scoutBuildContext();
   }
 
@@ -2448,9 +2449,8 @@ function sctSwitchTab(tab) {
     var bubble = document.createElement('div');
     bubble.className = 'chat-bubble';
     if (role === 'assistant') bubble.style.borderColor = 'rgba(46,204,113,.18)';
-    bubble.innerHTML = (text||'')
+    bubble.innerHTML = role === 'assistant' && typeof idscMd === 'function' ? idscMd(text) : String(text||'')
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
       .replace(/\n/g,'<br>');
     wrap.appendChild(avatar);
     wrap.appendChild(bubble);
@@ -9579,11 +9579,11 @@ function s27ChatContext() {
     if (up.length) L.push('Siguientes: ' + up.map(function(g){ var p = s27Predict(g, st, fx); return g.fecha + ' ' + (g.local ? 'L' : 'V') + ' ' + g.rival + (p ? ' ' + Math.round(p.p * 100) + '%' : ''); }).join(' | '));
   }
   var rows = (P.jugadores || []).filter(function(p){ return p.pj > 0; });
-  L.push('\nPLANTEL 26/27 por partido (jugador PJ MIN PTS RT AST REC PERD TS% IP10-temporada):');
+  L.push('\nPLANTEL IDSC 26/27 (promedios por partido; IP10 de la temporada):');
   rows.forEach(function(p){
     var fga = p.t2[1] + p.t3[1] + 0.44 * p.tl[1], ts = fga ? p.pts / (2 * fga) * 100 : null, ip = s27IP10(p);
-    L.push(p.n + ' ' + p.pj + ' ' + f1(p.min / p.pj) + ' ' + f1(p.pts / p.pj) + ' ' + f1((p.ro + p.rd) / p.pj) + ' ' + f1(p.ast / p.pj) + ' ' + f1(p.rec / p.pj) + ' ' +
-      (p.perd != null ? f1(p.perd / p.pj) : '-') + ' ' + f1(ts) + ' ' + (ip != null ? f1(ip) : '-') + (p.min < 50 ? ' (muestra chica)' : ''));
+    L.push('- ' + p.n + ': ' + p.pj + ' PJ, ' + f1(p.min / p.pj) + ' min, ' + f1(p.pts / p.pj) + ' pts, ' + f1((p.ro + p.rd) / p.pj) + ' reb (' + f1(p.ro / p.pj) + ' of.), ' + f1(p.ast / p.pj) + ' ast, ' + f1(p.rec / p.pj) + ' rec, ' +
+      (p.perd != null ? f1(p.perd / p.pj) : '-') + ' pérd, TS% ' + f1(ts) + ', IP10 ' + (ip != null ? f1(ip) : '-') + (p.min < 50 ? ' (muestra chica)' : ''));
   });
   var d = s27IPSeries(fx);
   if (d.games.length) {
@@ -9608,18 +9608,69 @@ function s27ChatSystem() {
     'Advertí cuando la muestra sea chica. Respuestas cortas para preguntas simples; análisis más largos solo si te los piden. ' +
     'Si te piden una alerta de cancha, usá formato breve con emojis (📊🔴🟡🟢🔵⚡) y acciones concretas.\n' +
     'IP10 = (PTS + AST×1,3 + RO×1,3 + RD×1,1 + REC×1,4 + TAP×1,3 − PERD×1,3 + FREC×0,7 − FCOM×0,6) cada 10 minutos.\n' +
-    'Hoy es ' + s27Today() + '.\n\nDATOS 26/27:\n' + s27ChatContext();
+    'Hoy es ' + s27Today() + '.\n\n' + IDSC_FORMATO + '\nDATOS 26/27:\n' + s27ChatContext();
 }
 function s27ChatAppend(role, text, id) {
   var box = document.getElementById('s27-chat-box'); if (!box) return;
   var w = document.createElement('div'); w.className = 'chat-msg chat-msg-' + (role === 'user' ? 'user' : 'assistant'); if (id) w.id = id;
   var av = document.createElement('div'); av.className = 'chat-avatar ' + (role === 'user' ? 'chat-avatar-user' : 'chat-avatar-scout'); av.textContent = role === 'user' ? 'T' : '🏀';
   var b = document.createElement('div'); b.className = 'chat-bubble';
-  b.innerHTML = String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  b.innerHTML = role === 'assistant' && !id ? idscMd(text) : String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
   w.appendChild(av); w.appendChild(b); box.appendChild(w); box.scrollTop = box.scrollHeight;
 }
 function s27ChatSug(btn) { var i = document.getElementById('s27-chat-input'); i.value = btn.textContent.trim(); i.focus(); }
 function s27ChatClear() { S27C.history = []; var b = document.getElementById('s27-chat-box'); if (b) b.innerHTML = ''; s27ChatAppend('assistant', 'Chat reiniciado. ¿Qué analizamos?'); }
+/* === Formato prolijo de respuestas IA (v12) === */
+function idscMd(text) {
+  var esc = function(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  var inl = function(t){ return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\u0001/g,'<br>'); };
+  var src = String(text || '').replace(/\r/g, '').split('\n').map(function(l){ return /^\s*\|/.test(l) ? l.replace(/<br\s*\/?>/gi, '\u0001') : l.replace(/<br\s*\/?>/gi, '\n'); }).join('\n');
+  var lines = src.split('\n'), out = [], list = null, i = 0;
+  var close = function(){ if (list) { out.push('</' + list + '>'); list = null; } };
+  while (i < lines.length) {
+    var ln = lines[i], t = ln.trim();
+    if (/^\|.*\|$/.test(t) && i + 1 < lines.length && /^\|?\s*:?-{2,}/.test(lines[i + 1].trim())) {
+      close();
+      var cells = function(r){ return r.trim().replace(/^\||\|$/g, '').split('|').map(function(c){ return c.trim(); }); };
+      var h = cells(t); i += 2; var rows = [];
+      while (i < lines.length && /^\|.*\|$/.test(lines[i].trim())) { rows.push(cells(lines[i])); i++; }
+      out.push('<div class="ia-tw"><table class="ia-t"><thead><tr>' + h.map(function(c){ return '<th>' + inl(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + inl(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>');
+      continue;
+    }
+    var m;
+    if (!t) { close(); i++; continue; }
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) { close(); i++; continue; }
+    if ((m = t.match(/^(#{1,4})\s+(.*)$/))) { close(); out.push('<div class="ia-h">' + inl(m[2].replace(/\*\*/g, '')) + '</div>'); i++; continue; }
+    if ((m = t.match(/^[-*•]\s+(.*)$/))) { if (list !== 'ul') { close(); out.push('<ul class="ia-l">'); list = 'ul'; } out.push('<li>' + inl(m[1]) + '</li>'); i++; continue; }
+    if ((m = t.match(/^\d+[.)]\s+(.*)$/))) { if (list !== 'ol') { close(); out.push('<ol class="ia-l">'); list = 'ol'; } out.push('<li>' + inl(m[1]) + '</li>'); i++; continue; }
+    close(); out.push('<p class="ia-p">' + inl(t) + '</p>'); i++;
+  }
+  close();
+  return out.join('');
+}
+(function(){
+  var css = '.chat-bubble .ia-h{font-weight:800;font-size:.95em;color:#f5c518;margin:12px 0 4px;letter-spacing:.2px}' +
+    '.chat-bubble .ia-h:first-child{margin-top:0}' +
+    '.chat-bubble .ia-p{margin:0 0 6px;line-height:1.5}' +
+    '.chat-bubble .ia-l{margin:2px 0 8px;padding-left:20px;line-height:1.5}.chat-bubble .ia-l li{margin:3px 0}' +
+    '.chat-bubble .ia-tw{overflow-x:auto;margin:6px 0 10px}' +
+    '.chat-bubble .ia-t{border-collapse:collapse;font-size:.88em;min-width:100%}' +
+    '.chat-bubble .ia-t th{background:rgba(245,197,24,.12);color:#f5c518;text-align:left;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.15);white-space:nowrap}' +
+    '.chat-bubble .ia-t td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}' +
+    '.chat-bubble code{background:rgba(255,255,255,.08);padding:1px 4px;border-radius:4px}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+})();
+var IDSC_FORMATO = 'FORMATO DE RESPUESTA (obligatorio):\n' +
+  '- Empezá con una línea de resumen en negrita (la conclusión principal).\n' +
+  '- Después, como máximo 3 o 4 secciones con título "### Título corto" y debajo viñetas "- ".\n' +
+  '- Cada viñeta: una sola idea, máximo 1-2 renglones, con el dato concreto y su unidad (ej: "12,3 pts/pj", "IP10 9,0", "+29 en 28,9 min").\n' +
+  '- Escribí los nombres de jugadores en negrita. No repitas el mismo dato en dos lugares.\n' +
+  '- NO uses tablas salvo que te pidan comparar varios jugadores o equipos; si usás una, máximo 4 columnas y sin texto largo en las celdas.\n' +
+  '- NO uses <br>, HTML ni separadores "---".\n' +
+  '- Terminá con "### Clave" y 1 a 3 viñetas accionables para el cuerpo técnico.\n' +
+  '- Extensión: hasta ~180 palabras, salvo que pidan un análisis completo.\n' +
+  '- Solo mencioná jugadores y números que aparezcan en los DATOS; si algo no está, decilo en una línea.\n';
 /* === Groq: modelo con respaldo automático (v11) === */
 var IDSC_GROQ_MODELS = ['openai/gpt-oss-120b', 'qwen/qwen3.6-27b', 'openai/gpt-oss-20b'];
 async function idscGroqChat(messages, temperature) {
@@ -9806,8 +9857,8 @@ s27ChatContext = function() {
       var ps = s27Liga()._players.filter(function(p){ return String(p.eq) === String(rt.id) && p.min >= 50; })
         .sort(function(a, b){ return b.min - a.min; }).slice(0, 10);
       var f1 = function(v){ return Math.round(v * 10) / 10; };
-      out += '\n\nJUGADORES DEL PRÓXIMO RIVAL (jugador PJ MIN PTS RT AST T3m/a TLa PERD FCOM IP10, por partido):\n' + ps.map(function(p){
-        var g = p.pj; return p.n + ' ' + g + ' ' + f1(p.min / g) + ' ' + f1(p.pts / g) + ' ' + f1((p.ro + p.rd) / g) + ' ' + f1(p.ast / g) + ' ' + f1(p.t3m / g) + '/' + f1(p.t3a / g) + ' ' + f1(p.tla / g) + ' ' + f1(p.perd / g) + ' ' + f1(p.fcom / g) + ' ' + f1(s27IPliga(p));
+      out += '\n\nJUGADORES DEL PRÓXIMO RIVAL (' + nx.rival + ', promedios por partido):\n' + ps.map(function(p){
+        var g = p.pj; return '- ' + p.n + ': ' + g + ' PJ, ' + f1(p.min / g) + ' min, ' + f1(p.pts / g) + ' pts, ' + f1((p.ro + p.rd) / g) + ' reb, ' + f1(p.ast / g) + ' ast, triples ' + f1(p.t3m / g) + '/' + f1(p.t3a / g) + ', ' + f1(p.tla / g) + ' TL intentados, ' + f1(p.perd / g) + ' pérd, ' + f1(p.fcom / g) + ' faltas, IP10 ' + f1(s27IPliga(p));
       }).join('\n');
     }
   } catch (e) {}
