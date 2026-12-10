@@ -1,3 +1,8 @@
 # Links de partidos de IDSC en laliganacional.com.ar (uno por línea).
 # El robot carga planilla, cuartos, IP10 y quintetos de cada uno, y saltea los ya cargados.
 # Las líneas que empiezan con # se ignoran.
+https://www.laliganacional.com.ar/laliga/partido/v2NHjwxAMPRrHyfYZW2BxvJA14nhZ9xR3zUzg-RspZBRgIdFLVyulBrQ==/obera-vs-independiente-o
+https://www.laliganacional.com.ar/laliga/partido/v2XbN3Mt_4aFIat3PZqNYLC2FPQqMDquKG5i0SgTmOtHAUJuSK1R1liw==/independiente-o-vs-ferro
+https://www.laliganacional.com.ar/laliga/partido/v21W2Ip0V3_bDplK9a_IO7tNekL959vu_Ul5KraXQhPzXT05PUYKqktQ==/independiente-o-vs-lanus
+https://www.laliganacional.com.ar/laliga/partido/v28HE1JG0vsQ7NLHBKGt561uq7dyQ2eALgD4f9PWRDSTAFrlfxN--VRQ==/independiente-o-vs-gimnasia-cr
+https://www.laliganacional.com.ar/laliga/partido/v21m137eET4HgGjBaW9SWv9UI643MTnsX2TKEeHRcyGW1pDu91_pa0Ug==/independiente-o-vs-san-lorenzo
