@@ -2302,7 +2302,7 @@ body.season-2526 #archive-banner{display:block;}
         <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;">
           <span style="display:inline-flex;align-items:center;gap:.35rem;font-family:'DM Mono',monospace;font-size:.58rem;color:#4AE382;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.25);padding:.25rem .7rem;border-radius:20px;">
             <span style="width:6px;height:6px;background:#4AE382;border-radius:50%;display:inline-block;animation:pulse 2s infinite;"></span>
-            Groq · llama-3.3-70b · LNB 25/26
+            Groq · gpt-oss-120b · LNB 25/26
           </span>
           <span style="font-family:'DM Mono',monospace;font-size:.56rem;color:var(--muted);">Stats, comparaciones, oportunidades de mercado, FIT 26/27</span>
         </div>
@@ -2338,7 +2338,7 @@ body.season-2526 #archive-banner{display:block;}
           </div>
         </div>
         <div style="font-family:'DM Mono',monospace;font-size:.56rem;color:var(--muted);margin-top:.5rem;text-align:center;">
-          Enter para enviar · Shift+Enter para nueva línea · Powered by Groq · llama-3.3-70b-versatile
+          Enter para enviar · Shift+Enter para nueva línea · Powered by Groq · gpt-oss-120b
         </div>
       </div>
     </div>
@@ -2528,21 +2528,9 @@ function sctSwitchTab(tab) {
       var messages = [{role:'system', content: scoutBuildSystemPrompt()}]
         .concat(scoutHistory);
 
-      var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + (window.IDSC_GROQ_KEY || GROQ_KEY)
-        },
-        body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
-          messages: messages,
-          max_tokens: 900,
-          temperature: 0.4
-        })
-      });
-
-      var data = await res.json();
+      var r = await idscGroqChat(messages, 0.4);
+      var res = { ok: r.ok, status: r.status };
+      var data = r.data || {};
 
       if (!res.ok || data.error) {
         scoutRemoveTyping(typingId);
@@ -2552,9 +2540,7 @@ function sctSwitchTab(tab) {
         return;
       }
 
-      var reply = data.choices && data.choices[0] && data.choices[0].message
-        ? data.choices[0].message.content
-        : '❓ Sin respuesta del modelo.';
+      var reply = r.reply || '❓ Sin respuesta del modelo.';
 
       scoutHistory.push({role:'assistant', content:reply});
       if (scoutHistory.length > 20) scoutHistory = scoutHistory.slice(-20);
@@ -9634,6 +9620,36 @@ function s27ChatAppend(role, text, id) {
 }
 function s27ChatSug(btn) { var i = document.getElementById('s27-chat-input'); i.value = btn.textContent.trim(); i.focus(); }
 function s27ChatClear() { S27C.history = []; var b = document.getElementById('s27-chat-box'); if (b) b.innerHTML = ''; s27ChatAppend('assistant', 'Chat reiniciado. ¿Qué analizamos?'); }
+/* === Groq: modelo con respaldo automático (v11) === */
+var IDSC_GROQ_MODELS = ['openai/gpt-oss-120b', 'qwen/qwen3.6-27b', 'openai/gpt-oss-20b'];
+async function idscGroqChat(messages, temperature) {
+  var key = window.IDSC_GROQ_KEY || (typeof GROQ_KEY !== 'undefined' ? GROQ_KEY : '');
+  var saved = ''; try { saved = localStorage.getItem('idsc_groq_model') || ''; } catch (e) {}
+  var order = IDSC_GROQ_MODELS.slice();
+  if (saved && order.indexOf(saved) >= 0) { order.splice(order.indexOf(saved), 1); order.unshift(saved); }
+  var last = null;
+  for (var i = 0; i < order.length; i++) {
+    var m = order[i];
+    var body = { model: m, messages: messages, temperature: temperature, max_completion_tokens: 3000 };
+    if (m.indexOf('gpt-oss') >= 0) { body.reasoning_effort = 'low'; body.include_reasoning = false; }
+    if (m.indexOf('qwen') >= 0) { body.reasoning_format = 'hidden'; }
+    var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key }, body: JSON.stringify(body)
+    });
+    var data = {}; try { data = await res.json(); } catch (e) {}
+    var msg = (data.error && data.error.message) || '';
+    var modelProblem = !res.ok && res.status !== 401 && res.status !== 429 && /model|decommission|not exist|not found|not supported|unsupported|parameter/i.test(msg);
+    last = { ok: res.ok && !data.error, status: res.status, data: data, model: m };
+    if (last.ok) {
+      try { localStorage.setItem('idsc_groq_model', m); } catch (e) {}
+      var c = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+      last.reply = c.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+      return last;
+    }
+    if (!modelProblem) return last;
+  }
+  return last;
+}
 async function s27ChatSend() {
   var input = document.getElementById('s27-chat-input'), btn = document.getElementById('s27-chat-btn');
   var text = (input.value || '').trim(); if (!text) return;
@@ -9642,14 +9658,11 @@ async function s27ChatSend() {
   var tid = 's27t' + Date.now(); s27ChatAppend('assistant', '⠋ Analizando la temporada...', tid);
   try {
     if (!window.IDSC_GROQ_KEY) { s27KeyPanel(); throw new Error('Falta cargar la clave de Groq en este dispositivo (arriba del chat).'); }
-    var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + window.IDSC_GROQ_KEY },
-      body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'system', content: s27ChatSystem() }].concat(S27C.history.slice(-8)), max_tokens: 900, temperature: 0.3 })
-    });
-    var data = await res.json(); var t = document.getElementById(tid); if (t) t.remove();
+    var r = await idscGroqChat([{ role: 'system', content: s27ChatSystem() }].concat(S27C.history.slice(-8)), 0.3);
+    var res = { ok: r.ok, status: r.status }; var data = r.data || {}; var t = document.getElementById(tid); if (t) t.remove();
     if (!res.ok || data.error) { s27ChatAppend('assistant', '⚠️ Error de Groq: ' + ((data.error && data.error.message) || ('HTTP ' + res.status)) + (res.status === 401 ? ' — la clave no es válida: tocá "cambiar" arriba y cargá una nueva.' : '')); }
     else {
-      var reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || 'Sin respuesta.';
+      var reply = r.reply || 'Sin respuesta.';
       S27C.history.push({ role: 'assistant', content: reply }); s27ChatAppend('assistant', reply);
     }
   } catch (e) { var t2 = document.getElementById(tid); if (t2) t2.remove(); s27ChatAppend('assistant', '⚠️ ' + e.message); }
