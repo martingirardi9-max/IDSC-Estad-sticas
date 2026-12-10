@@ -1779,7 +1779,7 @@ body.season-2526 #archive-banner{display:block;}
     </div>
     <div class="section-title"><h3>IP10 DE TEMPORADA</h3><div class="section-line"></div><div class="section-count" id="s27-ip-count"></div></div>
     <div class="s27-tablewrap"><table class="s27-table" id="s27-ip-table" style="min-width:640px;"></table></div>
-    <div class="s27-note">IP10 de temporada = fórmula aplicada a la suma de todos sus partidos (no el promedio de los IP10). *IP10 25/26: promedio de los 18 partidos con IP10 cargado en el dashboard 25/26.</div>
+    <div class="s27-note">IP10 de temporada = fórmula aplicada a la suma de todos sus partidos (no el promedio de los IP10). Ranking: jugadores con 50 minutos o más en la temporada. *IP10 25/26: promedio de los 18 partidos con IP10 cargado en el dashboard 25/26.</div>
   </div>
 </div>
 
@@ -1839,6 +1839,7 @@ body.season-2526 #archive-banner{display:block;}
       25/26: estadísticas oficiales LNB de fase regular (36 PJ). Los puntos a favor y en contra salen de la tabla final; el resto, de la suma del plantel
       (cubre el 99,8 % de los puntos: falta Benavidez, que no figura en la base LNB). TL intentados 25/26 reconstruidos desde el promedio por partido (± 1 tiro por jugador).
       Los jugadores nuevos muestran su temporada 25/26 en su club anterior. Grytsak llegó desde la Liga Argentina: sin datos LNB.
+      *IP10 25/26: promedio de los 18 partidos con IP10 cargado en el dashboard 25/26 (solo jugadores que ya estaban en IDSC; la base LNB no trae faltas recibidas para calcularlo en otros clubes).
     </div>
   </div>
 </div>
@@ -8561,9 +8562,9 @@ window.addEventListener('DOMContentLoaded', function() {
 window.IDSC_ROSTER_2627 = [
   'BARRIONUEVO, F.','CAFFARO, A.','FILIPPETTI, E.','GRYTSAK, A.','GUARESCHI, R.',
   'GUERRERO, J.','HOREN, E.','MAINOLDI, R.','MARCUCCI, N.','PAUTASSO, A.',
-  'ROLFI, F.','TABAREZ, P.','VALLEJOS, R.'
+  'ROLFI, F.','TABAREZ, P.','VALLEJOS, R.','GARCIA, E.'
 ];
-window.IDSC_ALTAS_2627 = ['GRYTSAK, A.','GUERRERO, J.','GUARESCHI, R.','HOREN, E.','MAINOLDI, R.'];
+window.IDSC_ALTAS_2627 = ['GRYTSAK, A.','GUERRERO, J.','GUARESCHI, R.','HOREN, E.','MAINOLDI, R.','GARCIA, E.'];
 window.IDSC_BAJAS_2627 = ['CONRRADI, F.','FERNANDEZ, M.','DUVANCED, V.','HURTADO, C.'];
 
 var S27 = { mode: 'pp', sortKey: 'pts', sortDir: -1, ipChart: null, ipOn: null };
@@ -8884,6 +8885,7 @@ function s27RenderPlantel() {
 
 // ── IP10 ──
 var S27_COLORS = ['#F5A623','#4AE382','#5B9BF0','#E74C3C','#C39BD3','#1ABC9C','#F39C12','#EC7063','#85C1E9','#F7DC6F','#AAB7B8','#58D68D','#DC7633'];
+var S27_IP_MIN = 50; // minutos mínimos en la temporada para entrar al ranking de IP10
 function s27IPSeries(fx) {
   var games = s27Played(fx).filter(function(g){ return g.box; });
   var names = {};
@@ -8895,8 +8897,9 @@ function s27IPSeries(fx) {
       pj++; for (var k in tot) tot[k] += (b[k] || 0);
       return s27IP10(b);
     });
-    return { n: n, vals: vals, pj: pj, min: tot.min, ip: s27IP10(tot), best: Math.max.apply(null, vals.filter(function(v){ return v != null; }).concat([-99])) };
-  }).sort(function(a, b){ return (b.ip || -99) - (a.ip || -99); });
+    return { n: n, vals: vals, pj: pj, min: tot.min, ip: s27IP10(tot), ok: tot.min >= S27_IP_MIN, best: Math.max.apply(null, vals.filter(function(v){ return v != null; }).concat([-99])) };
+  }).filter(function(s){ return s.min > 0; })
+    .sort(function(a, b){ return (b.ok - a.ok) || ((b.ip || -99) - (a.ip || -99)); });
   return { games: games, series: series };
 }
 function s27RenderIP() {
@@ -8913,10 +8916,11 @@ function s27RenderIP() {
   if (tb) {
     if (!d.series.length) tb.innerHTML = '<tbody><tr><td style="color:var(--muted);font-family:DM Sans,sans-serif;font-weight:400;">Sin planillas cargadas todavía.</td></tr></tbody>';
     else tb.innerHTML = '<thead><tr><th>JUGADOR</th><th>PJ</th><th>MIN</th><th>IP10 TEMP.</th><th>MEJOR PARTIDO</th><th>ÚLTIMO</th><th>IP10 25/26*</th></tr></thead><tbody>' +
-      d.series.map(function(s){
+      d.series.map(function(s, i){
         var prev = (s27Read('s27-prev') || {}).ip10_muestra || {}, pk = s.n.split(',')[0];
         var lastV = s.vals.filter(function(v){ return v != null; }).slice(-1)[0];
-        return '<tr><td>' + s27Esc(s.n) + '</td><td>' + s.pj + '</td><td>' + s27Fmt(s.min, 1) + '</td><td class="hi">' + s27Fmt(s.ip, 2) +
+        var sep = (!s.ok && (i === 0 || d.series[i - 1].ok)) ? '<tr><td colspan="7" style="color:var(--muted);font-family:DM Mono,monospace;font-size:.6rem;letter-spacing:1px;font-weight:400;padding-top:1rem;">MENOS DE ' + S27_IP_MIN + ' MINUTOS EN LA TEMPORADA · MUESTRA CHICA, FUERA DEL RANKING</td></tr>' : '';
+        return sep + '<tr style="' + (s.ok ? '' : 'opacity:.5') + '"><td>' + (s.ok ? (d.series.filter(function(x){ return x.ok; }).indexOf(s) + 1) + '. ' : '') + s27Esc(s.n) + '</td><td>' + s.pj + '</td><td>' + s27Fmt(s.min, 1) + '</td><td class="hi">' + s27Fmt(s.ip, 2) +
           '</td><td>' + s27Fmt(s.best > -99 ? s.best : null, 2) + '</td><td>' + s27Fmt(lastV, 2) + '</td><td>' + s27Fmt(prev[pk], 2) + '</td></tr>';
       }).join('') + '</tbody>';
   }
@@ -9077,17 +9081,18 @@ function s27RenderComp() {
   if (tp) {
     var pr = function(p){ var fga = p.t2[1] + p.t3[1] + 0.44 * p.tl[1]; return fga ? p.pts / (2 * fga) * 100 : null; };
     var ipPrev = prev.ip10_muestra || {};
-    var list = (P.jugadores || []).filter(function(p){ return p.pj > 0; }).sort(function(a, b){ return b.pts / b.pj - a.pts / a.pj; });
+    var list = (P.jugadores || []).filter(function(p){ return p.pj > 0; }).sort(function(a, b){ return ((b.min >= 50) - (a.min >= 50)) || ((s27IP10(b) || -99) - (s27IP10(a) || -99)); });
     var dcell = function(a, b, d, inv){ if (a == null || b == null) return '<td>—</td>'; var x = a - b; return '<td class="' + (Math.abs(x) < .05 ? '' : ((x * (inv ? -1 : 1)) > 0 ? 's27-up' : 's27-down')) + '">' + s27Sign(x, d) + '</td>'; };
-    tp.innerHTML = '<thead><tr><th>JUGADOR</th><th>MIN 26/27</th><th>MIN 25/26</th><th>Δ</th><th>PTS 26/27</th><th>PTS 25/26</th><th>Δ</th><th>RT 26/27</th><th>RT 25/26</th><th>Δ</th><th>AST 26/27</th><th>AST 25/26</th><th>Δ</th><th>TS% 26/27</th><th>TS% 25/26</th><th>Δ</th></tr></thead><tbody>' +
+    tp.innerHTML = '<thead><tr><th>JUGADOR</th><th>IP10 26/27</th><th>IP10 25/26*</th><th>Δ</th><th>MIN 26/27</th><th>MIN 25/26</th><th>Δ</th><th>PTS 26/27</th><th>PTS 25/26</th><th>Δ</th><th>RT 26/27</th><th>RT 25/26</th><th>Δ</th><th>AST 26/27</th><th>AST 25/26</th><th>Δ</th><th>TS% 26/27</th><th>TS% 25/26</th><th>Δ</th></tr></thead><tbody>' +
       list.map(function(p){
         var o = prev.jugadores[p.n], pj = p.pj, oj = o ? o.pj : 0;
         var v = function(x, n){ return n ? x / n : null; };
-        var a = { min: v(p.min, pj), pts: v(p.pts, pj), rt: v(p.ro + p.rd, pj), ast: v(p.ast, pj), ts: pr(p) };
+        var a = { min: v(p.min, pj), pts: v(p.pts, pj), rt: v(p.ro + p.rd, pj), ast: v(p.ast, pj), ts: pr(p), ip: s27IP10(p) };
         var b = o ? { min: v(o.min, oj), pts: v(o.pts, oj), rt: v(o.ro + o.rd, oj), ast: v(o.ast, oj), ts: pr(o) } : {};
+        b.ip = (o && !o.otro_club) ? (ipPrev[p.n.split(',')[0]] == null ? null : ipPrev[p.n.split(',')[0]]) : null;
         var tag = !o ? ' <span class="s27-new" style="color:var(--muted);border-color:var(--border2)">SIN DATOS LNB</span>' : (o.otro_club ? ' <span class="s27-new" style="color:#5B9BF0;border-color:rgba(91,155,240,.4)">OTRO CLUB</span>' : '');
         return '<tr><td>' + s27Esc(p.n) + tag + '</td>' +
-          ['min','pts','rt','ast','ts'].map(function(k){ return '<td class="hi">' + s27Fmt(a[k], 1) + '</td><td>' + s27Fmt(b[k], 1) + '</td>' + dcell(a[k], b[k], 1); }).join('') + '</tr>';
+          ['ip','min','pts','rt','ast','ts'].map(function(k){ var dd = k === 'ip' ? 2 : 1; return '<td class="hi">' + s27Fmt(a[k], dd) + '</td><td>' + s27Fmt(b[k], dd) + '</td>' + dcell(a[k], b[k], dd); }).join('') + '</tr>';
       }).join('') + '</tbody>';
   }
 }
@@ -9364,7 +9369,7 @@ function s27Plantel() {
       ['tl','t2','t3'].forEach(function(k){ a[k][0] += b[k][0]; a[k][1] += b[k][1]; });
     });
   });
-  var jug = Object.keys(acc).map(function(n){ acc[n].min = Math.round(acc[n].min * 10) / 10; return acc[n]; });
+  var jug = Object.keys(acc).map(function(n){ return acc[n]; }); // minutos sin redondear: el IP10 coincide con la página de IP10
   return { fecha: s27FechaTxt(pl[pl.length - 1].fecha) + ' (planillas de la liga)', partidos_equipo: pl.length, jugadores: jug, fuente: 'lnb' };
 }
 
