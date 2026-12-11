@@ -69,6 +69,8 @@ HEADERS = {
 LIGA_PATH = 'liga_2627.json'
 LIGA_MAX_POR_CORRIDA = 150
 LIGA_BLOCK_RE = re.compile(r'(<!-- S27-LIGA-START -->)(.*?)(<!-- S27-LIGA-END -->)', re.S)
+INF_PATH = 'informes_2627.json'
+INF_BLOCK_RE = re.compile(r'(<!-- S27-INF-START -->)(.*?)(<!-- S27-INF-END -->)', re.S)
 LNB_BLOCK_RE = re.compile(r'(<!-- S27-LNB-START -->)(.*?)(<!-- S27-LNB-END -->)', re.S)
 LNB_JSON_RE  = re.compile(r'<script id="s27-lnb" type="application/json">(.*?)</script>', re.S)
 BLOCK_RE = re.compile(r'(<!-- S27-AUTO-START -->)(.*?)(<!-- S27-AUTO-END -->)', re.S)
@@ -502,6 +504,112 @@ def liga_aggregate(partidos, cols):
             'equipos': {str(k): v for k, v in equipos.items()}, 'jugadores': jugadores}
 
 
+
+# ── Informes pre-partido archivados (v16) ─────────────────────────────────────
+# Antes de cada partido se guarda una "foto" del informe del rival en informes_2627.json.
+# Se actualiza en cada corrida hasta que empieza el partido; después queda congelada.
+
+TEAMS = [('independiente', ['independiente', 'oliva']), ('quimsa', ['quimsa']), ('penarol', ['penarol']),
+         ('instituto', ['instituto']), ('gimnasia', ['gimnasia']), ('atenas', ['atenas']), ('boca', ['boca']),
+         ('obera', ['obera']), ('olimpico', ['olimpico']), ('argentino', ['argentino', 'junin']),
+         ('platense', ['platense']), ('racing', ['racing', 'chivilcoy']),
+         ('launion', ['union fsa', 'union de formosa', 'la union']), ('lanus', ['lanus']),
+         ('sanmartin', ['san martin']), ('ferro', ['ferro']), ('regatas', ['regatas']), ('sanlorenzo', ['san lorenzo'])]
+
+
+def team_key(name):
+    import unicodedata
+    n = ''.join(c for c in unicodedata.normalize('NFD', str(name or '').lower()) if unicodedata.category(c) != 'Mn')
+    for k, subs in TEAMS:
+        if any(x in n for x in subs):
+            return k
+    return n
+
+
+def ranks(standings):
+    st = [dict(r) for r in standings or []]
+    for r in st:
+        r['pct'] = r['pg'] / r['pj'] if r.get('pj') else 0
+    st.sort(key=lambda r: (-r['pct'], -(r['pf'] - r['pc']), -r['pf']))
+    return {team_key(r['team']): dict(rank=i + 1, pj=r['pj'], pg=r['pg'], pp=r['pp'], pf=r['pf'], pc=r['pc'])
+            for i, r in enumerate(st)}
+
+
+def rival_liga(content, rkey):
+    m = LIGA_BLOCK_RE.search(content or '')
+    if not m:
+        return None, []
+    try:
+        js = re.search(r'>(\{.*\})<', m.group(2), re.S).group(1).replace('<\\/', '</')
+        L = json.loads(js)
+    except Exception:
+        return None, []
+    eid = next((k for k, e in (L.get('equipos') or {}).items() if team_key(e.get('nombre')) == rkey), None)
+    if not eid:
+        return None, []
+    e = L['equipos'][eid]
+    g = e['pj'] or 1
+    T, O = e['tot'], e['opp']
+    pct = lambda a, b: round(a / b * 100, 1) if b else None
+    equipo = {'pj': e['pj'], 'pts': round(e['pf'] / g, 1), 'pts_rec': round(e['pc'] / g, 1),
+              't3a': round(T['t3a'] / g, 1), 't3p': pct(T['t3m'], T['t3a']),
+              'reb': round((T['ro'] + T['rd']) / g, 1), 'ro': round(T['ro'] / g, 1), 'ast': round(T['ast'] / g, 1),
+              'perd': round(T['perd'] / g, 1), 'rec': round(T['rec'] / g, 1), 'tla': round(T['tla'] / g, 1),
+              'opp_t3p': pct(O['t3m'], O['t3a'])}
+    ix = {c: i for i, c in enumerate(L.get('cols') or [])}
+    jug = []
+    for r in L.get('jugadores') or []:
+        if str(r[ix['eq']]) != str(eid) or r[ix['min']] < 50:
+            continue
+        v = lambda k: r[ix[k]]
+        pj = v('pj') or 1
+        ip = (v('pts') + v('ast') * 1.3 + v('ro') * 1.3 + v('rd') * 1.1 + v('rec') * 1.4 + v('tap') * 1.3
+              - v('perd') * 1.3 + v('frec') * 0.7 - v('fcom') * 0.6) / v('min') * 10
+        u3 = (v('u3pts') / v('u3pj')) if v('u3pj') else None
+        jug.append({'n': v('n'), 'pj': v('pj'), 'min': round(v('min') / pj, 1), 'pts': round(v('pts') / pj, 1),
+                    'reb': round((v('ro') + v('rd')) / pj, 1), 'ast': round(v('ast') / pj, 1),
+                    't3': f"{round(v('t3m') / pj, 1)}/{round(v('t3a') / pj, 1)}", 'ip10': round(ip, 1),
+                    'u3pts': round(u3, 1) if u3 is not None else None})
+    jug.sort(key=lambda x: -x['min'] * x['pj'])
+    return equipo, jug[:8]
+
+
+def update_informes(content, data):
+    try:
+        inf = json.load(open(INF_PATH, encoding='utf-8'))
+    except Exception:
+        inf = {}
+    nxt, R = data.get('next'), data.get('rival')
+    if nxt and nxt.get('id') is not None:
+        key = str(nxt['id'])
+        dt = to_ar(nxt['date'])
+        if dt and datetime.now(timezone.utc) < dt:
+            rk = team_key(nxt.get('rival'))
+            rk_tab = ranks(data.get('standings'))
+            equipo, jug = rival_liga(content, rk)
+            R_ok = R if R and team_key(R.get('name')) == rk else None
+            old = inf.get(key) or {}
+            if not jug and old.get('jugadores'):
+                equipo, jug = old.get('equipo'), old['jugadores']
+            if not (R_ok or {}).get('games') and old.get('forma'):
+                R_ok = {'games': old['forma'], 'h2h': old.get('h2h', [])}
+            inf[key] = {'date': nxt['date'], 'fecha': nxt.get('fecha'), 'rival': nxt.get('rival'), 'local': nxt.get('local'),
+                        'tomado': datetime.now(AR_TZ).strftime('%d/%m/%Y %H:%M'),
+                        'tabla_rival': rk_tab.get(rk), 'tabla_idsc': rk_tab.get('independiente'),
+                        'proy': (data.get('proyecciones') or {}).get(key) or old.get('proy'),
+                        'forma': (R_ok or {}).get('games', []), 'h2h': (R_ok or {}).get('h2h', []),
+                        'equipo': equipo, 'jugadores': jug}
+            print(f'  Informe pre-partido vs {nxt.get("rival")} guardado ({len(jug)} jugadores)')
+        elif key in inf:
+            print(f'  Informe vs {nxt.get("rival")} congelado (el partido ya empezó)')
+    json.dump(inf, open(INF_PATH, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    if not INF_BLOCK_RE.search(content):
+        print('  ⚠️  El HTML no tiene el bloque S27-INF: el archivo de informes se guarda igual')
+        return content
+    payload = json.dumps(inf, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return INF_BLOCK_RE.sub(lambda mm: mm.group(1) + f'<script id="s27-inf" type="application/json">{payload}</script>' + mm.group(3), content, count=1)
+
+
 def lnb_sources():
     """Links (input del workflow + partidos.txt) y páginas guardadas (.html en la raíz del repo)."""
     urls = re.split(r'[\s,]+', os.environ.get('LNB_URLS', '') or '')
@@ -571,7 +679,7 @@ def process_lnb(content):
 
 
 def main(dry_run=False):
-    print(f'🏀 IDSC Oliva - LNB Scraper v12 ({SEASON_LABEL}) - {datetime.now(AR_TZ):%d/%m/%Y %H:%M}')
+    print(f'🏀 IDSC Oliva - LNB Scraper v16 ({SEASON_LABEL}) - {datetime.now(AR_TZ):%d/%m/%Y %H:%M}')
     print('─' * 50)
     with open(HTML_PATH, encoding='utf-8') as f:
         content = f.read()
@@ -613,12 +721,17 @@ def main(dry_run=False):
         new_content = liga_update(new_content)
     except Exception as e:
         print(f'  ⚠️  Base de la liga: {e} (se conserva lo anterior)')
+    print('Informes pre-partido...')
+    try:
+        new_content = update_informes(new_content, data)
+    except Exception as e:
+        print(f'  ⚠️  Informes: {e} (se conserva lo anterior)')
     if dry_run:
         print('— dry run: no se escribe el archivo —')
         return data
     with open(HTML_PATH, 'w', encoding='utf-8') as f:
         f.write(new_content)
-    print('✅ index.html actualizado (solo bloques S27-AUTO, S27-LNB y S27-LIGA)')
+    print('✅ index.html actualizado (solo bloques S27-AUTO, S27-LNB, S27-LIGA y S27-INF)')
     return data
 
 
