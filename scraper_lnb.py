@@ -405,11 +405,19 @@ def lnb_jugados(LNB):
             continue
         sc = [int(x) for x in re.findall(r'<td class="resultados">\s*<strong>\s*(\d+)\s*</strong>', row)]
         if len(sc) == 2 and sum(sc) > 0:          # 0-0 = todavía no se jugó
-            out.append(LNB_BASE + m.group(1))
+            u = LNB_BASE + m.group(1)
+            out.append(u)
+            # el link de la liga cambia en cada consulta: la clave estable es equipos + resultado
+            _FIXTURE_CACHE.setdefault('keys', {})[u] = liga_key(u, sc[0], sc[1])
     out = list(dict.fromkeys(out))
     print(f'  Fixture de la liga: {len(out)} partidos jugados en la temporada')
     _FIXTURE_CACHE['jugados'] = out
     return out
+
+
+def liga_key(url, a, b):
+    a, b = sorted([int(a), int(b)])   # orden fijo: no depende de cómo la liga ordene el resultado
+    return f"{url.rstrip('/').rsplit('/', 1)[-1]}|{a}-{b}"
 
 
 def lnb_discover(LNB):
@@ -435,21 +443,42 @@ def liga_update(content):
     except Exception:
         base = {}
     partidos, fallos = base.setdefault('partidos', {}), base.setdefault('fallos', {})
-    nuevos = [u for u in lnb_jugados(LNB) if u not in partidos and fallos.get(u, {}).get('n', 0) < 3]
+    # v17: claves estables (el link cambia en cada consulta y antes se duplicaban partidos)
+    limpio, cambio = {}, False
+    for k, g in partidos.items():
+        if k.startswith('http'):
+            cambio = True
+            nk = liga_key(k, g['local']['pts'], g['visitante']['pts'])
+            g.setdefault('url', k)
+        else:
+            nk = k
+        if nk not in limpio:
+            limpio[nk] = g
+        else:
+            cambio = True
+    if cambio:
+        print(f'  Base de la liga depurada: {len(partidos)} → {len(limpio)} partidos (se quitaron duplicados)')
+        partidos.clear(); partidos.update(limpio)
+        fallos.clear()
+    jug = lnb_jugados(LNB)
+    keys = _FIXTURE_CACHE.get('keys', {})
+    nuevos = [u for u in jug if keys.get(u, u) not in partidos and fallos.get(keys.get(u, u), {}).get('n', 0) < 3]
     print(f'  Partidos de la liga nuevos para leer: {len(nuevos)} (máx. {LIGA_MAX_POR_CORRIDA} por corrida)')
     leidos = 0
     for u in nuevos[:LIGA_MAX_POR_CORRIDA]:
         try:
-            partidos[u] = LNB.analizar_generico(LNB.descargar(u))
-            fallos.pop(u, None)
+            g = LNB.analizar_generico(LNB.descargar(u))
+            g['url'] = u
+            partidos[keys.get(u, u)] = g
+            fallos.pop(keys.get(u, u), None)
             leidos += 1
         except Exception as e:
-            f = fallos.setdefault(u, {'n': 0})
+            f = fallos.setdefault(keys.get(u, u), {'n': 0})
             f['n'] += 1
             f['error'] = str(e)[:200]
             print(f'  ❌ {u.split("/")[-1]}: {e}')
         time.sleep(0.3)
-    if leidos:
+    if leidos or cambio:
         json.dump(base, open(LIGA_PATH, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(f'  ✅ {leidos} partidos nuevos de la liga ({len(partidos)} en total)')
     agg = liga_aggregate(partidos, LNB.COLS)
@@ -463,7 +492,12 @@ STAT_KEYS = ['min', 'pts', 't2m', 't2a', 't3m', 't3a', 'tlm', 'tla', 'ro', 'rd',
 def liga_aggregate(partidos, cols):
     idx = {c: i for i, c in enumerate(cols)}
     equipos, jug = {}, {}
+    vistos = set()
     for url, g in sorted(partidos.items(), key=lambda kv: kv[1].get('fecha') or ''):
+        firma = (g.get('fecha'), g['local'].get('id'), g['visitante'].get('id'), g['local'].get('pts'), g['visitante'].get('pts'))
+        if firma in vistos:
+            continue
+        vistos.add(firma)
         tot = {}
         for row in g['jugadores']:
             eq = row[idx['eq']]
@@ -679,7 +713,7 @@ def process_lnb(content):
 
 
 def main(dry_run=False):
-    print(f'🏀 IDSC Oliva - LNB Scraper v16 ({SEASON_LABEL}) - {datetime.now(AR_TZ):%d/%m/%Y %H:%M}')
+    print(f'🏀 IDSC Oliva - LNB Scraper v17 ({SEASON_LABEL}) - {datetime.now(AR_TZ):%d/%m/%Y %H:%M}')
     print('─' * 50)
     with open(HTML_PATH, encoding='utf-8') as f:
         content = f.read()
