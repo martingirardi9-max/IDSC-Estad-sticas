@@ -8788,9 +8788,13 @@ window.addEventListener('DOMContentLoaded', function() {
 window.IDSC_ROSTER_2627 = [
   'BARRIONUEVO, F.','CAFFARO, A.','FILIPPETTI, E.','GRYTSAK, A.','GUARESCHI, R.',
   'GUERRERO, J.','HOREN, E.','MAINOLDI, R.','MARCUCCI, N.','PAUTASSO, A.',
-  'ROLFI, F.','TABAREZ, P.','VALLEJOS, R.','GARCIA, E.'
+  'ROLFI, F.','TABAREZ, P.','VALLEJOS, R.','GARCIA, E.','BARALLE, F.'
 ];
-window.IDSC_ALTAS_2627 = ['GRYTSAK, A.','GUERRERO, J.','GUARESCHI, R.','HOREN, E.','MAINOLDI, R.','GARCIA, E.'];
+window.IDSC_ALTAS_2627 = ['GRYTSAK, A.','GUERRERO, J.','GUARESCHI, R.','HOREN, E.','MAINOLDI, R.','GARCIA, E.','BARALLE, F.'];
+// Incorporaciones durante la temporada (se muestran en el plantel y las conoce el Asistente IA)
+window.IDSC_REFUERZOS_2627 = {
+  'BARALLE, F.': { desde: '2027-01-02', txt: 'Franco Baralle: llega de Flamengo (Brasil) en reemplazo de Guerrero (lesionado). Todavía no jugó con IDSC: sus estadísticas se suman desde su primer partido.' }
+};
 window.IDSC_BAJAS_2627 = ['CONRRADI, F.','FERNANDEZ, M.','DUVANCED, V.','HURTADO, C.'];
 // Lesionados (se edita a mano: nombre como en la planilla de la liga)
 window.IDSC_LESION_2627 = {
@@ -9093,7 +9097,7 @@ function s27RenderPlantel() {
   var P = s27Plantel();
   var sub = document.getElementById('s27-plantel-sub');
   if (sub) sub.textContent = 'Estadísticas acumuladas de la fase regular · ' + (P.partidos_equipo || 0) + ' partidos · datos al ' + (P.fecha || '—') + '.';
-  var chips = function(list, cls){ return list.map(function(n){ var l = s27Les(n); return '<span class="s27-chip ' + cls + (l ? ' s27-chip-les' : '') + '"' + (l ? ' title="' + l.txt + '"' : '') + '>' + (l ? '🩹 ' : '') + s27Esc(n) + '</span>'; }).join(''); };
+  var chips = function(list, cls){ return list.map(function(n){ var l = s27Les(n), rf = (window.IDSC_REFUERZOS_2627 || {})[n]; return '<span class="s27-chip ' + cls + (l ? ' s27-chip-les' : '') + '"' + (l ? ' title="' + l.txt + '"' : (rf ? ' title="' + rf.txt + '"' : '')) + '>' + (l ? '🩹 ' : '') + s27Esc(n) + (rf ? ' <b style="color:var(--gold);font-size:.6rem">REFUERZO</b>' : '') + '</span>'; }).join(''); };
   var roster = window.IDSC_ROSTER_2627 || [], altas = window.IDSC_ALTAS_2627 || [], el;
   if ((el = document.getElementById('s27-altas')))  el.innerHTML = chips(altas, 'in');
   if ((el = document.getElementById('s27-siguen'))) el.innerHTML = chips(roster.filter(function(n){ return altas.indexOf(n) < 0; }), '');
@@ -10431,6 +10435,9 @@ s27ChatContext = function() {
   var les = window.IDSC_LESION_2627 || {};
   var L = Object.keys(les).map(function(n){ return '- ' + n + ': ' + les[n].txt + ' (desde ' + les[n].desde + '). NO está disponible: no lo propongas en quintetos ni planes.'; });
   if (L.length) out += '\n\nLESIONADOS / NO DISPONIBLES:\n' + L.join('\n');
+  var RF = window.IDSC_REFUERZOS_2627 || {};
+  var RL = Object.keys(RF).map(function(n){ return '- ' + n + ': ' + RF[n].txt; });
+  if (RL.length) out += '\n\nREFUERZOS RECIENTES (disponibles):\n' + RL.join('\n');
   try {
     var G = s27PostGames(), g = G[G.length - 1];
     if (g) {
